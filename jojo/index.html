@@ -6,17 +6,14 @@
 <title>JOJO Clock</title>
 <style>
   :root {
-    --sky: #27a3dc;     /* 原画天空蓝 */
-    --snow: #e58db6;    /* 粉色雪地 */
+    --sky: #27a3dc;
+    --snow: #e58db6;
     --ink: #141414;
-    --trunk: #6b4a8c;   /* 紫色树干 */
+    --trunk: #6b4a8c;
     --red: #b5322b;
     --gold: #b08a3e;
     --paper: #f4efe4;
   }
-  body[data-p="gold"]  { --sky: #e8b42a; --snow: #7a3fa0; --trunk: #3b1d52; --red: #5a2a86; --gold: #d8d0b8; }
-  body[data-p="stone"] { --sky: #3fa37c; --snow: #f0c3d9; --trunk: #1f4d3a; --red: #1d6fa5; --gold: #c9c1a6; }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #191919; }
   body {
@@ -38,52 +35,37 @@
     gap: 3px;
     background: var(--ink);
     border: 3px solid var(--ink);
-    transition: filter .5s;
   }
   .stage, .date, .ctrl { position: relative; overflow: hidden; }
 
-  /* 左：蓝天 + 粉雪 + 枯树 */
-  .stage { grid-row: 1 / 3; background: var(--sky); transition: background .6s; }
-  .stage::before, .stage::after {
-    content: ""; position: absolute; background: var(--snow); border-radius: 40% 60% 0 0 / 100% 100% 0 0;
-    transition: background .6s;
+  /* 左：原画，按钮推镜头 */
+  .stage { grid-row: 1 / 3; background: var(--sky); container-type: size; }
+  .art {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 40%;
+    transform-origin: 50% 40%;
+    transition: transform .9s cubic-bezier(.2,.8,.2,1), transform-origin .9s cubic-bezier(.2,.8,.2,1), filter .5s;
   }
-  .stage::before { left: -10%; width: 75%; height: 9%; top: 34%; transform: skewX(-12deg); }
-  .stage::after  { left: 8%;  width: 95%; height: 8%; top: 60%; border-radius: 0 60% 40% 0 / 0 100% 100% 0; }
-  .stage svg.trees { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .stage svg.trees path { fill: none; stroke: var(--ink); stroke-linecap: round; }
-  .stage svg.trees path.trunk { stroke: var(--trunk); }
-  .grain {
-    position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  body[data-v="riders"] .art { transform: scale(2.3); transform-origin: 47% 40%; }
+  body[data-v="statue"] .art { transform: scale(1.9); transform-origin: 84% 12%; }
 
-  /* 原画右侧那条红线 + 蓝圆点边 */
-  .stage .rail {
-    position: absolute; top: 0; bottom: 0; right: 0; width: calc(var(--h) * .16);
-    background:
-      radial-gradient(circle, var(--sky) 38%, transparent 40%) 0 0 / 100% calc(var(--h) * .16) repeat-y,
-      linear-gradient(90deg, var(--ink) 0 14%, var(--red) 14% 34%, var(--ink) 34% 44%, var(--paper) 44%);
-    border-left: 2px solid var(--ink);
-  }
-
-  /* 时间：漫画描边数字 */
+  /* 时间：压在画面下方的空蓝里 */
   .time {
-    position: absolute; left: 0; right: calc(var(--h) * .16); top: 50%;
-    transform: translateY(-50%) skewX(-8deg);
-    display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--h) * .06);
+    position: absolute; left: 0; right: 0; bottom: 4%;
+    transform: skewX(-8deg);
+    display: flex; align-items: flex-end; justify-content: center; gap: 1.5cqw;
     z-index: 3;
   }
   .num {
-    font-size: calc(var(--h) * .92); line-height: .9; font-weight: 900;
+    font-size: min(20cqw, 24cqh); line-height: .9; font-weight: 900;
     letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
     color: var(--paper);
-    -webkit-text-stroke: calc(var(--h) * .03) var(--ink);
+    -webkit-text-stroke: min(.8cqw, .9cqh) var(--ink);
     paint-order: stroke fill;
-    text-shadow: calc(var(--h) * .05) calc(var(--h) * .05) 0 var(--ink);
+    text-shadow: min(1.2cqw, 1.4cqh) min(1.2cqw, 1.4cqh) 0 var(--ink);
   }
-  .colon { font-size: calc(var(--h) * .7); color: var(--red); -webkit-text-stroke: calc(var(--h) * .02) var(--ink); paint-order: stroke fill; align-self: center; }
-  .sec { font-size: calc(var(--h) * .34); color: var(--snow); margin-bottom: calc(var(--h) * .06); transition: color .6s; }
+  .colon { font-size: min(15cqw, 17cqh); color: var(--red); -webkit-text-stroke: min(.7cqw, .8cqh) var(--ink); paint-order: stroke fill; align-self: center; }
+  .sec { font-size: min(8cqw, 9cqh); color: var(--snow); margin-bottom: 1.5cqh; }
   .pop { animation: pop .28s ease-out; }
   @keyframes pop { 0% { transform: scale(1.18) rotate(-3deg); } 100% { transform: none; } }
 
@@ -91,8 +73,8 @@
   .menace { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
   .menace b {
     position: absolute; font-family: "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 900;
-    font-size: calc(var(--h) * .36); color: #8a3fb0;
-    -webkit-text-stroke: calc(var(--h) * .012) var(--ink); paint-order: stroke fill;
+    font-size: min(8cqw, 8cqh); color: #8a3fb0;
+    -webkit-text-stroke: min(.45cqw, .45cqh) var(--ink); paint-order: stroke fill;
     animation: shake 1.4s ease-in-out infinite;
   }
   body.calm .menace { display: none; }
@@ -101,16 +83,24 @@
     50% { transform: translate(2px,-3px) rotate(var(--r)) scale(1.08); opacity: .7; }
   }
 
-  /* 右：日期 */
-  .date { container-type: inline-size; background: var(--paper); display: flex; flex-direction: column; justify-content: center; padding: 0 10%; }
+  /* 右：日期，左边借原画那条金红黑边 */
+  .date {
+    container-type: inline-size;
+    background: var(--paper);
+    display: flex; flex-direction: column; justify-content: center; padding: 0 10% 0 16%;
+  }
+  .date::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8%;
+    background: linear-gradient(90deg, var(--gold) 0 35%, var(--red) 35% 70%, var(--ink) 70%);
+  }
   .day {
     font-size: min(calc(var(--h) * .95), 42cqi); line-height: .85; font-weight: 900;
     color: var(--red); -webkit-text-stroke: min(calc(var(--h) * .025), 1.1cqi) var(--ink); paint-order: stroke fill;
     text-shadow: min(calc(var(--h) * .04), 1.8cqi) min(calc(var(--h) * .04), 1.8cqi) 0 var(--ink);
-    transform: skewX(-8deg); transition: color .6s;
+    transform: skewX(-8deg);
   }
-  .month { margin-top: calc(var(--h) * .12); font-size: min(calc(var(--h) * .13), 7.5cqi); letter-spacing: .25em; white-space: nowrap; font-weight: 700; }
-  .week { margin-top: calc(var(--h) * .05); font-size: min(calc(var(--h) * .12), 7.5cqi); letter-spacing: .15em; white-space: nowrap; color: var(--trunk); font-weight: 700; }
+  .month { margin-top: 6cqi; font-size: min(calc(var(--h) * .13), 7.5cqi); letter-spacing: .25em; font-weight: 700; white-space: nowrap; }
+  .week { margin-top: 3cqi; font-size: min(calc(var(--h) * .12), 7.5cqi); letter-spacing: .15em; color: var(--trunk); font-weight: 700; white-space: nowrap; }
 
   /* 右下：按钮 */
   .ctrl { container-type: inline-size; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 3px; background: var(--ink); }
@@ -124,10 +114,11 @@
   .ctrl button.on { background: var(--red); color: var(--paper); }
   .ctrl button:focus-visible { outline: 3px solid var(--paper); outline-offset: -5px; }
 
-  /* 时停 */
-  body.stopped .frame { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+  /* 时停：画面反色定格 */
+  body.stopped .art { filter: invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1); }
+  body.stopped .menace b { animation-play-state: paused; }
   .banner {
-    position: absolute; left: 0; right: 30%; top: 22%; transform: translateY(-50%) skewX(-8deg) scale(.6);
+    position: absolute; left: 0; right: 30%; top: 20%; transform: translateY(-50%) skewX(-8deg) scale(.6);
     z-index: 9; text-align: center; pointer-events: none; opacity: 0;
     font-family: "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 900;
     font-size: calc(var(--h) * .3); color: var(--paper);
@@ -136,7 +127,7 @@
   }
   .banner.show { opacity: 1; transform: translateY(-50%) skewX(-8deg) scale(1); }
   .ring {
-    position: absolute; left: 40%; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+    position: absolute; left: 35%; top: 45%; width: 10px; height: 10px; border-radius: 50%;
     border: 6px solid var(--paper); transform: translate(-50%,-50%); z-index: 8; pointer-events: none; opacity: 0;
   }
   .ring.go { animation: ring .7s ease-out; }
@@ -144,20 +135,19 @@
 
   @media (prefers-reduced-motion: reduce) {
     .menace b, .pop, .ring.go { animation: none; }
+    .art { transition: none; }
   }
 </style>
 </head>
-<body>
-  <div class="frame" id="frame">
-    <div class="stage" id="stage">
-      <svg class="trees" id="trees" preserveAspectRatio="none"></svg>
+<body data-v="scene">
+  <div class="frame">
+    <div class="stage">
+      <img class="art" src="sbr.jpg" alt="">
       <div class="menace" id="menace"></div>
       <div class="time">
         <span class="num" id="hh">00</span><span class="colon">:</span><span class="num" id="mm">00</span>
         <span class="num sec" id="ss">00</span>
       </div>
-      <div class="rail"></div>
-      <div class="grain"></div>
     </div>
     <div class="date">
       <div class="day" id="day">01</div>
@@ -167,7 +157,7 @@
     <div class="ctrl">
       <button id="bMenace" class="on" aria-pressed="true">ゴゴゴ</button>
       <button id="bWorld">THE WORLD</button>
-      <button id="bPal">SBR</button>
+      <button id="bView">全景</button>
     </div>
     <div class="ring" id="ring"></div>
     <div class="banner" id="banner"></div>
@@ -177,7 +167,7 @@
   const WEEK_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
   const WEEK_ZH = ["周日","周一","周二","周三","周四","周五","周六"];
   const MONTH = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const PALS = [["sbr","SBR"],["gold","GOLD"],["stone","STONE"]];
+  const VIEWS = [["scene","全景"],["riders","骑手"],["statue","雕像"]];
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
   const store = {
@@ -185,29 +175,8 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} }
   };
 
-  /* 枯树：随机分叉，每次打开都长得不一样 */
-  function drawTrees() {
-    const svg = $("trees"), W = 1000, H = 600;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    let d = "", trunks = "";
-    function branch(x, y, len, ang, w, depth) {
-      const x2 = x + Math.cos(ang) * len, y2 = y - Math.sin(ang) * len;
-      const seg = `<path d="M${x.toFixed(1)} ${y.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${w.toFixed(1)}"`;
-      if (depth === 0) trunks += seg + ` class="trunk"/>`; else d += seg + `/>`;
-      if (depth > 6 || len < 8) return;
-      const n = depth < 2 ? 2 : 2 + (Math.random() < .4);
-      for (let i = 0; i < n; i++) {
-        const spread = (Math.random() - .5) * 1.1 + (i - (n - 1) / 2) * .45;
-        branch(x2, y2, len * (.62 + Math.random() * .18), ang + spread, Math.max(w * .62, 1), depth + 1);
-      }
-    }
-    [[90, 1.0], [250, .7], [640, .55], [800, .8]].forEach(([x, s]) =>
-      branch(x + Math.random() * 30, H, 150 * s, Math.PI / 2 + (Math.random() - .5) * .15, 14 * s, 0));
-    svg.innerHTML = trunks + d;
-  }
-
   function drawMenace() {
-    const spots = [[6,8,-12],[16,24,8],[4,70,-6],[60,6,10],[72,72,-14],[84,20,6]];
+    const spots = [[3,4,-12],[16,9,8],[3,26,-6],[3,48,10],[16,60,-14]];
     $("menace").innerHTML = spots.map(([l,t,r]) =>
       `<b style="left:${l}%;top:${t}%;--r:${r}deg;animation-delay:${(Math.random()*1.2).toFixed(2)}s">ゴ</b>`).join("");
   }
@@ -238,7 +207,7 @@
   }
   $("bMenace").onclick = () => setMenace(document.body.classList.contains("calm"));
 
-  /* 按钮 2：时停 5 秒，之后跳回真实时间 */
+  /* 按钮 2：时停 5 秒，画面反色定格，之后跳回真实时间 */
   function banner(text, ms) {
     const b = $("banner"); b.textContent = text; b.classList.add("show");
     setTimeout(() => b.classList.remove("show"), ms);
@@ -254,19 +223,19 @@
     }, 5000);
   };
 
-  /* 按钮 3：配色 */
-  function setPal(i) {
-    const [k, label] = PALS[i];
-    document.body.dataset.p = k; $("bPal").textContent = label; $("bPal").dataset.i = i;
-    store.set("jojo-pal", String(i));
+  /* 按钮 3：镜头推到画里不同的人 */
+  function setView(i) {
+    const [k, label] = VIEWS[i];
+    document.body.dataset.v = k; $("bView").textContent = label; $("bView").dataset.i = i;
+    store.set("jojo-view", String(i));
   }
-  $("bPal").onclick = () => setPal((+$("bPal").dataset.i + 1) % PALS.length);
+  $("bView").onclick = () => setView((+$("bView").dataset.i + 1) % VIEWS.length);
 
-  const qp = new URLSearchParams(location.search).get("p");
-  const qi = PALS.findIndex(p => p[0] === qp);
-  setPal(qi >= 0 ? qi : (+store.get("jojo-pal") || 0));
+  const qv = new URLSearchParams(location.search).get("v");
+  const qi = VIEWS.findIndex(v => v[0] === qv);
+  setView(qi >= 0 ? qi : (+store.get("jojo-view") || 0));
   setMenace(store.get("jojo-menace") !== "0");
-  drawTrees(); drawMenace(); tick();
+  drawMenace(); tick();
   setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - new Date().getMilliseconds());
 </script>
 </body>
