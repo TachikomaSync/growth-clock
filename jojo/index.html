@@ -102,6 +102,8 @@
     color: var(--paper); -webkit-text-stroke: .5cqmin var(--ink); paint-order: stroke fill;
     opacity: 0; transform: skewX(-8deg) scale(.7); transition: opacity .3s, transform .3s;
   }
+  .date { transition: opacity .3s; }
+  body.stopped .date { opacity: 0; }
   .banner.show { opacity: 1; transform: skewX(-8deg) scale(1); }
 
   @media (prefers-reduced-motion: reduce) { .win, .sill, .statue, .riders, .panel { transform: none !important; } }
