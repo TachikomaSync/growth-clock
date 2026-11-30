@@ -6,96 +6,90 @@
 <title>JOJO Clock</title>
 <style>
   :root {
-    --ink: #0f2a3a;
+    --ink: #10202c;
     --sky: #27a3dc;
-    --pink: #e2508f;
-    --gold: #c9962f;
-    /* 玻璃框位置：前后两层人物都靠它对齐 */
-    --gl: 4cqw; --gt: 28cqh; --gw: 64cqw; --gh: 62cqh;
+    --pink: #ff7fb3;
+    --gold: #ffd36b;
+    --gl: 4cqw; --gt: 28cqh; --gw: 64cqw; --gh: 62cqh;   /* 玻璃框位置 */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #191919; overflow: hidden; }
   body { font-family: "Futura", "Avenir Next", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
-
   .scene { position: relative; width: 100%; height: 100%; container-type: size; --px: 0px; --py: 0px; cursor: pointer; }
-  .layer { position: absolute; inset: 0; }
 
-  /* 玻璃后面：原画的天空和树 */
+  /* 框外：漫画集中线 */
+  .burst {
+    position: absolute; left: calc(var(--gl) + var(--gw)); top: 55%; width: 220cqmax; height: 220cqmax; transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(rgba(255,255,255,.13) 0 1.2deg, transparent 1.2deg 7deg);
+    -webkit-mask: radial-gradient(circle, transparent 14%, #000 38%); mask: radial-gradient(circle, transparent 14%, #000 38%);
+    animation: spin 40s linear infinite;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* 框里：清清楚楚的原画 */
   .backdrop {
     position: absolute; left: var(--gl); top: var(--gt); width: var(--gw); height: var(--gh);
     border-radius: 3cqmin; overflow: hidden; background: var(--sky);
   }
-  .backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.1) translate(calc(var(--px) * -.3), calc(var(--py) * -.3)); }
+  .backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.08) translate(calc(var(--px) * -.3), calc(var(--py) * -.3)); }
 
-  /* 人物（前后两份完全重合） */
-  .statue, .riders { position: absolute; will-change: transform; }
-  .statue { right: calc(100cqw - var(--gl) - var(--gw) + .6cqmin); bottom: calc(100cqh - var(--gt) - var(--gh)); height: 86cqh;
+  /* 透明玻璃框：只有一圈亮边 */
+  .glass { position: absolute; left: var(--gl); top: var(--gt); width: var(--gw); height: var(--gh); border-radius: 3cqmin; pointer-events: none;
+           box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 2.5cqmin 6cqmin rgba(0,0,0,.55), 0 0 5cqmin rgba(140,210,255,.22); }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2cqmin;
+    background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.18) 35%, rgba(170,225,255,.55) 65%, rgba(255,255,255,.25));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .glass::after { /* 内沿细高光 + 划过的反光 */
+    content: ""; position: absolute; inset: 2cqmin; border-radius: 1.5cqmin; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+    background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.22) 47%, transparent 54%) -200% 0 / 300% 100% no-repeat;
+    animation: sheen 7s ease-in-out infinite;
+  }
+  @keyframes sheen { 0%, 70% { background-position: 150% 0; } 100% { background-position: -150% 0; } }
+
+  /* 人物：只有一份，清清楚楚，压在框边上冲出来 */
+  .statue, .riders { position: absolute; will-change: transform; filter: drop-shadow(0 1.6cqmin 1.6cqmin rgba(0,0,0,.6)); }
+  .statue { right: calc(100cqw - var(--gl) - var(--gw) + .6cqmin); bottom: calc(100cqh - var(--gt) - var(--gh) + 2cqmin); height: 86cqh;
+            -webkit-mask: linear-gradient(to left, transparent 0, #000 18%); mask: linear-gradient(to left, transparent 0, #000 18%);
             transform: translate(var(--px), var(--py)) scale(var(--s, 1)); transform-origin: 50% 100%; }
-  .riders { left: calc(var(--gl) + var(--gw) - 30cqh); bottom: 3cqh; height: 78cqh;
-            transform: translate(calc(var(--px) * 1.7), calc(var(--py) * 1.7)) scale(var(--s, 1)); transform-origin: 50% 30%; }
-  .front .statue, .front .riders { filter: drop-shadow(0 1.6cqmin 1.8cqmin rgba(0,0,0,.55)); }
+  .riders { left: calc(var(--gl) + var(--gw) - 21cqh); bottom: 3cqh; height: 78cqh;
+            transform: translate(calc(var(--px) * 1.7), calc(var(--py) * 1.7)) scale(var(--s, 1)); transform-origin: 30% 60%; }
 
-  /* 磨砂玻璃：把后面那份人物和画都磨糊 */
-  .glass {
-    position: absolute; left: var(--gl); top: var(--gt); width: var(--gw); height: var(--gh);
-    border-radius: 3cqmin;
-    background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.32) 45%, rgba(220,240,252,.42));
-    -webkit-backdrop-filter: blur(7px) saturate(1.35); backdrop-filter: blur(7px) saturate(1.35);
-    border: 1.5px solid rgba(255,255,255,.85);
-    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35), 0 3cqmin 7cqmin rgba(0,0,0,.5);
-    overflow: hidden;
-  }
-  .glass::after { /* 一道斜反光 */
-    content: ""; position: absolute; top: -40%; left: -30%; width: 35%; height: 180%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
-    transform: rotate(22deg); animation: sheen 7s ease-in-out infinite;
-  }
-  @keyframes sheen { 0%, 70% { left: -40%; } 100% { left: 120%; } }
-
-  /* 玻璃外：只露出冲出框的部分 */
-  .front {
-    -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) var(--gl) var(--gt) / var(--gw) var(--gh) no-repeat;
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat exclude, linear-gradient(#000 0 0) var(--gl) var(--gt) / var(--gw) var(--gh) no-repeat;
-  }
-  /* 漫画集中线：从玻璃中心往外冲 */
-  .burst {
-    position: absolute; left: calc(var(--gl) + var(--gw)); top: 55%; width: 220cqmax; height: 180cqmax; transform: translate(-50%, -50%);
-    background: repeating-conic-gradient(rgba(255,255,255,.16) 0 1.2deg, transparent 1.2deg 7deg);
-    -webkit-mask: radial-gradient(circle, transparent 18%, #000 40%); mask: radial-gradient(circle, transparent 18%, #000 40%);
-    animation: spin 40s linear infinite; opacity: .8;
-  }
-  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-
-  /* 玻璃里：ADHD 友好的时间 */
+  /* 框里的时间：白字黑描边，压在画上也看得清 */
   .clock {
-    position: absolute; left: calc(var(--gl) + 4.5cqmin); top: calc(var(--gt) + 3.5cqmin);
-    width: min(44cqw, 60cqh); color: var(--ink);
+    position: absolute; left: calc(var(--gl) + 5cqmin); top: calc(var(--gt) + 4cqmin);
+    width: min(44cqw, 60cqh); color: #fff;
     display: flex; flex-direction: column; gap: 1.6cqmin;
     transform: translate(calc(var(--px) * -.3), calc(var(--py) * -.3));
+    --stroke: min(.55cqw, .75cqh);
   }
-  .date { font-size: min(3.8cqw, 5.2cqh); font-weight: 700; letter-spacing: .14em; opacity: .75; }
+  .date, .hm, .ss, .lbl { -webkit-text-stroke: var(--stroke) var(--ink); paint-order: stroke fill; }
+  .date { font-size: min(3.8cqw, 5.2cqh); font-weight: 800; letter-spacing: .14em; }
   .date b { color: var(--pink); }
-  .time { display: flex; align-items: baseline; gap: .8cqw; }
-  .hm { font-size: min(12cqw, 17cqh); line-height: .95; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .ss { font-size: min(4.4cqw, 6cqh); font-weight: 700; color: var(--pink); font-variant-numeric: tabular-nums; }
+  .time { display: flex; align-items: baseline; gap: .8cqw; transform: skewX(-6deg); }
+  .hm { font-size: min(12cqw, 17cqh); line-height: .95; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+        -webkit-text-stroke: calc(var(--stroke) * 1.6) var(--ink); text-shadow: .9cqmin .9cqmin 0 var(--ink); }
+  .ss { font-size: min(4.4cqw, 6cqh); font-weight: 800; color: var(--pink); font-variant-numeric: tabular-nums; }
   .row { display: flex; align-items: center; gap: 2.2cqmin; }
   .ring {
     --left: 60; flex: none; width: min(8.5cqw, 11.5cqh); aspect-ratio: 1; border-radius: 50%;
-    background: conic-gradient(var(--pink) calc(var(--left) * 6deg), rgba(15,42,58,.12) 0);
-    -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%); mask: radial-gradient(circle, transparent 52%, #000 54%);
+    background: conic-gradient(var(--pink) calc(var(--left) * 6deg), rgba(255,255,255,.85) 0);
+    border: .5cqmin solid var(--ink); box-shadow: .5cqmin .5cqmin 0 var(--ink);
   }
-  .lbl { font-size: min(3.5cqw, 4.8cqh); line-height: 1.3; font-weight: 600; }
-  .lbl strong { font-size: 1.3em; font-weight: 800; white-space: nowrap; }
+  .lbl { font-size: min(3.5cqw, 4.8cqh); line-height: 1.3; font-weight: 700; }
+  .lbl strong { font-size: 1.3em; font-weight: 900; white-space: nowrap; }
   .pill {
     display: inline-flex; align-items: center; gap: 1.2cqmin; align-self: flex-start;
-    padding: .9cqmin 2.2cqmin; border-radius: 99px; background: rgba(15,42,58,.88); color: #fff;
-    font-size: min(3.3cqw, 4.5cqh); font-weight: 600; white-space: nowrap;
+    padding: .9cqmin 2.2cqmin; border-radius: 99px; background: rgba(16,32,44,.9); color: #fff;
+    font-size: min(3.3cqw, 4.5cqh); font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,.35);
   }
-  .pill strong { color: #ffd36b; font-weight: 800; }
-  body.night .pill strong { color: #ff9cc6; }
+  .pill strong { color: var(--gold); font-weight: 800; }
+  body.night .pill strong { color: var(--pink); }
 
-  /* 点一下：时停 + 人物重新冲出来 */
+  /* 点一下：时停 */
   body.stopped .backdrop img, body.stopped .statue, body.stopped .riders { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
   .banner {
     position: absolute; left: 0; right: 0; top: 4cqh; z-index: 9; text-align: center; pointer-events: none;
@@ -112,12 +106,8 @@
 </head>
 <body>
   <div class="scene" id="scene">
-    <div class="layer back">
-      <div class="backdrop"><img src="bg.jpg" alt=""></div>
-      <img class="statue" src="statue.png" alt="">
-      <img class="riders" src="riders.png" alt="">
-    </div>
-    <div class="glass"></div>
+    <div class="burst"></div>
+    <div class="backdrop"><img src="bg.jpg" alt=""></div>
     <div class="clock">
       <div class="date" id="date"></div>
       <div class="time"><span class="hm" id="hm">00:00</span><span class="ss" id="ss">00</span></div>
@@ -127,11 +117,9 @@
       </div>
       <div class="pill" id="sleep"></div>
     </div>
-    <div class="layer front">
-      <div class="burst"></div>
-      <img class="statue" src="statue.png" alt="">
-      <img class="riders" src="riders.png" alt="">
-    </div>
+    <div class="glass"></div>
+    <img class="statue" src="statue.png" alt="">
+    <img class="riders" src="riders.png" alt="">
     <div class="banner" id="banner"></div>
   </div>
 
