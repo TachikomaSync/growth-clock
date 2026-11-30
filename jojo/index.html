@@ -9,233 +9,181 @@
     --sky: #27a3dc;
     --snow: #e58db6;
     --ink: #141414;
-    --trunk: #6b4a8c;
     --red: #b5322b;
     --gold: #b08a3e;
     --paper: #f4efe4;
+    --night: #ffb3d1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: #191919; }
+  html, body { height: 100%; background: #191919; overflow: hidden; }
   body {
-    padding: 4px;
-    font-family: "Futura", "Avenir Next Condensed", "Arial Black", "PingFang SC", sans-serif;
-    color: var(--ink);
+    font-family: "Futura", "Avenir Next", "PingFang SC", sans-serif;
+    color: var(--paper);
     -webkit-font-smoothing: antialiased;
-    overflow: hidden;
     user-select: none; -webkit-user-select: none;
   }
 
-  .frame {
-    --h: min(58vh, 13.5vw);
-    position: relative;
-    height: 100%;
-    display: grid;
-    grid-template-columns: 1fr 30%;
-    grid-template-rows: 1fr 28%;
-    gap: 3px;
-    background: var(--ink);
-    border: 3px solid var(--ink);
-  }
-  .stage, .date, .ctrl { position: relative; overflow: hidden; }
+  .scene { position: relative; width: 100%; height: 100%; container-type: size; --px: 0px; --py: 0px; }
 
-  /* 左：原画，按钮推镜头 */
-  .stage { grid-row: 1 / 3; background: var(--sky); container-type: size; }
-  .art {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 40%;
-    transform-origin: 50% 40%;
-    transition: transform .9s cubic-bezier(.2,.8,.2,1), transform-origin .9s cubic-bezier(.2,.8,.2,1), filter .5s;
+  /* 窗框：上/左/右边在人物后面，下边单独一条压住雕像 */
+  .win {
+    position: absolute; left: 3cqw; right: 5cqw; top: 27cqh; bottom: 9cqh;
+    border: 1.4cqmin solid var(--ink);
+    outline: 1cqmin solid var(--gold);
+    box-shadow: 0 0 0 1.8cqmin var(--red), 0 0 0 2.4cqmin var(--ink), 0 2cqmin 4cqmin rgba(0,0,0,.6);
+    overflow: hidden; z-index: 1;
+    transform: translate(calc(var(--px) * -.4), calc(var(--py) * -.4));
   }
-  body[data-v="riders"] .art { transform: scale(2.3); transform-origin: 47% 40%; }
-  body[data-v="statue"] .art { transform: scale(1.9); transform-origin: 84% 12%; }
-
-  /* 时间：压在画面下方的空蓝里 */
-  .time {
-    position: absolute; left: 0; right: 0; bottom: 4%;
-    transform: skewX(-8deg);
-    display: flex; align-items: flex-end; justify-content: center; gap: 1.5cqw;
+  .win .bg {
+    position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; object-position: 50% 40%;
+    filter: blur(2px) saturate(1.2); transition: filter .5s;
+  }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(14,40,60,.8) 0 45%, rgba(14,40,60,.2) 72%, transparent); }
+  .sill {
+    position: absolute; left: calc(3cqw - 2.4cqmin); right: calc(5cqw - 2.4cqmin); bottom: calc(9cqh - 2.4cqmin); height: 4.8cqmin;
+    background: linear-gradient(var(--ink) 0 20%, var(--red) 20% 45%, var(--ink) 45% 60%, var(--gold) 60% 80%, var(--ink) 80%);
     z-index: 3;
-  }
-  .num {
-    font-size: min(20cqw, 24cqh); line-height: .9; font-weight: 900;
-    letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
-    color: var(--paper);
-    -webkit-text-stroke: min(.8cqw, .9cqh) var(--ink);
-    paint-order: stroke fill;
-    text-shadow: min(1.2cqw, 1.4cqh) min(1.2cqw, 1.4cqh) 0 var(--ink);
-  }
-  .colon { font-size: min(15cqw, 17cqh); color: var(--red); -webkit-text-stroke: min(.7cqw, .8cqh) var(--ink); paint-order: stroke fill; align-self: center; }
-  .sec { font-size: min(8cqw, 9cqh); color: var(--snow); margin-bottom: 1.5cqh; }
-  .pop { animation: pop .28s ease-out; }
-  @keyframes pop { 0% { transform: scale(1.18) rotate(-3deg); } 100% { transform: none; } }
-
-  /* ゴゴゴ */
-  .menace { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-  .menace b {
-    position: absolute; font-family: "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 900;
-    font-size: min(8cqw, 8cqh); color: #8a3fb0;
-    -webkit-text-stroke: min(.45cqw, .45cqh) var(--ink); paint-order: stroke fill;
-    animation: shake 1.4s ease-in-out infinite;
-  }
-  body.calm .menace { display: none; }
-  @keyframes shake {
-    0%,100% { transform: translate(0,0) rotate(var(--r)) scale(1); opacity: .95; }
-    50% { transform: translate(2px,-3px) rotate(var(--r)) scale(1.08); opacity: .7; }
+    transform: translate(calc(var(--px) * -.4), calc(var(--py) * -.4));
   }
 
-  /* 右：日期，左边借原画那条金红黑边 */
-  .date {
-    container-type: inline-size;
-    background: var(--paper);
-    display: flex; flex-direction: column; justify-content: center; padding: 0 10% 0 16%;
+  /* 抠出来的人物：越靠前移动越多，形成景深 */
+  .statue {
+    position: absolute; z-index: 2; cursor: pointer;
+    right: calc(5cqw + 1.4cqmin); bottom: 9cqh; height: 88cqh;
+    filter: drop-shadow(-1.2cqmin 1cqmin 1.2cqmin rgba(0,0,0,.55));
+    transform: translate(var(--px), var(--py));
+    transition: filter .5s;
   }
-  .date::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8%;
-    background: linear-gradient(90deg, var(--gold) 0 35%, var(--red) 35% 70%, var(--ink) 70%);
+  .riders {
+    position: absolute; z-index: 4; pointer-events: none;
+    right: 9cqw; bottom: 0; height: 52cqh;
+    filter: drop-shadow(0 1.4cqmin 1.4cqmin rgba(0,0,0,.6));
+    transform: translate(calc(var(--px) * 1.7), calc(var(--py) * 1.7));
+    transition: filter .5s;
   }
-  .day {
-    font-size: min(calc(var(--h) * .95), 42cqi); line-height: .85; font-weight: 900;
-    color: var(--red); -webkit-text-stroke: min(calc(var(--h) * .025), 1.1cqi) var(--ink); paint-order: stroke fill;
-    text-shadow: min(calc(var(--h) * .04), 1.8cqi) min(calc(var(--h) * .04), 1.8cqi) 0 var(--ink);
-    transform: skewX(-8deg);
-  }
-  .month { margin-top: 6cqi; font-size: min(calc(var(--h) * .13), 7.5cqi); letter-spacing: .25em; font-weight: 700; white-space: nowrap; }
-  .week { margin-top: 3cqi; font-size: min(calc(var(--h) * .12), 7.5cqi); letter-spacing: .15em; color: var(--trunk); font-weight: 700; white-space: nowrap; }
 
-  /* 右下：按钮 */
-  .ctrl { container-type: inline-size; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 3px; background: var(--ink); }
-  .ctrl button {
-    border: 0; cursor: pointer; font: inherit; font-weight: 900;
-    font-size: min(calc(var(--h) * .11), 8.5cqi); letter-spacing: .06em; white-space: nowrap;
-    background: var(--gold); color: var(--ink);
-    transition: background .2s, transform .1s;
+  /* 框里：ADHD 友好的时间 */
+  .panel {
+    position: absolute; z-index: 2; left: calc(3cqw + 5cqmin); top: calc(27cqh + 3cqmin);
+    width: min(50cqw, 70cqh); display: flex; flex-direction: column; gap: 1.8cqmin;
+    transform: translate(calc(var(--px) * -.4), calc(var(--py) * -.4));
   }
-  .ctrl button:active { transform: scale(.96); }
-  .ctrl button.on { background: var(--red); color: var(--paper); }
-  .ctrl button:focus-visible { outline: 3px solid var(--paper); outline-offset: -5px; }
+  .date { position: absolute; z-index: 2; left: 4cqw; top: 6cqh; font-size: min(7cqw, 11cqh); letter-spacing: .1em; font-weight: 900; color: var(--paper);
+    -webkit-text-stroke: .35cqmin var(--ink); paint-order: stroke fill; transform: skewX(-6deg); }
+  .date b { color: var(--snow); font-weight: 700; }
+  .time { display: flex; align-items: baseline; gap: .6cqw; transform: skewX(-6deg); }
+  .hm {
+    font-size: min(15cqw, 19cqh); line-height: .9; font-weight: 900; letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums; color: var(--paper);
+    -webkit-text-stroke: min(.7cqw, .9cqh) var(--ink); paint-order: stroke fill;
+    text-shadow: min(1cqw, 1.3cqh) min(1cqw, 1.3cqh) 0 var(--ink);
+  }
+  .ss { font-size: min(5cqw, 7cqh); font-weight: 700; color: var(--snow); font-variant-numeric: tabular-nums; }
 
-  /* 时停：画面反色定格 */
-  body.stopped .art { filter: invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1); }
-  body.stopped .menace b { animation-play-state: paused; }
+  .row { display: flex; align-items: center; gap: 2.4cqmin; }
+  .timer {
+    --left: 60;
+    flex: none; width: min(9cqw, 12cqh); aspect-ratio: 1; border-radius: 50%;
+    background: conic-gradient(var(--red) calc(var(--left) * 6deg), var(--paper) 0);
+    border: .6cqmin solid var(--ink); box-shadow: .5cqmin .5cqmin 0 var(--ink);
+  }
+  .lbl { font-size: min(3.8cqw, 5cqh); line-height: 1.25; font-weight: 600; }
+  .lbl strong { font-size: 1.25em; color: var(--paper); font-weight: 900; white-space: nowrap; }
+  .bar { position: relative; height: min(2.4cqw, 3.2cqh); border-radius: 99px; background: rgba(244,239,228,.25); border: .4cqmin solid var(--ink); overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--gold); }
+  body.night .bar i { background: var(--night); }
+  body.night .sleep strong { color: var(--night); }
+
+  /* 点雕像：时停 */
+  body.stopped .win .bg, body.stopped .statue, body.stopped .riders { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
   .banner {
-    position: absolute; left: 0; right: 30%; top: 20%; transform: translateY(-50%) skewX(-8deg) scale(.6);
-    z-index: 9; text-align: center; pointer-events: none; opacity: 0;
-    font-family: "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 900;
-    font-size: calc(var(--h) * .3); color: var(--paper);
-    -webkit-text-stroke: calc(var(--h) * .015) var(--ink); paint-order: stroke fill;
-    transition: opacity .3s, transform .3s;
+    position: absolute; left: 0; right: 0; top: 7cqh; z-index: 6; text-align: center; pointer-events: none;
+    font-family: "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 900; font-size: min(6.5cqw, 9cqh);
+    color: var(--paper); -webkit-text-stroke: .5cqmin var(--ink); paint-order: stroke fill;
+    opacity: 0; transform: skewX(-8deg) scale(.7); transition: opacity .3s, transform .3s;
   }
-  .banner.show { opacity: 1; transform: translateY(-50%) skewX(-8deg) scale(1); }
-  .ring {
-    position: absolute; left: 35%; top: 45%; width: 10px; height: 10px; border-radius: 50%;
-    border: 6px solid var(--paper); transform: translate(-50%,-50%); z-index: 8; pointer-events: none; opacity: 0;
-  }
-  .ring.go { animation: ring .7s ease-out; }
-  @keyframes ring { 0% { opacity: 1; width: 10px; height: 10px; } 100% { opacity: 0; width: 260%; height: 260%; } }
+  .banner.show { opacity: 1; transform: skewX(-8deg) scale(1); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .menace b, .pop, .ring.go { animation: none; }
-    .art { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .win, .sill, .statue, .riders, .panel { transform: none !important; } }
 </style>
 </head>
-<body data-v="scene">
-  <div class="frame">
-    <div class="stage">
-      <img class="art" src="sbr.jpg" alt="">
-      <div class="menace" id="menace"></div>
-      <div class="time">
-        <span class="num" id="hh">00</span><span class="colon">:</span><span class="num" id="mm">00</span>
-        <span class="num sec" id="ss">00</span>
+<body>
+  <div class="scene" id="scene">
+    <div class="win"><img class="bg" src="bg.jpg" alt=""></div>
+    <div class="date" id="date"></div>
+    <div class="panel">
+      <div class="time"><span class="hm" id="hm">00:00</span><span class="ss" id="ss">00</span></div>
+      <div class="row">
+        <div class="timer" id="timer" role="img" aria-label="这小时剩余时间"></div>
+        <div class="lbl">这小时还剩<br><strong id="left">60</strong> 分钟</div>
       </div>
+      <div class="sleep lbl" id="sleep"></div>
+      <div class="bar"><i id="bar"></i></div>
     </div>
-    <div class="date">
-      <div class="day" id="day">01</div>
-      <div class="month" id="month"></div>
-      <div class="week" id="week"></div>
-    </div>
-    <div class="ctrl">
-      <button id="bMenace" class="on" aria-pressed="true">ゴゴゴ</button>
-      <button id="bWorld">THE WORLD</button>
-      <button id="bView">全景</button>
-    </div>
-    <div class="ring" id="ring"></div>
+    <img class="statue" id="statue" src="statue.png" alt="雕像：点一下时停">
+    <div class="sill"></div>
+    <img class="riders" src="riders.png" alt="">
     <div class="banner" id="banner"></div>
   </div>
 
 <script>
-  const WEEK_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
-  const WEEK_ZH = ["周日","周一","周二","周三","周四","周五","周六"];
-  const MONTH = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const VIEWS = [["scene","全景"],["riders","骑手"],["statue","雕像"]];
+  const WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+  const WAKE = 7 * 60 + 30, SLEEP = 23 * 60;   // 起床 7:30，睡觉 23:00
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
-  };
-
-  function drawMenace() {
-    const spots = [[3,4,-12],[16,9,8],[3,26,-6],[3,48,10],[16,60,-14]];
-    $("menace").innerHTML = spots.map(([l,t,r]) =>
-      `<b style="left:${l}%;top:${t}%;--r:${r}deg;animation-delay:${(Math.random()*1.2).toFixed(2)}s">ゴ</b>`).join("");
-  }
+  const dur = m => (m >= 60 ? Math.floor(m / 60) + " 小时 " : "") + (m % 60) + " 分";
 
   let stopped = false;
-  function setText(el, v) {
-    if (el.textContent === v) return;
-    el.textContent = v;
-    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-  }
   function tick() {
     if (stopped) return;
-    const now = new Date();
-    setText($("hh"), pad(now.getHours()));
-    setText($("mm"), pad(now.getMinutes()));
-    setText($("ss"), pad(now.getSeconds()));
-    $("day").textContent = pad(now.getDate());
-    $("month").textContent = MONTH[now.getMonth()] + " " + now.getFullYear();
-    $("week").textContent = WEEK_EN[now.getDay()] + "  " + WEEK_ZH[now.getDay()];
+    const d = new Date();
+    const h = d.getHours(), m = d.getMinutes(), now = h * 60 + m;
+    $("hm").textContent = pad(h) + ":" + pad(m);
+    $("ss").textContent = pad(d.getSeconds());
+    $("date").innerHTML = `${pad(d.getMonth() + 1)}/${pad(d.getDate())} <b>${WEEK[d.getDay()]}</b>`;
+    const left = 60 - m;
+    $("left").textContent = left;
+    $("timer").style.setProperty("--left", left - d.getSeconds() / 60);
+
+    const awake = now >= WAKE && now < SLEEP;
+    document.body.classList.toggle("night", !awake);
+    if (awake) {
+      $("sleep").innerHTML = `离 23:00 睡觉还有 <strong>${dur(SLEEP - now)}</strong>`;
+      $("bar").style.width = ((now - WAKE) / (SLEEP - WAKE) * 100).toFixed(1) + "%";
+    } else {
+      const over = now >= SLEEP ? now - SLEEP : now + 1440 - SLEEP;
+      $("sleep").innerHTML = `睡觉时间 · 已过 <strong>${dur(over)}</strong>`;
+      $("bar").style.width = (over / (WAKE + 1440 - SLEEP) * 100).toFixed(1) + "%";
+    }
   }
 
-  /* 按钮 1：ゴゴゴ 开关 */
-  function setMenace(on) {
-    document.body.classList.toggle("calm", !on);
-    $("bMenace").classList.toggle("on", on);
-    $("bMenace").setAttribute("aria-pressed", on);
-    store.set("jojo-menace", on ? "1" : "0");
-  }
-  $("bMenace").onclick = () => setMenace(document.body.classList.contains("calm"));
-
-  /* 按钮 2：时停 5 秒，画面反色定格，之后跳回真实时间 */
-  function banner(text, ms) {
-    const b = $("banner"); b.textContent = text; b.classList.add("show");
-    setTimeout(() => b.classList.remove("show"), ms);
-  }
-  $("bWorld").onclick = () => {
+  /* 点雕像：时间停 5 秒 */
+  function banner(t, ms) { const b = $("banner"); b.textContent = t; b.classList.add("show"); setTimeout(() => b.classList.remove("show"), ms); }
+  $("statue").onclick = () => {
     if (stopped) return;
-    const r = $("ring"); r.classList.remove("go"); void r.offsetWidth; r.classList.add("go");
-    stopped = true; document.body.classList.add("stopped"); $("bWorld").classList.add("on");
-    banner("時よ止まれ！", 1600);
-    setTimeout(() => {
-      stopped = false; document.body.classList.remove("stopped"); $("bWorld").classList.remove("on");
-      banner("そして時は動き出す", 1600); tick();
-    }, 5000);
+    stopped = true; document.body.classList.add("stopped"); banner("時よ止まれ！", 1600);
+    setTimeout(() => { stopped = false; document.body.classList.remove("stopped"); banner("そして時は動き出す", 1600); tick(); }, 5000);
   };
 
-  /* 按钮 3：镜头推到画里不同的人 */
-  function setView(i) {
-    const [k, label] = VIEWS[i];
-    document.body.dataset.v = k; $("bView").textContent = label; $("bView").dataset.i = i;
-    store.set("jojo-view", String(i));
+  /* 裸眼 3D：手指/鼠标带动视差，没人动时自己轻轻晃 */
+  const sc = $("scene"); let tx = 0, ty = 0, ux = 0, uy = 0, last = 0;
+  function aim(e) {
+    const r = sc.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+    ux = ((p.clientX - r.left) / r.width - .5) * 2; uy = ((p.clientY - r.top) / r.height - .5) * 2; last = performance.now();
   }
-  $("bView").onclick = () => setView((+$("bView").dataset.i + 1) % VIEWS.length);
+  sc.addEventListener("pointermove", aim); sc.addEventListener("touchmove", aim, { passive: true });
+  function loop(t) {
+    const idle = t - last > 2500;
+    const gx = idle ? Math.sin(t / 2600) * .8 : ux, gy = idle ? Math.cos(t / 3400) * .5 : uy;
+    tx += (gx - tx) * .06; ty += (gy - ty) * .06;
+    const k = Math.min(sc.clientWidth, sc.clientHeight) * .022;
+    sc.style.setProperty("--px", (tx * k).toFixed(2) + "px");
+    sc.style.setProperty("--py", (ty * k * .6).toFixed(2) + "px");
+    requestAnimationFrame(loop);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(loop);
 
-  const qv = new URLSearchParams(location.search).get("v");
-  const qi = VIEWS.findIndex(v => v[0] === qv);
-  setView(qi >= 0 ? qi : (+store.get("jojo-view") || 0));
-  setMenace(store.get("jojo-menace") !== "0");
-  drawMenace(); tick();
+  tick();
   setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - new Date().getMilliseconds());
 </script>
 </body>
