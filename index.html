@@ -7,86 +7,130 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #191919; overflow: hidden; }
-  body { font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #f2efe8; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+  body { font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #e9e3d6; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
 
   .scene {
     position: relative; width: 100%; height: 100%; container-type: size;
+    --paper: #d4cdbd; --sepia: #aaa094; --ink: #8a8174;
     --A: 118cqh;                      /* 原画高度 */
     --W: calc(var(--A) * .6843);      /* 原画宽度（958/1400） */
     --ax: calc(100cqw - 3cqw - var(--W) * .80);   /* 原画左上角 */
     --ay: calc(19cqh - var(--A) * .18);
+    --wl: calc(var(--ax) + var(--W) * .05);        /* 画框左边 */
   }
 
-  /* 原画：整幅放好，只透过玻璃框露出一块 */
+  /* ── 画框：原画清晰，只露一块，液态玻璃边 ── */
   .win {
-    position: absolute; overflow: hidden; border-radius: 1.2cqmin;
-    left: calc(var(--ax) + var(--W) * .05); top: calc(var(--ay) + var(--A) * .18);
+    position: absolute; overflow: hidden; border-radius: 2.4cqmin;
+    left: var(--wl); top: calc(var(--ay) + var(--A) * .18);
     width: calc(var(--W) * .61); height: calc(var(--A) * .595);
   }
   .win img { position: absolute; left: calc(var(--W) * -.05); top: calc(var(--A) * -.18); width: var(--W); height: var(--A); }
-
-  /* 透明玻璃框：一条细亮边 */
   .win::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 0 0 4px rgba(255,255,255,.12), inset 0 1px 6px rgba(255,255,255,.25);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.55),
+      inset 0 1.2cqmin 1.6cqmin -1cqmin rgba(255,255,255,.45),
+      inset 0 -1.2cqmin 1.6cqmin -1cqmin rgba(0,0,0,.35),
+      inset 0 0 0 .5cqmin rgba(255,255,255,.08);
   }
 
-  /* 只抠雕像：和画里的位置完全重合，框外的部分就“出来”了 */
+  /* ── 人物：按轮廓抠，位置和画里重合，框外部分自然出框 ── */
   .statue {
     position: absolute;
-    left: calc(var(--ax) + var(--W) * .5376); top: calc(var(--ay) + var(--A) * .0393);
-    width: calc(var(--W) * .261); height: calc(var(--A) * .7107);
-    -webkit-mask: linear-gradient(to left, transparent 0, #000 9%), linear-gradient(to top, transparent 0, #000 7%); -webkit-mask-composite: source-in;
-    mask: linear-gradient(to left, transparent 0, #000 9%), linear-gradient(to top, transparent 0, #000 7%); mask-composite: intersect;
-    filter: drop-shadow(-.8cqmin .8cqmin 1cqmin rgba(0,0,0,.45));
+    left: calc(var(--ax) + var(--W) * .1785); top: var(--ay);
+    width: calc(var(--W) * .6994); height: calc(var(--A) * .825);
+    filter: drop-shadow(-.6cqmin .6cqmin .9cqmin rgba(0,0,0,.5));
   }
 
-  /* 时间：一种字体，一个强调色 */
-  .clock {
+  /* ── 液态玻璃时间卡 ── */
+  .card {
     position: absolute; top: 50%; transform: translateY(-50%);
-    --cw: min(44cqw, 62cqh, calc(var(--ax) + var(--W) * .05 - 13cqw));
-    width: var(--cw); left: max(6cqw, calc(var(--ax) + var(--W) * .05 - 7cqw - var(--cw)));
-    display: flex; flex-direction: column; gap: 2.6cqmin;
+    left: 4cqw; width: calc(var(--wl) - 9cqw); max-width: 64cqw;
+    padding: 5.5cqh 4.5cqh 5cqh; border-radius: 6cqh;
+    background:
+      radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.10), transparent 55%),
+      linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 60%, rgba(255,255,255,.04));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.32),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      inset 0 0 0 1px rgba(255,255,255,.07),
+      0 2cqh 5cqh rgba(0,0,0,.35);
+    display: flex; flex-direction: column; gap: 2.6cqh;
   }
-  .date { font-size: min(3.6cqw, 5cqh); letter-spacing: .22em; opacity: .6; }
-  .hm { font-size: min(13cqw, 19cqh); line-height: .9; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-  .note { font-size: min(3.4cqw, 4.6cqh); opacity: .75; white-space: nowrap; }
-  .note b { color: #f39cc2; font-weight: 600; opacity: 1; }
-  .line { height: 2px; background: rgba(242,239,232,.15); border-radius: 2px; overflow: hidden; }
-  .line i { display: block; height: 100%; width: 0; background: #f39cc2; }
+  /* 玻璃边缘的流光：左上和右下更亮 */
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 70%, rgba(255,255,255,.25));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+  .date { font-size: 4.4cqh; letter-spacing: .2em; color: var(--sepia); }
+  .meta { font-size: 3.8cqh; color: var(--ink); white-space: nowrap; }
+  .hm { font-size: 19cqh; line-height: .85; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #efe9dc; }
+  .note { font-size: 4.4cqh; color: var(--sepia); white-space: nowrap; }
+  .note b { color: var(--paper); font-weight: 600; }
+
+  /* ── 今天的小时格：每格一个钟点，标真实时间 ── */
+  .hours { display: grid; grid-template-columns: repeat(16, 1fr); gap: .9cqh; }
+  .h { display: flex; flex-direction: column; align-items: center; gap: 1cqh; }
+  .cell { width: 100%; aspect-ratio: 1 / 1.35; border-radius: 1cqh; background: rgba(212,205,189,.12); position: relative; overflow: hidden; }
+  .cell i { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--paper); }
+  .lab { font-size: 2.9cqh; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .h.now .cell { box-shadow: 0 0 0 1px rgba(239,233,220,.75); }
+  .h.now .lab { color: #efe9dc; font-weight: 600; }
+  .night .cell i { background: rgba(212,205,189,.35); }
 </style>
 </head>
 <body>
   <div class="scene">
-    <div class="clock">
-      <div class="date" id="date"></div>
+    <div class="card">
+      <div class="top"><div class="date" id="date"></div><div class="meta" id="meta"></div></div>
       <div class="hm" id="hm">00:00</div>
       <div class="note" id="note"></div>
-      <div class="line"><i id="bar"></i></div>
+      <div class="hours" id="hours"></div>
     </div>
     <div class="win"><img src="jojo/sbr.jpg" alt=""></div>
-    <img class="statue" src="jojo/statue.png" alt="">
+    <img class="statue" src="jojo/statue_clean.png" alt="">
   </div>
 
 <script>
   const WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
   const WAKE = 7 * 60 + 30, SLEEP = 23 * 60;   // 起床 7:30，睡觉 23:00
+  const FIRST = 7;                               // 小时格从 07 点开始，到 22 点（共 16 格）
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
   const dur = m => (m >= 60 ? Math.floor(m / 60) + " 小时 " : "") + (m % 60) + " 分";
 
+  const box = $("hours");
+  for (let i = 0; i < 16; i++) {
+    box.insertAdjacentHTML("beforeend", `<div class="h"><div class="cell"><i></i></div><div class="lab">${pad(FIRST + i)}</div></div>`);
+  }
+  const cells = [...box.children];
+
   function tick() {
-    const d = new Date(), h = d.getHours(), m = d.getMinutes(), now = h * 60 + m;
+    const d = new Date(); const T = new URLSearchParams(location.search).get("t"); if (T) d.setHours(+T.split(":")[0], +T.split(":")[1]); const h = d.getHours(), m = d.getMinutes(), now = h * 60 + m;
     $("hm").textContent = pad(h) + ":" + pad(m);
     $("date").textContent = `${pad(d.getMonth() + 1)}.${pad(d.getDate())}  ${WEEK[d.getDay()]}`;
-    if (now >= WAKE && now < SLEEP) {
-      $("note").innerHTML = `离睡觉还有 <b>${dur(SLEEP - now)}</b>`;
-      $("bar").style.width = ((now - WAKE) / (SLEEP - WAKE) * 100).toFixed(1) + "%";
-    } else {
-      const over = now >= SLEEP ? now - SLEEP : now + 1440 - SLEEP;
-      $("note").innerHTML = `该睡了 · 已过 <b>${dur(over)}</b>`;
-      $("bar").style.width = (over / (WAKE + 1440 - SLEEP) * 100).toFixed(1) + "%";
-    }
+    const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    $("meta").textContent = `本月 ${d.getDate()}/${days} 天`;
+
+    const awake = now >= WAKE && now < SLEEP;
+    $("note").innerHTML = awake
+      ? `离 23:00 睡觉还有 <b>${dur(SLEEP - now)}</b>`
+      : `该睡了 · 已过 <b>${dur(now >= SLEEP ? now - SLEEP : now + 1440 - SLEEP)}</b>`;
+    box.classList.toggle("night", !awake);
+
+    cells.forEach((el, i) => {
+      const start = Math.max((FIRST + i) * 60, WAKE), end = (FIRST + i + 1) * 60;
+      let p;
+      if (!awake) p = 1;
+      else p = Math.min(1, Math.max(0, (now - start) / (end - start)));
+      el.querySelector("i").style.height = (p * 100).toFixed(1) + "%";
+      el.classList.toggle("now", awake && h === FIRST + i);
+    });
   }
   tick();
   setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
