@@ -82,6 +82,33 @@
   .h.now .cell { box-shadow: 0 0 0 1px rgba(239,233,220,.75); }
   .h.now .lab { color: #efe9dc; font-weight: 600; }
   .night .cell i { background: rgba(212,205,189,.35); }
+
+  /* ── 窄屏（手机）：画和雕像靠右，玻璃卡在左边压住画框一角 ── */
+  @container (max-aspect-ratio: 8/5) {
+    .scene {
+      --A: 110cqh;
+      --ax: calc(100cqw - 2cqw - var(--W) * .878);
+      --ay: calc(50cqh - var(--A) * .475);
+    }
+    .card {
+      z-index: 2; left: 4cqw; width: 58cqw; max-width: none;
+      padding: 3.6cqw 3.6cqw 3.2cqw; border-radius: 5cqw; gap: 2.2cqw;
+      background:
+        radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(160deg, rgba(42,42,42,.9), rgba(26,26,26,.9));
+    }
+    .date { font-size: 3.4cqw; letter-spacing: .12em; }
+    .meta { font-size: 3cqw; }
+    .hm { font-size: 14cqw; }
+    .note { font-size: 3.3cqw; white-space: normal; }
+    .hours { gap: .6cqw; }
+    .h { gap: .8cqw; }
+    .cell { border-radius: .7cqw; }
+    .lab { font-size: 2.5cqw; }
+    .h:nth-child(even) .lab { visibility: hidden; }
+    .h.now .lab { visibility: visible; }
+    .h:has(+ .h.now) .lab, .h.now + .h .lab { visibility: hidden; }
+  }
 </style>
 </head>
 <body>
