@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOJO Menu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #191919; overflow: hidden; }
+  body { font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #f2efe8; -webkit-font-smoothing: antialiased; }
+
+  .menu {
+    width: 100%; height: 100%; container-type: size;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4cqh 5cqw; gap: 4cqh;
+  }
+
+  .part { display: flex; flex-direction: column; gap: 1.6cqh; min-width: 0; width: 100%; }
+  .head { display: flex; align-items: baseline; gap: .8em; font-size: min(3.2cqw, 4.2cqh); letter-spacing: .22em; }
+  .head .no { color: #f39cc2; font-weight: 600; }
+  .head .name { opacity: .6; }
+  .head .go { margin-left: auto; color: #f39cc2; letter-spacing: .05em; font-weight: 700; font-style: italic; }
+
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); column-gap: 1.2em; border-top: 1px solid rgba(242,239,232,.14); }
+  @container (min-aspect-ratio: 2/1) { .grid { --cols: 3; } }
+
+  a {
+    display: flex; align-items: baseline; gap: .7em;
+    padding: 1.7cqh .2em; border-bottom: 1px solid rgba(242,239,232,.14);
+    color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden;
+  }
+  a .t { font-size: min(4.6cqw, 6.2cqh); font-weight: 700; font-style: italic; letter-spacing: .01em; }
+  a .s { font-size: min(3cqw, 4cqh); opacity: .5; }
+  a .k { margin-left: auto; padding-right: .4em; font-size: min(3cqw, 4cqh); color: #f39cc2; opacity: 0; transform: translateX(-.4em); transition: opacity .15s, transform .15s; }
+  a:hover .t { color: #f39cc2; }
+  a:hover .k { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+  <div class="menu">
+    <section class="part">
+      <div class="head"><span class="no">PART Ⅰ</span><span class="name">学</span><span class="go">ゴゴゴ</span></div>
+      <nav class="grid">
+        <a href="https://www.notion.so/57df01f8e9e083558b9f8175008971e6" target="_blank" rel="noopener"><span class="t">English</span><span class="s">英语</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/231f01f8e9e082048e1801c53b52d3fd" target="_blank" rel="noopener"><span class="t">Mixing</span><span class="s">混音</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/f44f01f8e9e083df94940179b7f251e1" target="_blank" rel="noopener"><span class="t">Photo</span><span class="s">摄影</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/b0cf01f8e9e08254831f81d567002e36" target="_blank" rel="noopener"><span class="t">AI</span><span class="s">入门</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/40af01f8e9e081a5b09febbd6c68d2a7" target="_blank" rel="noopener"><span class="t">Mind</span><span class="s">心理</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/411f01f8e9e0814ba1a8f056986298ac" target="_blank" rel="noopener"><span class="t">Log</span><span class="s">学习记录</span><span class="k">→</span></a>
+      </nav>
+    </section>
+    <section class="part">
+      <div class="head"><span class="no">PART Ⅱ</span><span class="name">日常</span></div>
+      <nav class="grid">
+        <a href="https://www.notion.so/b74f01f8e9e083799f4d81e37aa3c2c7" target="_blank" rel="noopener"><span class="t">Ledger</span><span class="s">账本</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/2e3f01f8e9e083babab00199040578b1" target="_blank" rel="noopener"><span class="t">Keys</span><span class="s">密码本</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/246f01f8e9e08382a85b011ad06f6aca" target="_blank" rel="noopener"><span class="t">Vision</span><span class="s">愿景</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/750f01f8e9e0822b8aed81d34101cc21" target="_blank" rel="noopener"><span class="t">Skin</span><span class="s">护肤</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/ca2f01f8e9e083cd9aec0178500b3d57" target="_blank" rel="noopener"><span class="t">Subs</span><span class="s">订阅</span><span class="k">→</span></a>
+        <a href="https://www.notion.so/200f01f8e9e083b88c95011d63619bcf" target="_blank" rel="noopener"><span class="t">Guide</span><span class="s">指南</span><span class="k">→</span></a>
+      </nav>
+    </section>
+  </div>
+</body>
+</html>
