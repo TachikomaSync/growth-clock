@@ -45,9 +45,9 @@
 
   /* ── 时间：透明底，直接浮在 Notion 页面上，用画里的蓝 ── */
   .card {
-    position: absolute; top: 50%; transform: translateY(-50%);
+    position: absolute; top: 2.5cqh;      /* 顶对齐：和 Notion 右边的 PART I 一条线 */
     left: 4cqw; width: calc(var(--wl) - 9cqw); max-width: 64cqw;
-    padding: 5.5cqh 0 5cqh;
+    padding: 0;
     display: flex; flex-direction: column; gap: 2.6cqh;
   }
 
@@ -82,6 +82,7 @@
       --ay: calc(50cqh - var(--A) * .475);
     }
     .card {
+      top: 50%; transform: translateY(-50%);   /* 手机上 Notion 分栏会竖排，仍然居中 */
       left: 4cqw; width: calc(var(--wl) - 8cqw); max-width: none;
       padding: 0; gap: 2.2cqw;
     }
