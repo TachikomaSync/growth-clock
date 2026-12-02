@@ -8,79 +8,78 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: transparent; }
   body {
-    font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #e9e3d6;
+    font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #1d3461;
     -webkit-font-smoothing: antialiased; padding: 6px 8px;
-    --paper: #d4cdbd; --sepia: #aaa094; --ink: #8a8174; --dim: rgba(212,205,189,.12); --line: rgba(212,205,189,.14);
+    --navy: #1d3461; --blue: #2f5591; --mid: #6f8db8; --mist: #a9bbd3; --pale: #dde5ef; --pearl: #f4f6f9; --line: rgba(29,52,97,.10);
   }
   .wrap { container-type: inline-size; display: grid; gap: 10px; min-width: 0; }
   .wrap > *, .top > * { min-width: 0; }
 
+
   .card {
     position: relative; border-radius: 18px; padding: 15px 18px;
-    background:
-      radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.09), transparent 55%),
-      linear-gradient(160deg, rgba(42,42,42,.95), rgba(24,24,24,.95));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.25);
+    background: linear-gradient(165deg, #ffffff 0%, var(--pearl) 45%, #e9eef5 100%);
+    box-shadow: 0 6px 18px rgba(29,52,97,.10), inset 0 0 0 1px rgba(255,255,255,.95), inset 0 -1px 0 rgba(29,52,97,.06);
   }
-  .card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 70%, rgba(255,255,255,.22));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  .label { font-size: 11px; letter-spacing: .22em; color: var(--sepia); text-transform: uppercase; }
-  .label b { color: var(--paper); font-weight: 600; letter-spacing: .08em; }
+  .label { font-size: 11px; letter-spacing: .22em; color: var(--mid); }
+  .label b { color: var(--navy); font-weight: 700; letter-spacing: .08em; }
   .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 11px; gap: 12px; }
-  .muted { color: var(--ink); font-size: 12px; }
+  .muted { color: var(--mist); font-size: 12px; }
+
+  /* 「今天」卡底部：自绘的风线与远去的鸟群 */
+  .card.birds { overflow: hidden; padding-bottom: 74px; }
+  .card.birds > * { position: relative; z-index: 1; }
+  .card.birds .sky { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; width: 100%; z-index: 0; pointer-events: none; }
+  .card.birds .flock { position: absolute; right: 18px; bottom: 36px; width: 64px; height: 22px; z-index: 0; pointer-events: none; }
 
   /* 今天 */
-  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; }
+  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; }
   @container (max-width: 560px) { .top { grid-template-columns: 1fr; } }
   .nums { display: flex; gap: 22px; align-items: flex-end; }
-  .num b { display: block; font-size: 40px; font-weight: 600; line-height: .95; color: #efe9dc; font-variant-numeric: tabular-nums; }
-  .num span { font-size: 12px; color: var(--sepia); }
-  .num small { font-size: 18px; color: var(--sepia); font-weight: 500; }
-  .stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 16px 0 8px; background: var(--dim); }
-  .stack i:nth-child(1) { background: var(--paper); }
-  .stack i:nth-child(2) { background: var(--sepia); opacity: .7; }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--sepia); flex-wrap: wrap; }
-  .legend em { font-style: normal; color: var(--paper); font-weight: 600; }
+  .num b { display: block; font-size: 40px; font-weight: 600; line-height: .95; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .num span { font-size: 12px; color: var(--mid); }
+  .num small { font-size: 18px; color: var(--mid); font-weight: 500; }
+  .stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 16px 0 8px; background: var(--pale); }
+  .stack i:nth-child(1) { background: var(--navy); }
+  .stack i:nth-child(2) { background: var(--mid); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--mid); flex-wrap: wrap; }
+  .legend em { font-style: normal; color: var(--navy); font-weight: 600; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
 
   /* 今天要背 */
-  .list { list-style: none; display: grid; gap: 7px; counter-reset: n; }
+  .list { list-style: none; display: grid; gap: 7px; }
   .list li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.35; }
-  .list .no { color: var(--ink); font-variant-numeric: tabular-nums; font-size: 12px; }
-  .list .pt { color: #e9e3d6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
-  .tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--sepia); }
-  .tag.new { color: #191919; background: var(--paper); border-color: var(--paper); }
+  .list .no { color: var(--mist); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .list .pt { color: var(--navy); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--mid); background: #fff; }
+  .tag.new { color: #fff; background: var(--blue); border-color: var(--blue); }
 
   /* 本周矩阵 */
-  .matrix { display: grid; grid-template-columns: 92px repeat(7, minmax(0,1fr)) 74px; gap: 6px 6px; align-items: center; }
-  .mh { font-size: 11px; color: var(--ink); text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
-  .mh.today { color: #efe9dc; font-weight: 600; }
-  .rn { font-size: 13px; color: var(--paper); white-space: nowrap; }
-  .c { height: 20px; border-radius: 6px; background: var(--dim); }
-  .c.on { background: var(--paper); }
+  .matrix { display: grid; grid-template-columns: 92px repeat(7, minmax(0,1fr)) 74px; gap: 6px; align-items: center; }
+  .mh { font-size: 11px; color: var(--mist); text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .mh.today { color: var(--navy); font-weight: 700; }
+  .rn { font-size: 13px; color: var(--navy); white-space: nowrap; }
+  .c { height: 20px; border-radius: 6px; background: var(--pale); }
+  .c.on { background: linear-gradient(160deg, var(--blue), var(--navy)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
   .c.fut { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-  .c.today { box-shadow: 0 0 0 1px rgba(239,233,220,.75); }
-  .cnt { font-size: 12px; color: var(--sepia); text-align: right; font-variant-numeric: tabular-nums; }
-  .cnt b { color: #efe9dc; font-size: 14px; }
-  .cnt .bar { height: 3px; border-radius: 2px; background: var(--dim); margin-top: 4px; overflow: hidden; }
-  .cnt .bar i { display: block; height: 100%; background: var(--paper); }
-  @container (max-width: 520px) { .card { padding: 14px 14px; } .matrix { grid-template-columns: 62px repeat(7, minmax(0,1fr)) 40px; gap: 5px 3px; } .mh { font-size: 10px; } .cnt { font-size: 11px; } .cnt b { font-size: 12px; } .rn { font-size: 11px; } .cnt .bar { display: none; } }
+  .c.today { outline: 1.5px solid var(--blue); outline-offset: 1px; }
+  .cnt { font-size: 12px; color: var(--mid); text-align: right; font-variant-numeric: tabular-nums; }
+  .cnt b { color: var(--navy); font-size: 14px; }
+  .cnt .bar { height: 3px; border-radius: 2px; background: var(--pale); margin-top: 4px; overflow: hidden; }
+  .cnt .bar i { display: block; height: 100%; background: var(--blue); }
+  @container (max-width: 520px) { .card { padding: 14px; } .matrix { grid-template-columns: 62px repeat(7, minmax(0,1fr)) 40px; gap: 5px 3px; } .rn { font-size: 11px; } .mh { font-size: 10px; } .cnt { font-size: 11px; } .cnt b { font-size: 12px; } .cnt .bar { display: none; } }
 
   /* 雅思路线 */
   .road { position: relative; margin: 26px 0 8px; height: 10px; display: flex; gap: 3px; }
-  .seg { height: 100%; border-radius: 5px; background: var(--dim); position: relative; }
-  .seg.cur { background: rgba(212,205,189,.32); }
-  .seg span { position: absolute; top: -22px; left: 0; font-size: 12px; color: var(--sepia); white-space: nowrap; }
-  .seg span b { color: var(--paper); }
-  .marker { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 2px; background: #efe9dc; box-shadow: 0 0 0 3px rgba(25,25,25,.9); }
-  .tick { position: absolute; top: 12px; width: 1px; height: 6px; background: var(--ink); }
-  .roadinfo { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--sepia); flex-wrap: wrap; }
-  .roadinfo b { color: #efe9dc; font-weight: 600; }
-  .foot { text-align: right; font-size: 10px; color: var(--ink); padding-right: 4px; }
+  .seg { height: 100%; border-radius: 5px; background: var(--pale); position: relative; }
+  .seg.cur { background: var(--mist); }
+  .seg span { position: absolute; top: -22px; left: 0; font-size: 12px; color: var(--mid); white-space: nowrap; }
+  .seg span b { color: var(--navy); }
+  .marker { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 2px; background: var(--navy); box-shadow: 0 0 0 3px #fff; }
+  .tick { position: absolute; top: 12px; width: 1px; height: 6px; background: var(--mist); }
+  .roadinfo { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--mid); flex-wrap: wrap; }
+  .roadinfo b { color: var(--navy); font-weight: 700; }
+  .foot { text-align: right; font-size: 10px; color: var(--mist); padding-right: 4px; }
 </style>
 </head>
 <body>
@@ -123,7 +122,7 @@ function render(d) {
 
   $("#app").innerHTML = `
   <div class="top">
-    <div class="card">
+    <div class="card birds">
       <div class="head"><div class="label"><b>今天</b>　${md(d.today)} 周${WD[t.getDay()]}</div></div>
       <div class="nums">
         <div class="num"><b>${d.due.main}</b><span>主课到期</span></div>
@@ -131,10 +130,27 @@ function render(d) {
       </div>
       <div class="stack"><i style="width:${p.stable / tot * 100}%"></i><i style="width:${p.practicing / tot * 100}%"></i></div>
       <div class="legend">
-        <span><i class="dot" style="background:var(--paper)"></i>已稳住 <em>${p.stable}</em></span>
-        <span><i class="dot" style="background:var(--sepia);opacity:.7"></i>还在练 <em>${p.practicing}</em></span>
-        <span><i class="dot" style="background:var(--dim)"></i>还没开始 <em>${p.not_started}</em></span>
+        <span><i class="dot" style="background:var(--navy)"></i>已稳住 <em>${p.stable}</em></span>
+        <span><i class="dot" style="background:var(--mid)"></i>还在练 <em>${p.practicing}</em></span>
+        <span><i class="dot" style="background:var(--pale)"></i>还没开始 <em>${p.not_started}</em></span>
       </div>
+      <svg class="sky" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#a9bbd3" stop-opacity="0"/><stop offset=".55" stop-color="#6f8db8"/><stop offset="1" stop-color="#1d3461"/></linearGradient>
+          <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#dde5ef" stop-opacity="0"/><stop offset="1" stop-color="#a9bbd3"/></linearGradient>
+        </defs>
+        <path d="M-10 80 C 90 78, 170 60, 260 40 S 360 14, 410 8" fill="none" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M-10 84 C 100 82, 190 68, 270 50 S 360 26, 410 22" fill="none" stroke="url(#g2)" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M-10 74 C 70 72, 150 58, 230 44 S 330 24, 380 20" fill="none" stroke="url(#g2)" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+        <path d="M40 86 C 140 84, 220 74, 300 58 S 380 40, 410 36" fill="none" stroke="url(#g2)" stroke-width=".8" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <svg class="flock" viewBox="286 20 76 26" aria-hidden="true">
+        <g fill="none" stroke="#1d3461" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M292 40 q6 -5 11 0 q5 -5 11 0" stroke-width="1.8"/>
+          <path d="M322 28 q4.5 -4 8.5 0 q4 -4 8.5 0" stroke-width="1.5" opacity=".8"/>
+          <path d="M344 42 q3.5 -3 6.5 0 q3 -3 6.5 0" stroke-width="1.2" opacity=".6"/>
+        </g>
+      </svg>
     </div>
     <div class="card">
       <div class="head"><div class="label"><b>今天要背</b></div><div class="muted">${(d.today_list || []).length} 条</div></div>
