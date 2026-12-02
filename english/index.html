@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English · Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body {
+    font-family: "Avenir Next", "Futura", "PingFang SC", sans-serif; color: #e9e3d6;
+    -webkit-font-smoothing: antialiased; padding: 10px;
+    --paper: #d4cdbd; --sepia: #aaa094; --ink: #8a8174; --dim: rgba(212,205,189,.12); --line: rgba(212,205,189,.14);
+  }
+  .wrap { container-type: inline-size; display: grid; gap: 12px; min-width: 0; }
+  .wrap > *, .top > * { min-width: 0; }
+
+  .card {
+    position: relative; border-radius: 18px; padding: 18px 20px;
+    background:
+      radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.09), transparent 55%),
+      linear-gradient(160deg, rgba(42,42,42,.95), rgba(24,24,24,.95));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.25);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 70%, rgba(255,255,255,.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .label { font-size: 11px; letter-spacing: .22em; color: var(--sepia); text-transform: uppercase; }
+  .label b { color: var(--paper); font-weight: 600; letter-spacing: .08em; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 12px; }
+  .muted { color: var(--ink); font-size: 12px; }
+
+  /* 今天 */
+  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; }
+  @container (max-width: 560px) { .top { grid-template-columns: 1fr; } }
+  .nums { display: flex; gap: 22px; align-items: flex-end; }
+  .num b { display: block; font-size: 40px; font-weight: 600; line-height: .95; color: #efe9dc; font-variant-numeric: tabular-nums; }
+  .num span { font-size: 12px; color: var(--sepia); }
+  .num small { font-size: 18px; color: var(--sepia); font-weight: 500; }
+  .stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 16px 0 8px; background: var(--dim); }
+  .stack i:nth-child(1) { background: var(--paper); }
+  .stack i:nth-child(2) { background: var(--sepia); opacity: .7; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--sepia); flex-wrap: wrap; }
+  .legend em { font-style: normal; color: var(--paper); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+
+  /* 今天要背 */
+  .list { list-style: none; display: grid; gap: 7px; counter-reset: n; }
+  .list li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.35; }
+  .list .no { color: var(--ink); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .list .pt { color: #e9e3d6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--sepia); }
+  .tag.new { color: #191919; background: var(--paper); border-color: var(--paper); }
+
+  /* 本周矩阵 */
+  .matrix { display: grid; grid-template-columns: 92px repeat(7, minmax(0,1fr)) 74px; gap: 6px 6px; align-items: center; }
+  .mh { font-size: 11px; color: var(--ink); text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .mh.today { color: #efe9dc; font-weight: 600; }
+  .rn { font-size: 13px; color: var(--paper); white-space: nowrap; }
+  .c { height: 22px; border-radius: 6px; background: var(--dim); }
+  .c.on { background: var(--paper); }
+  .c.fut { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .c.today { box-shadow: 0 0 0 1px rgba(239,233,220,.75); }
+  .cnt { font-size: 12px; color: var(--sepia); text-align: right; font-variant-numeric: tabular-nums; }
+  .cnt b { color: #efe9dc; font-size: 14px; }
+  .cnt .bar { height: 3px; border-radius: 2px; background: var(--dim); margin-top: 4px; overflow: hidden; }
+  .cnt .bar i { display: block; height: 100%; background: var(--paper); }
+  @container (max-width: 520px) { .card { padding: 14px 14px; } .matrix { grid-template-columns: 62px repeat(7, minmax(0,1fr)) 40px; gap: 5px 3px; } .mh { font-size: 10px; } .cnt { font-size: 11px; } .cnt b { font-size: 12px; } .rn { font-size: 11px; } .cnt .bar { display: none; } }
+
+  /* 雅思路线 */
+  .road { position: relative; margin: 26px 0 8px; height: 10px; display: flex; gap: 3px; }
+  .seg { height: 100%; border-radius: 5px; background: var(--dim); position: relative; }
+  .seg.cur { background: rgba(212,205,189,.32); }
+  .seg span { position: absolute; top: -22px; left: 0; font-size: 12px; color: var(--sepia); white-space: nowrap; }
+  .seg span b { color: var(--paper); }
+  .marker { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 2px; background: #efe9dc; box-shadow: 0 0 0 3px rgba(25,25,25,.9); }
+  .tick { position: absolute; top: 12px; width: 1px; height: 6px; background: var(--ink); }
+  .roadinfo { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--sepia); flex-wrap: wrap; }
+  .roadinfo b { color: #efe9dc; font-weight: 600; }
+  .foot { text-align: right; font-size: 10px; color: var(--ink); padding-right: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="card muted">读取中…</div></div>
+<script>
+const WD = ["日","一","二","三","四","五","六"];
+const $ = s => document.querySelector(s);
+const md = s => s.slice(5).replace("-", ".");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(render).catch(() => {
+  $("#app").innerHTML = '<div class="card muted">数据还没生成</div>';
+});
+
+function render(d) {
+  const t = new Date(d.today + "T00:00:00");
+  const p = d.progress, tot = p.stable + p.practicing + p.not_started || 1;
+  const list = (d.today_list || []).map(x =>
+    `<li><span class="no">#${esc(x.no)}</span><span class="pt">${esc(x.point)}</span><span class="tag ${x.new ? "new" : ""}">${x.new ? "新" : "背过"}</span></li>`).join("");
+
+  const days = d.week.map(w => {
+    const dt = new Date(w.date + "T00:00:00");
+    return `<div class="mh ${w.date === d.today ? "today" : ""}">${WD[dt.getDay()]}<br>${md(w.date)}</div>`;
+  }).join("");
+  const rowOf = s => d.week.map(w => {
+    if (w.future) return '<div class="c fut"></div>';
+    const on = s.key === "pit" ? w.pit : s.key === "input" ? w.input > 0 : s.key === "write" ? w.write > 0 : w.fluency > 0;
+    return `<div class="c ${on ? "on" : ""} ${w.date === d.today ? "today" : ""}"></div>`;
+  }).join("");
+  const rows = d.strands.map(s => `<div class="rn">${esc(s.name)}</div>${rowOf(s)}
+    <div class="cnt"><b>${s.done}</b> / ${s.target} ${s.unit}<div class="bar"><i style="width:${Math.min(100, s.done / s.target * 100)}%"></i></div></div>`).join("");
+
+  const r = d.roadmap, totalW = r.stages.reduce((a, s) => a + s.weeks, 0);
+  const start = new Date(r.stages[0].start + "T00:00:00"), end = new Date(r.stages[r.stages.length - 1].end + "T00:00:00");
+  const span = end - start;
+  const segs = r.stages.map((s, i) => `<div class="seg ${r.current && r.current.index === i ? "cur" : ""}" style="flex:${s.weeks}"><span>${s.name} · <b>${s.target}</b></span></div>`).join("");
+  const ticks = r.checkpoints.map(c => `<div class="tick" style="left:${(new Date(c.date + "T00:00:00") - start) / span * 100}%" title="${md(c.date)} ${esc(c.label)}"></div>`).join("");
+  const cur = r.current ? `阶段 <b>${["一","二","三"][r.current.index]} · ${r.current.name}</b>　第 <b>${r.current.week}</b> / ${r.current.weeks} 周　目标 <b>${r.current.target}</b> 分` : "不在计划区间内";
+  const nxt = r.next ? `下一个：<b>${md(r.next.date)} ${esc(r.next.label)}</b>　还有 <b>${r.next.in_days}</b> 天` : "";
+
+  $("#app").innerHTML = `
+  <div class="top">
+    <div class="card">
+      <div class="head"><div class="label"><b>今天</b>　${md(d.today)} 周${WD[t.getDay()]}</div></div>
+      <div class="nums">
+        <div class="num"><b>${d.due.main}</b><span>主课到期</span></div>
+        <div class="num"><b>${d.due.pit_old}<small> + ${d.due.pit_new}</small></b><span>错题 背过到期 + 新</span></div>
+      </div>
+      <div class="stack"><i style="width:${p.stable / tot * 100}%"></i><i style="width:${p.practicing / tot * 100}%"></i></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--paper)"></i>已稳住 <em>${p.stable}</em></span>
+        <span><i class="dot" style="background:var(--sepia);opacity:.7"></i>还在练 <em>${p.practicing}</em></span>
+        <span><i class="dot" style="background:var(--dim)"></i>还没开始 <em>${p.not_started}</em></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head"><div class="label"><b>今天要背</b></div><div class="muted">${(d.today_list || []).length} 条</div></div>
+      <ul class="list">${list || '<li class="muted">今天没有到期的错题</li>'}</ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="head"><div class="label"><b>本周</b>　四股打卡</div><div class="muted">每格一天，亮 = 做了</div></div>
+    <div class="matrix"><div></div>${days}<div></div>${rows}</div>
+  </div>
+  <div class="card">
+    <div class="head"><div class="label"><b>雅思路线</b>　一年 7 分</div><div class="muted">${md(r.stages[0].start)} → ${r.stages[r.stages.length - 1].end.replace(/-/g, ".")}</div></div>
+    <div class="road">${segs}${ticks}<div class="marker" style="left:calc(${r.position * 100}% - 1px)"></div></div>
+    <div class="roadinfo"><span>${cur}</span><span>${nxt}</span></div>
+  </div>
+  <div class="foot">更新于 ${esc(d.updated)}</div>`;
+}
+</script>
+</body>
+</html>

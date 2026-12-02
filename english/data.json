@@ -1,0 +1,473 @@
+{
+ "updated": "2026-12-02 16:24",
+ "today": "2026-12-02",
+ "due": {
+  "main": 6,
+  "pit_old": 46,
+  "pit_new": 97
+ },
+ "progress": {
+  "stable": 27,
+  "practicing": 35,
+  "not_started": 97
+ },
+ "today_list": [
+  {
+   "no": "48",
+   "point": "分词的主语必须等于主句主语，否则是悬垂分词，要改写",
+   "new": false
+  },
+  {
+   "no": "178",
+   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
+   "new": false
+  },
+  {
+   "no": "179",
+   "point": "teach 搭配｜teach somebody something / teach something to somebody",
+   "new": false
+  },
+  {
+   "no": "180",
+   "point": "否定祈使拼写｜don’t 不能写成 don",
+   "new": false
+  },
+  {
+   "no": "185",
+   "point": "be used to doing vs used to do",
+   "new": false
+  },
+  {
+   "no": "78",
+   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
+   "new": true
+  },
+  {
+   "no": "93",
+   "point": "publish 是发布，punish 是惩罚",
+   "new": true
+  },
+  {
+   "no": "168",
+   "point": "be afraid｜形容词作表语不能漏 be",
+   "new": true
+  }
+ ],
+ "week": [
+  {
+   "date": "2026-11-30",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-01",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-02",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-03",
+   "future": true
+  },
+  {
+   "date": "2026-12-04",
+   "future": true
+  },
+  {
+   "date": "2026-12-05",
+   "future": true
+  },
+  {
+   "date": "2026-12-06",
+   "future": true
+  }
+ ],
+ "strands": [
+  {
+   "key": "pit",
+   "name": "错题背诵",
+   "unit": "天",
+   "target": 7,
+   "done": 1
+  },
+  {
+   "key": "input",
+   "name": "意义输入",
+   "unit": "天",
+   "target": 5,
+   "done": 0
+  },
+  {
+   "key": "write",
+   "name": "写作＋口语",
+   "unit": "次",
+   "target": 2,
+   "done": 0
+  },
+  {
+   "key": "fluency",
+   "name": "4/3/2＋发音",
+   "unit": "次",
+   "target": 1,
+   "done": 0
+  }
+ ],
+ "days28": [
+  {
+   "date": "2026-11-05",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-06",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-07",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-08",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-09",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-10",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-11",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-12",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-13",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-14",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-15",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-16",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-17",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-18",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-19",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-20",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-21",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-22",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-23",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-24",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-25",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-26",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-27",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-28",
+   "pit": true,
+   "main": true,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-29",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-11-30",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-01",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-02",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  }
+ ],
+ "roadmap": {
+  "stages": [
+   {
+    "name": "打底",
+    "start": "2026-11-23",
+    "end": "2027-03-14",
+    "target": 6.0,
+    "weeks": 16
+   },
+   {
+    "name": "应试",
+    "start": "2027-03-15",
+    "end": "2027-07-25",
+    "target": 6.5,
+    "weeks": 19
+   },
+   {
+    "name": "冲刺",
+    "start": "2027-07-26",
+    "end": "2027-11-14",
+    "target": 7.0,
+    "weeks": 16
+   }
+  ],
+  "current": {
+   "index": 0,
+   "name": "打底",
+   "target": 6.0,
+   "week": 2,
+   "weeks": 16
+  },
+  "next": {
+   "date": "2026-12-06",
+   "label": "摸底模考",
+   "in_days": 4
+  },
+  "position": 0.0253,
+  "checkpoints": [
+   {
+    "date": "2026-12-06",
+    "label": "摸底模考"
+   },
+   {
+    "date": "2027-01-15",
+    "label": "检查点"
+   },
+   {
+    "date": "2027-03-14",
+    "label": "阶段一验收 · 6 分"
+   },
+   {
+    "date": "2027-05-15",
+    "label": "检查点"
+   },
+   {
+    "date": "2027-07-25",
+    "label": "阶段二验收 · 6.5 分"
+   },
+   {
+    "date": "2027-08-08",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-08-22",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-09-05",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-09-19",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-10-03",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-10-17",
+    "label": "整套模考"
+   },
+   {
+    "date": "2027-10-31",
+    "label": "整套模考"
+   }
+  ]
+ }
+}
