@@ -11,7 +11,7 @@
 
   .scene {
     position: relative; width: 100%; height: 100%; container-type: size;
-    --paper: #d4cdbd; --sepia: #aaa094; --ink: #8a8174;
+    --sky: #0096dc; --deep: #00739c; --mist: rgba(0,150,220,.13); --past: rgba(0,150,220,.32);   /* 取自画里的天空 */
     --A: 118cqh;                      /* 原画高度 */
     --W: calc(var(--A) * .6843);      /* 原画宽度（958/1400） */
     --ax: calc(100cqw - 3cqw - var(--W) * .80);   /* 原画左上角 */
@@ -43,45 +43,36 @@
     filter: drop-shadow(-.6cqmin .6cqmin .9cqmin rgba(0,0,0,.5));
   }
 
-  /* ── 液态玻璃时间卡 ── */
+  /* ── 时间：透明底，直接浮在 Notion 页面上，用画里的蓝 ── */
   .card {
     position: absolute; top: 50%; transform: translateY(-50%);
     left: 4cqw; width: calc(var(--wl) - 9cqw); max-width: 64cqw;
-    padding: 5.5cqh 4.5cqh 5cqh; border-radius: 6cqh;
-    background:
-      radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.10), transparent 55%),
-      linear-gradient(160deg, rgba(42,42,42,.94), rgba(24,24,24,.94));
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.32),
-      inset 0 -1px 0 rgba(255,255,255,.06),
-      inset 0 0 0 1px rgba(255,255,255,.07),
-      0 2cqh 5cqh rgba(0,0,0,.35);
+    padding: 5.5cqh 0 5cqh;
     display: flex; flex-direction: column; gap: 2.6cqh;
-  }
-  /* 玻璃边缘的流光：左上和右下更亮 */
-  .card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 70%, rgba(255,255,255,.25));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   }
 
   .top { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
-  .date { font-size: 4.4cqh; letter-spacing: .2em; color: var(--sepia); }
-  .meta { font-size: 3.8cqh; color: var(--ink); white-space: nowrap; }
-  .hm { font-size: 19cqh; line-height: .85; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #efe9dc; }
-  .note { font-size: 4.4cqh; color: var(--sepia); white-space: nowrap; }
-  .note b { color: var(--paper); font-weight: 600; }
+  .date { font-size: 4.4cqh; letter-spacing: .2em; color: var(--deep); }
+  .meta { font-size: 3.8cqh; color: var(--deep); opacity: .75; white-space: nowrap; }
+  .hm { font-size: 19cqh; line-height: .85; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--sky); }
+  .note { font-size: 4.4cqh; color: var(--deep); white-space: nowrap; }
+  .note b { color: var(--sky); font-weight: 600; }
 
   /* ── 今天的小时格：每格一个钟点，标真实时间 ── */
-  .hours { display: grid; grid-template-columns: repeat(16, 1fr); gap: .9cqh; }
+  .hours { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: .9cqh; }
   .h { display: flex; flex-direction: column; align-items: center; gap: 1cqh; }
-  .cell { width: 100%; aspect-ratio: 1 / 1.35; border-radius: 1cqh; background: rgba(212,205,189,.12); position: relative; overflow: hidden; }
-  .cell i { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--paper); }
-  .lab { font-size: 2.9cqh; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .h.now .cell { box-shadow: 0 0 0 1px rgba(239,233,220,.75); }
-  .h.now .lab { color: #efe9dc; font-weight: 600; }
-  .night .cell i { background: rgba(212,205,189,.35); }
+  .cell { width: 100%; aspect-ratio: 1 / 1.35; border-radius: 1cqh; background: var(--mist); position: relative; overflow: hidden; }
+  .cell i { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--past); }   /* 过去的钟点：浅蓝 */
+  .h.now .cell i { background: var(--sky); }                                                  /* 只有当前这格亮 */
+  .lab { font-size: 2.9cqh; color: var(--deep); opacity: .7; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .h.now .cell { box-shadow: 0 0 0 1px var(--sky); }
+  .h.now .lab { color: var(--sky); opacity: 1; font-weight: 600; }
+  .night .cell i { background: var(--past); }
+
+  /* Notion 深色模式：深蓝在黑底上发闷，换亮一档 */
+  @media (prefers-color-scheme: dark) {
+    .scene { --sky: #1aa6e6; --deep: #6cc1ea; --mist: rgba(26,166,230,.16); --past: rgba(26,166,230,.38); }
+  }
 
   /* ── 窄屏（手机）：画和雕像靠右，玻璃卡在左边压住画框一角 ── */
   @container (max-aspect-ratio: 8/5) {
@@ -91,11 +82,8 @@
       --ay: calc(50cqh - var(--A) * .475);
     }
     .card {
-      z-index: 2; left: 4cqw; width: 58cqw; max-width: none;
-      padding: 3.6cqw 3.6cqw 3.2cqw; border-radius: 5cqw; gap: 2.2cqw;
-      background:
-        radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.10), transparent 55%),
-        linear-gradient(160deg, rgba(42,42,42,.9), rgba(26,26,26,.9));
+      left: 4cqw; width: calc(var(--wl) - 8cqw); max-width: none;
+      padding: 0; gap: 2.2cqw;
     }
     .date { font-size: 3.4cqw; letter-spacing: .12em; }
     .meta { font-size: 3cqw; }
