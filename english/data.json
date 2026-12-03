@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-03 00:00",
- "today": "2026-12-03",
+ "updated": "2026-12-04 00:00",
+ "today": "2026-12-04",
  "due": {
-  "main": 6,
+  "main": 12,
   "pit_old": 50,
   "pit_new": 97
  },
@@ -92,7 +92,12 @@
   },
   {
    "date": "2026-12-04",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-05",
@@ -134,15 +139,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-06",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-07",
    "pit": false,
@@ -385,6 +381,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-04",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -421,9 +426,9 @@
   "next": {
    "date": "2026-12-06",
    "label": "摸底模考",
-   "in_days": 3
+   "in_days": 2
   },
-  "position": 0.0281,
+  "position": 0.0309,
   "checkpoints": [
    {
     "date": "2026-12-06",
