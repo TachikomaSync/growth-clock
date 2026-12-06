@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 19:35",
+ "updated": "2026-12-06 19:49",
  "today": "2026-12-06",
  "due": {
   "main": 4,
@@ -11,6 +11,32 @@
   "practicing": 28,
   "not_started": 94
  },
+ "main_list": [
+  {
+   "no": 17,
+   "name": "过去时态族",
+   "status": "studying",
+   "due": "2026-12-05"
+  },
+  {
+   "no": 18,
+   "name": "将来时态族",
+   "status": "Mastered",
+   "due": "2026-12-05"
+  },
+  {
+   "no": 20,
+   "name": "被动语态",
+   "status": "studying",
+   "due": "2026-12-06"
+  },
+  {
+   "no": 22,
+   "name": "定语从句",
+   "status": "studying",
+   "due": "2026-12-06"
+  }
+ ],
  "today_list": [
   {
    "no": "34",
