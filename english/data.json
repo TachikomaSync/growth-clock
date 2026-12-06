@@ -1,55 +1,55 @@
 {
- "updated": "2026-12-06 00:00",
+ "updated": "2026-12-06 16:34",
  "today": "2026-12-06",
  "due": {
   "main": 4,
-  "pit_old": 50,
-  "pit_new": 97
+  "pit_old": 49,
+  "pit_new": 94
  },
  "progress": {
-  "stable": 27,
-  "practicing": 35,
-  "not_started": 97
+  "stable": 31,
+  "practicing": 34,
+  "not_started": 94
  },
  "today_list": [
   {
-   "no": "48",
-   "point": "分词的主语必须等于主句主语，否则是悬垂分词，要改写",
+   "no": "2",
+   "point": "泛指、抽象概念和三餐前不加 the（特指才加）",
    "new": false
   },
   {
-   "no": "178",
-   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
+   "no": "16",
+   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
    "new": false
   },
   {
-   "no": "179",
-   "point": "teach 搭配｜teach somebody something / teach something to somebody",
+   "no": "22",
+   "point": "stay/live 等动词 + 地点要加介词；定语从句用\"放回去\"法判断 which/where",
    "new": false
   },
   {
-   "no": "180",
-   "point": "否定祈使拼写｜don’t 不能写成 don",
+   "no": "33",
+   "point": "\"该\" = should / what to do；\"能\" = can（别混）",
    "new": false
   },
   {
-   "no": "185",
-   "point": "be used to doing vs used to do",
+   "no": "34",
+   "point": "短元音 + 单辅音结尾 → 双写再加 -ing/-ed",
    "new": false
   },
   {
-   "no": "78",
-   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
+   "no": "170",
+   "point": "从句分类｜表语从句属于名词性从句",
    "new": true
   },
   {
-   "no": "93",
-   "point": "publish 是发布，punish 是惩罚",
+   "no": "171",
+   "point": "关系代词省略｜限定性定语从句中宾语与主语",
    "new": true
   },
   {
-   "no": "168",
-   "point": "be afraid｜形容词作表语不能漏 be",
+   "no": "172",
+   "point": "名词性从句｜what 的宾语角色与整个从句的角色",
    "new": true
   }
  ],
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-05",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
@@ -124,7 +124,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 1
+   "done": 2
   },
   {
    "key": "input",
@@ -385,7 +385,7 @@
   },
   {
    "date": "2026-12-05",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
