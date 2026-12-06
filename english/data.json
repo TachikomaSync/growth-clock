@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-06 16:34",
+ "updated": "2026-12-06 19:35",
  "today": "2026-12-06",
  "due": {
   "main": 4,
-  "pit_old": 49,
+  "pit_old": 41,
   "pit_new": 94
  },
  "progress": {
-  "stable": 31,
-  "practicing": 34,
+  "stable": 37,
+  "practicing": 28,
   "not_started": 94
  },
  "today_list": [
   {
-   "no": "2",
-   "point": "泛指、抽象概念和三餐前不加 the（特指才加）",
-   "new": false
-  },
-  {
-   "no": "16",
-   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
-   "new": false
-  },
-  {
-   "no": "22",
-   "point": "stay/live 等动词 + 地点要加介词；定语从句用\"放回去\"法判断 which/where",
-   "new": false
-  },
-  {
-   "no": "33",
-   "point": "\"该\" = should / what to do；\"能\" = can（别混）",
-   "new": false
-  },
-  {
    "no": "34",
    "point": "短元音 + 单辅音结尾 → 双写再加 -ing/-ed",
+   "new": false
+  },
+  {
+   "no": "83",
+   "point": "借 do / does / did 后动词回原形（含 don't / doesn't、Only 倒装、do 强调）",
+   "new": false
+  },
+  {
+   "no": "87",
+   "point": "平行结构：and / but / not only…but also 连接的成分形式要对等",
+   "new": false
+  },
+  {
+   "no": "13.3",
+   "point": "节日具体日期用 on，只说月份用 in",
+   "new": false
+  },
+  {
+   "no": "15",
+   "point": "球类不加 the，乐器要加 the",
    "new": false
   },
   {
@@ -110,7 +110,7 @@
   },
   {
    "date": "2026-12-06",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
@@ -124,7 +124,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 2
+   "done": 3
   },
   {
    "key": "input",
@@ -394,7 +394,7 @@
   },
   {
    "date": "2026-12-06",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
