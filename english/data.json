@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-06 19:49",
- "today": "2026-12-06",
+ "updated": "2026-12-07 00:00",
+ "today": "2026-12-07",
  "due": {
-  "main": 4,
-  "pit_old": 41,
+  "main": 6,
+  "pit_old": 42,
   "pit_new": 94
  },
  "progress": {
@@ -35,6 +35,18 @@
    "name": "定语从句",
    "status": "studying",
    "due": "2026-12-06"
+  },
+  {
+   "no": 5,
+   "name": "特殊疑问句",
+   "status": "studying",
+   "due": "2026-12-07"
+  },
+  {
+   "no": 7,
+   "name": "间接疑问句",
+   "status": "studying",
+   "due": "2026-12-07"
   }
  ],
  "today_list": [
@@ -81,16 +93,7 @@
  ],
  "week": [
   {
-   "date": "2026-11-30",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-01",
+   "date": "2026-12-07",
    "pit": false,
    "main": false,
    "input": 0,
@@ -99,49 +102,28 @@
    "speak": false
   },
   {
-   "date": "2026-12-02",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-08",
+   "future": true
   },
   {
-   "date": "2026-12-03",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-09",
+   "future": true
   },
   {
-   "date": "2026-12-04",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-10",
+   "future": true
   },
   {
-   "date": "2026-12-05",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-11",
+   "future": true
   },
   {
-   "date": "2026-12-06",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-12",
+   "future": true
+  },
+  {
+   "date": "2026-12-13",
+   "future": true
   }
  ],
  "strands": [
@@ -150,7 +132,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 3
+   "done": 0
   },
   {
    "key": "input",
@@ -175,15 +157,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-09",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-10",
    "pit": false,
@@ -426,6 +399,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-07",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -456,15 +438,15 @@
    "index": 0,
    "name": "打底",
    "target": 6.0,
-   "week": 2,
+   "week": 3,
    "weeks": 16
   },
   "next": {
-   "date": "2026-12-06",
-   "label": "摸底模考",
-   "in_days": 0
+   "date": "2027-01-15",
+   "label": "检查点",
+   "in_days": 39
   },
-  "position": 0.0365,
+  "position": 0.0393,
   "checkpoints": [
    {
     "date": "2026-12-06",
