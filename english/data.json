@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07 20:35",
- "today": "2026-12-07",
+ "updated": "2026-12-08 00:00",
+ "today": "2026-12-08",
  "due": {
-  "main": 4,
-  "pit_old": 29,
+  "main": 6,
+  "pit_old": 43,
   "pit_new": 83
  },
  "progress": {
@@ -35,6 +35,18 @@
    "name": "间接疑问句",
    "status": "studying",
    "due": "2026-12-07"
+  },
+  {
+   "no": 6,
+   "name": "There be 与 When/How 进阶",
+   "status": "studying",
+   "due": "2026-12-08"
+  },
+  {
+   "no": 26,
+   "name": "复杂句式工具箱",
+   "status": "studying",
+   "due": "2026-12-08"
   }
  ],
  "today_list": [
@@ -91,7 +103,12 @@
   },
   {
    "date": "2026-12-08",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-09",
@@ -145,15 +162,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-10",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-11",
    "pit": true,
@@ -396,6 +404,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-08",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -432,9 +449,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 39
+   "in_days": 38
   },
-  "position": 0.0393,
+  "position": 0.0421,
   "checkpoints": [
    {
     "date": "2026-12-06",
