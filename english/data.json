@@ -1,23 +1,17 @@
 {
- "updated": "2026-12-07 19:00",
+ "updated": "2026-12-07 20:35",
  "today": "2026-12-07",
  "due": {
-  "main": 5,
-  "pit_old": 38,
-  "pit_new": 90
+  "main": 4,
+  "pit_old": 29,
+  "pit_new": 83
  },
  "progress": {
-  "stable": 38,
-  "practicing": 31,
-  "not_started": 92
+  "stable": 44,
+  "practicing": 32,
+  "not_started": 85
  },
  "main_list": [
-  {
-   "no": 18,
-   "name": "将来时态族",
-   "status": "Mastered",
-   "due": "2026-12-05"
-  },
   {
    "no": 20,
    "name": "被动语态",
@@ -45,43 +39,43 @@
  ],
  "today_list": [
   {
-   "no": "34",
-   "point": "短元音 + 单辅音结尾 → 双写再加 -ing/-ed",
-   "new": false
-  },
-  {
-   "no": "87",
-   "point": "平行结构：and / but / not only…but also 连接的成分形式要对等",
-   "new": false
-  },
-  {
-   "no": "13.3",
-   "point": "节日具体日期用 on，只说月份用 in",
-   "new": false
-  },
-  {
    "no": "15",
-   "point": "球类不加 the，乐器要加 the",
+   "point": "球类不加 the；乐器加 the 更标准（美式口语 play piano 也常见，不判错）",
    "new": false
   },
   {
-   "no": "106",
-   "point": "across = 从表面横过；through = 从内部穿过",
+   "no": "80",
+   "point": "现在完成时副词位置：has/have + just/already/never + been + done",
    "new": false
   },
   {
-   "no": "170",
-   "point": "从句分类｜表语从句属于名词性从句",
+   "no": "123",
+   "point": "Who 作主语：去掉 did 后动词要补过去式",
+   "new": false
+  },
+  {
+   "no": "138",
+   "point": "by hand 固定搭配，不加 my",
+   "new": false
+  },
+  {
+   "no": "46",
+   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
+   "new": false
+  },
+  {
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
    "new": true
   },
   {
-   "no": "171",
-   "point": "关系代词省略｜限定性定语从句中宾语与主语",
+   "no": "53",
+   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
    "new": true
   },
   {
-   "no": "172",
-   "point": "名词性从句｜what 的宾语角色与整个从句的角色",
+   "no": "88",
+   "point": "状态从过去持续到现在：since + 现在完成时（has been open since…）",
    "new": true
   }
  ],
