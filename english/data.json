@@ -1,23 +1,17 @@
 {
- "updated": "2026-12-08 19:51",
+ "updated": "2026-12-08 22:05",
  "today": "2026-12-08",
  "due": {
-  "main": 5,
-  "pit_old": 42,
-  "pit_new": 82
+  "main": 4,
+  "pit_old": 41,
+  "pit_new": 81
  },
  "progress": {
   "stable": 46,
-  "practicing": 31,
+  "practicing": 32,
   "not_started": 85
  },
  "main_list": [
-  {
-   "no": 22,
-   "name": "定语从句",
-   "status": "studying",
-   "due": "2026-12-06"
-  },
   {
    "no": 5,
    "name": "特殊疑问句",
