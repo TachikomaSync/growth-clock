@@ -1,23 +1,17 @@
 {
- "updated": "2026-12-08 00:00",
+ "updated": "2026-12-08 19:51",
  "today": "2026-12-08",
  "due": {
-  "main": 6,
-  "pit_old": 43,
-  "pit_new": 83
+  "main": 5,
+  "pit_old": 42,
+  "pit_new": 82
  },
  "progress": {
-  "stable": 44,
-  "practicing": 32,
+  "stable": 46,
+  "practicing": 31,
   "not_started": 85
  },
  "main_list": [
-  {
-   "no": 20,
-   "name": "被动语态",
-   "status": "studying",
-   "due": "2026-12-06"
-  },
   {
    "no": 22,
    "name": "定语从句",
@@ -56,11 +50,6 @@
    "new": false
   },
   {
-   "no": "80",
-   "point": "现在完成时副词位置：has/have + just/already/never + been + done",
-   "new": false
-  },
-  {
    "no": "123",
    "point": "Who 作主语：去掉 did 后动词要补过去式",
    "new": false
@@ -76,18 +65,23 @@
    "new": false
   },
   {
+   "no": "132",
+   "point": "译完对照中文：状语不丢，中文词译成英文",
+   "new": false
+  },
+  {
    "no": "36",
    "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
    "new": true
   },
   {
-   "no": "53",
-   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
+   "no": "88",
+   "point": "状态从过去持续到现在：since + 现在完成时（has been open since…）",
    "new": true
   },
   {
-   "no": "88",
-   "point": "状态从过去持续到现在：since + 现在完成时（has been open since…）",
+   "no": "79",
+   "point": "情态后面接什么：过去分词前填 have，形容词前填 be",
    "new": true
   }
  ],
@@ -103,8 +97,8 @@
   },
   {
    "date": "2026-12-08",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -137,7 +131,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 1
+   "done": 2
   },
   {
    "key": "input",
@@ -407,8 +401,8 @@
   },
   {
    "date": "2026-12-08",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
