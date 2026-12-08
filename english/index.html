@@ -3,155 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>English · Dashboard</title>
 <style>
-  /* 质感同《混音指南》：纸白、近黑墨色、发丝线、细字重＋宽字距、Didot 大数字，不用卡片和阴影；只有一个蓝。 */
+  
+  /* 只用两种颜色。白天：白 + 红；夜里：黑 + 蓝。纯色平面 + 磨砂颗粒，不用渐变。顺延 = 实心主色，其余 = 主色浅底。跟系统深浅自动切。 */
   :root {
-    --paper: #f6f6f6; --ink: #141414; --ink-2: #5d5d5d; --muted: #8a8a8a; --line: #e0e0e0;
-    --blue: #4b8bff; --blue-2: #bcd3ff;
-    --serif: "Didot", "Bodoni 72", "Instrument Serif", "Songti SC", serif;
-    --sans: "Inter", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    --bg: #ffffff; --ink: #16141a; --ink-2: #6b6b70; --glass: #f5f4f4; --glass-bd: rgba(0,0,0,.05);
+    --acc: #d61f2c; --acc-soft: rgba(214,31,44,.11); --acc-mid: rgba(214,31,44,.38); --acc-ink: #c01a26; --on-acc: #ffffff;
+    --cell: rgba(0,0,0,.06); --grain: .35;
+    --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #0f0f0f; --ink: #ededed; --ink-2: #b0b0b0; --muted: #7e7e7e; --line: #262626; --blue: #7fb2ff; --blue-2: #2f4f8a; }
+    :root { --bg: #0b0b0c; --ink: #f2f2f4; --ink-2: #9a9aa2; --glass: #161618; --glass-bd: rgba(255,255,255,.06);
+            --acc: #4472ff; --acc-soft: rgba(68,114,255,.18); --acc-mid: rgba(68,114,255,.45); --acc-ink: #8eabff; --on-acc: #ffffff;
+            --cell: rgba(255,255,255,.08); --grain: .45; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--paper); }
-  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; letter-spacing: .02em; padding: 28px 26px 22px; }
-  .wrap { container-type: inline-size; display: grid; gap: 38px; min-width: 0; max-width: 880px; margin: 0 auto; }
-  .wrap > *, .cols > * { min-width: 0; }
-  .muted { color: var(--muted); font-size: 12px; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; padding: 8px; }
+  .panel { container-type: inline-size; position: relative; isolation: isolate; overflow: hidden; max-width: 920px; margin: 0 auto;
+           border-radius: 14px; padding: 20px 20px 16px; background: var(--bg); }
+  /* 磨砂颗粒 */
+  .panel::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--grain); mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .tn { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--ink-2); font-size: 14px; }
 
-  /* 小节标题：中文细字距 + 英文全大写宽字距 + 发丝线 */
-  .h { display: flex; align-items: baseline; gap: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--line); }
-  .h b { font-weight: 300; font-size: 15px; letter-spacing: .16em; color: var(--ink); }
-  .h i { font-style: normal; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-  .h .r { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .top h1 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .top .meta { font-size: 14px; color: var(--ink-2); }
+  .top .meta b { color: var(--ink); font-weight: 700; }
+  .top .meta .hot { color: var(--acc-ink); font-weight: 700; }
 
-  /* 今天 */
-  .date { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
-  .date b { font-weight: 300; letter-spacing: .16em; color: var(--ink-2); font-size: 13px; text-transform: none; }
-  .nums { display: flex; gap: 52px; align-items: flex-end; margin-top: 22px; flex-wrap: wrap; }
-  .big { font-family: var(--serif); font-weight: 400; font-size: 76px; line-height: .9; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
-  .big small { font-size: 28px; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-  .cap { margin-top: 12px; font-size: 12px; letter-spacing: .14em; color: var(--ink-2); }
-  .cap i { display: block; margin-top: 4px; font-style: normal; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-  .stack { display: flex; height: 3px; margin: 30px 0 10px; background: var(--line); }
-  .stack i:nth-child(1) { background: var(--blue); }
-  .stack i:nth-child(2) { background: var(--blue-2); }
-  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); flex-wrap: wrap; letter-spacing: .06em; }
-  .legend em { font-style: normal; color: var(--ink); margin-left: 4px; font-variant-numeric: tabular-nums; }
-  .dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; }
+  .glass { background: var(--glass); border: 1px solid var(--glass-bd); }
 
-  /* 两列清单 */
-  .cols { display: grid; grid-template-columns: 1fr; gap: 38px; }
-  @container (min-width: 640px) { .cols { grid-template-columns: 1fr 1.35fr; gap: 56px; } }
-  .list { list-style: none; }
-  .list li { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
-  .list li:last-child { border-bottom: 0; }
-  .list .no { color: var(--muted); font-size: 12px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-  .list .pt { color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
-  .st { font-size: 11px; letter-spacing: .14em; color: var(--muted); }
-  .st.hot { color: var(--blue); }
+  /* 快捷方块 */
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .tile { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 8px; overflow: hidden; min-width: 0; }
+  .art { flex: none; width: 52px; height: 52px; display: grid; place-items: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+         background: var(--acc-soft); color: var(--acc-ink); }
+  .art.late { background: var(--acc); color: var(--on-acc); }
+    .tile .x { min-width: 0; padding-right: 10px; }
+  .tile b { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile span.hot { color: var(--acc-ink); font-weight: 700; }
 
-  /* 本周 */
-  .matrix { display: grid; grid-template-columns: 92px repeat(7, minmax(0,1fr)) 74px; gap: 9px 6px; align-items: center; margin-top: 16px; }
-  .mh { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.35; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-  .mh.today { color: var(--ink); }
-  .rn { font-size: 13px; color: var(--ink); white-space: nowrap; letter-spacing: .1em; font-weight: 300; }
-  .c { height: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line); }
-  .c.on { background: var(--blue); box-shadow: none; }
-  .c.fut { box-shadow: none; background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 5px); height: 1px; }
-  .c.today:not(.on) { box-shadow: inset 0 0 0 1px var(--ink-2); }
-  .cnt { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .cnt b { color: var(--ink); font-weight: 400; font-size: 14px; }
-  @container (max-width: 520px) { .matrix { grid-template-columns: 68px repeat(7, minmax(0,1fr)) 50px; gap: 9px 3px; } .rn { font-size: 11px; letter-spacing: .04em; } .mh { font-size: 10px; } .cnt { font-size: 11px; } .cnt b { font-size: 12px; } .big { font-size: 60px; } .nums { gap: 36px; } }
+  .lower { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .card { border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .ch { display: flex; align-items: baseline; margin-bottom: 10px; }
+  .ch b { font-size: 16px; font-weight: 700; }
+  .ch span { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 
-  /* 雅思路线 */
-  .road { position: relative; margin: 38px 0 10px; height: 3px; display: flex; gap: 4px; }
-  .seg { height: 100%; background: var(--line); position: relative; }
-  .seg.cur { background: var(--blue-2); }
-  .seg span { position: absolute; top: -24px; left: 0; font-size: 12px; color: var(--muted); white-space: nowrap; letter-spacing: .08em; }
-  .seg span b { color: var(--ink); font-weight: 400; margin-left: 6px; }
-  .marker { position: absolute; top: -4px; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--paper); }
-  .tick { position: absolute; top: 8px; width: 1px; height: 5px; background: var(--muted); opacity: .5; }
-  .roadinfo { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; letter-spacing: .06em; }
-  .roadinfo b { color: var(--ink); font-weight: 400; }
-  .foot { text-align: right; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .heat { display: grid; grid-template-columns: auto repeat(14, minmax(0, 12px)) auto; justify-content: start; gap: 3px; align-items: center; }
+  .heat .lab { font-size: 12px; color: var(--ink-2); white-space: nowrap; padding-right: 8px; }
+  .heat .lab.main { color: var(--ink); font-weight: 700; }
+  .heat .q { aspect-ratio: 1; border-radius: 3px; background: var(--cell); }
+  .heat .q.on { background: var(--acc); }
+  .heat .q.now { outline: 1px solid var(--ink-2); outline-offset: 1px; }
+  .heat .ax { font-size: 10px; color: var(--ink-2); white-space: nowrap; height: 14px; }
+  .heat .cnt { padding-left: 10px; font-size: 12px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .heat .cnt b { color: var(--ink); font-weight: 700; }
+  .heat .cnt.done b { color: var(--acc); }
+
+  .stack { display: grid; gap: 8px; min-width: 0; }
+  .stat .s { font-size: 13px; color: var(--ink-2); }
+  .stat .s b { color: var(--ink); font-weight: 700; }
+  .bar { display: flex; height: 5px; border-radius: 3px; overflow: hidden; background: var(--cell); margin-top: 10px; }
+  .bar i:nth-child(1) { background: var(--acc); }
+  .bar i:nth-child(2) { background: var(--acc-mid); }
+  .road { display: flex; gap: 3px; position: relative; margin-top: 10px; }
+  .seg { height: 5px; border-radius: 3px; background: var(--cell); }
+  .seg.cur { background: var(--acc-mid); }
+  .pin { position: absolute; top: -4px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: var(--acc); }
+  .foot { margin-top: 12px; font-size: 11px; color: var(--ink-2); }
+
+  @container (max-width: 640px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lower { grid-template-columns: 1fr; }
+  }
+  @container (max-width: 400px) {
+    .panel { padding: 16px 12px 14px; }
+    .top h1 { font-size: 28px; }
+    .tile { height: 48px; gap: 8px; } .art { width: 44px; height: 48px; font-size: 12px; }
+    .tile b { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="muted">读取中…</div></div>
+<div class="panel" id="app"><div class="muted">读取中…</div></div>
 <script>
 const WD = ["日","一","二","三","四","五","六"];
 const $ = s => document.querySelector(s);
 const md = s => s.slice(5).replace("-", ".");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const doneOf = (w, k) => k === "main" ? !!w.main : k === "pit" ? !!w.pit : (w[k] || 0) > 0;
 
 function render(d) {
   const t = new Date(d.today + "T00:00:00");
-  const p = d.progress, tot = p.stable + p.practicing + p.not_started || 1;
-  const mainList = (d.main_list || []).map(x => {
-    const late = x.due < d.today;
-    return `<li><span class="no">L${esc(x.no)}</span><span class="pt">${esc(x.name)}</span><span class="st ${late ? "hot" : ""}">${late ? "顺延" : "今天"}</span></li>`;
-  }).join("");
-  const list = (d.today_list || []).map(x =>
-    `<li><span class="no">#${esc(x.no)}</span><span class="pt">${esc(x.point)}</span><span class="st ${x.new ? "hot" : ""}">${x.new ? "新" : "背过"}</span></li>`).join("");
+  const mains = d.main_list || [], pits = d.today_list || [];
+  const late = mains.filter(x => x.due < d.today).length;
+  const nNew = pits.filter(x => x.new).length, nOld = pits.length - nNew;
 
-  const days = d.week.map(w => {
+  /* 方块：每门主课一块，错题两块（背过 / 新） */
+  const tiles = mains.map(x => {
+    const l = x.due < d.today;
+    return `<div class="tile glass" title="${esc(x.name)}"><div class="art ${l ? "late" : ""}">L${esc(x.no)}</div><div class="x"><b>${esc(x.name)}</b><span class="${l ? "hot" : ""}">${l ? `顺延 · ${md(x.due)}` : "主课 · 今天"}</span></div></div>`;
+  });
+  const pitTip = list => esc(list.map(x => `#${x.no} ${x.point}`).join("\n"));
+  if (nOld) tiles.push(`<div class="tile glass" title="${pitTip(pits.filter(x => !x.new))}"><div class="art pit">${nOld}</div><div class="x"><b>错题 · 背过</b><span>到期共 ${d.due.pit_old} 条</span></div></div>`);
+  if (nNew) tiles.push(`<div class="tile glass" title="${pitTip(pits.filter(x => x.new))}"><div class="art pit">${nNew}</div><div class="x"><b>错题 · 新</b><span>待学共 ${d.due.pit_new} 条</span></div></div>`);
+  const tileHtml = tiles.join("") || '<div class="muted">今天没有到期的内容</div>';
+
+  /* 打卡：主课第一行，最近 14 天 */
+  const strands = [{ key: "main", name: "主课", unit: "天", target: 7,
+                     done: d.week.filter(w => !w.future && w.main).length }, ...d.strands];
+  const days = (d.days28 || []).slice(-14);
+  const axis = days.map(w => {
     const dt = new Date(w.date + "T00:00:00");
-    return `<div class="mh ${w.date === d.today ? "today" : ""}">${WD[dt.getDay()]}<br>${md(w.date)}</div>`;
+    return `<div class="ax">${dt.getDay() === 1 ? md(w.date) : ""}</div>`;
   }).join("");
-  const rowOf = s => d.week.map(w => {
-    if (w.future) return '<div class="c fut"></div>';
-    const on = s.key === "pit" ? w.pit : s.key === "input" ? w.input > 0 : s.key === "write" ? w.write > 0 : w.fluency > 0;
-    return `<div class="c ${on ? "on" : ""} ${w.date === d.today ? "today" : ""}"></div>`;
-  }).join("");
-  const rows = d.strands.map(s => `<div class="rn">${esc(s.name)}</div>${rowOf(s)}
-    <div class="cnt"><b>${s.done}</b> / ${s.target} ${s.unit}</div>`).join("");
+  const rows = strands.map(s => `<div class="lab ${s.key === "main" ? "main" : ""}">${esc(s.name)}</div>` +
+    days.map(w => `<div class="q ${w.date === d.today ? "now " : ""}${doneOf(w, s.key) ? "on" : ""}" title="${md(w.date)} ${esc(s.name)}"></div>`).join("") +
+    `<div class="cnt ${s.done >= s.target ? "done" : ""}"><b>${s.done}</b> / ${s.target} ${s.unit}</div>`).join("");
 
-  const r = d.roadmap;
-  const start = new Date(r.stages[0].start + "T00:00:00"), end = new Date(r.stages[r.stages.length - 1].end + "T00:00:00");
-  const span = end - start;
-  const segs = r.stages.map((s, i) => `<div class="seg ${r.current && r.current.index === i ? "cur" : ""}" style="flex:${s.weeks}"><span>${s.name}<b>${s.target}</b></span></div>`).join("");
-  const ticks = r.checkpoints.map(c => `<div class="tick" style="left:${(new Date(c.date + "T00:00:00") - start) / span * 100}%" title="${md(c.date)} ${esc(c.label)}"></div>`).join("");
-  const cur = r.current ? `阶段 <b>${["一","二","三"][r.current.index]} · ${r.current.name}</b>　第 <b>${r.current.week}</b> / ${r.current.weeks} 周　目标 <b>${r.current.target}</b> 分` : "不在计划区间内";
-  const nxt = r.next ? `下一个　<b>${md(r.next.date)} ${esc(r.next.label)}</b>　还有 <b>${r.next.in_days}</b> 天` : "";
+  const p = d.progress, tot = (p.stable + p.practicing + p.not_started) || 1;
+  const r = d.roadmap, ci = r.current ? r.current.index : -1;
+  const segs = r.stages.map((s, j) => `<div class="seg ${ci === j ? "cur" : ""}" style="flex:${s.weeks}"></div>`).join("");
 
   $("#app").innerHTML = `
-  <section>
-    <div class="date"><span>Today</span><b>${md(d.today)}　周${WD[t.getDay()]}</b></div>
-    <div class="nums">
-      <div><div class="big">${d.due.main}</div><div class="cap">主课到期<i>Lessons due</i></div></div>
-      <div><div class="big">${d.due.pit_old}<small>+ ${d.due.pit_new}</small></div><div class="cap">错题　背过到期 + 新<i>Pitfalls</i></div></div>
-    </div>
-    <div class="stack"><i style="width:${p.stable / tot * 100}%"></i><i style="width:${p.practicing / tot * 100}%"></i></div>
-    <div class="legend">
-      <span><i class="dot" style="background:var(--blue)"></i>已稳住<em>${p.stable}</em></span>
-      <span><i class="dot" style="background:var(--blue-2)"></i>还在练<em>${p.practicing}</em></span>
-      <span><i class="dot" style="background:var(--line)"></i>还没开始<em>${p.not_started}</em></span>
-    </div>
-  </section>
-  <div class="cols">
-    <section>
-      <div class="h"><b>今天主课</b><i>Lessons</i><span class="r">${(d.main_list || []).length} 门</span></div>
-      <ul class="list">${mainList || '<li><span></span><span class="muted">今天没有到期的主课</span></li>'}</ul>
-    </section>
-    <section>
-      <div class="h"><b>今天要背</b><i>Pitfalls</i><span class="r">${(d.today_list || []).length} 条</span></div>
-      <ul class="list">${list || '<li><span></span><span class="muted">今天没有到期的错题</span></li>'}</ul>
-    </section>
+  <div class="top">
+    <h1>今天</h1>
+    <div class="meta tn">${md(d.today)} 周${WD[t.getDay()]} • <b>${mains.length}</b> 门主课 • <b>${pits.length}</b> 条错题${late ? ` • <span class="hot">${late} 门顺延</span>` : ""}</div>
   </div>
-  <section>
-    <div class="h"><b>本周</b><i>This week</i><span class="r">每格一天，实心 = 做了</span></div>
-    <div class="matrix"><div></div>${days}<div></div>${rows}</div>
-  </section>
-  <section>
-    <div class="h"><b>雅思路线</b><i>IELTS roadmap</i><span class="r">${md(r.stages[0].start)} → ${r.stages[r.stages.length - 1].end.replace(/-/g, ".")}</span></div>
-    <div class="road">${segs}${ticks}<div class="marker" style="left:${r.position * 100}%"></div></div>
-    <div class="roadinfo"><span>${cur}</span><span>${nxt}</span></div>
-  </section>
-  <div class="foot">Updated ${esc(d.updated)}</div>`;
+  <div class="tiles">${tileHtml}</div>
+
+  <div class="lower">
+    <div class="card glass">
+      <div class="ch"><b>打卡</b><span>本周</span></div>
+      <div class="heat"><div></div>${axis}<div></div>${rows}</div>
+    </div>
+    <div class="stack">
+      <div class="card glass stat">
+        <div class="ch"><b>语法点</b><span class="tn">${p.stable} / ${tot}</span></div>
+        <div class="s tn"><b>${p.stable}</b> 稳住 • ${p.practicing} 在练 • ${p.not_started} 没开始</div>
+        <div class="bar"><i style="width:${p.stable / tot * 100}%"></i><i style="width:${p.practicing / tot * 100}%"></i></div>
+      </div>
+      <div class="card glass stat">
+        <div class="ch"><b>雅思 ${r.current ? r.current.target : ""}</b><span class="tn">${r.current ? `第 ${r.current.week}/${r.current.weeks} 周` : ""}</span></div>
+        <div class="s tn">${r.current ? r.current.name : "不在计划区间内"}${r.next ? ` • ${md(r.next.date)} ${esc(r.next.label)}还有 <b>${r.next.in_days}</b> 天` : ""}</div>
+        <div class="road">${segs}<div class="pin" style="left:${r.position * 100}%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot tn">更新于 ${esc(d.updated)}</div>`;
 }
 
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(render).catch(() => {
