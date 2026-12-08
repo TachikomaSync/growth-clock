@@ -6,96 +6,525 @@
 <meta name="color-scheme" content="light dark">
 <title>English · Dashboard</title>
 <style>
-  
-  /* 只用两种颜色。白天：白 + 红；夜里：黑 + 蓝。纯色平面 + 磨砂颗粒，不用渐变。顺延 = 实心主色，其余 = 主色浅底。跟系统深浅自动切。 */
   :root {
-    --bg: #ffffff; --ink: #16141a; --ink-2: #6b6b70; --glass: #f5f4f4; --glass-bd: rgba(0,0,0,.05);
-    --acc: #d61f2c; --acc-soft: rgba(214,31,44,.11); --acc-mid: rgba(214,31,44,.38); --acc-ink: #c01a26; --on-acc: #ffffff;
-    --cell: rgba(0,0,0,.06); --grain: .35;
+    --bg: #f6f5f2;
+    --line: rgba(16, 16, 18, 0.11);
+    --line-soft: rgba(16, 16, 18, 0.06);
+    --hover: rgba(16, 16, 18, 0.035);
+    --ink: #111113;
+    --ink-2: #5c5c63;
+    --ink-3: #96969e;
+    --acc: #e0281e;
+    --acc-soft: rgba(224, 40, 30, 0.12);
+    --acc-mid: rgba(224, 40, 30, 0.36);
+    --dot-off: rgba(16, 16, 18, 0.12);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-op: 0.45;
     --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b0b0c; --ink: #f2f2f4; --ink-2: #9a9aa2; --glass: #161618; --glass-bd: rgba(255,255,255,.06);
-            --acc: #4472ff; --acc-soft: rgba(68,114,255,.18); --acc-mid: rgba(68,114,255,.45); --acc-ink: #8eabff; --on-acc: #ffffff;
-            --cell: rgba(255,255,255,.08); --grain: .45; }
+    :root:not([data-theme="light"]) {
+      --bg: #08090c;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-soft: rgba(255, 255, 255, 0.055);
+      --hover: rgba(255, 255, 255, 0.035);
+      --ink: #f2f4f7;
+      --ink-2: #8e939e;
+      --ink-3: #525660;
+      --acc: #3cc4ff;
+      --acc-soft: rgba(60, 196, 255, 0.16);
+      --acc-mid: rgba(60, 196, 255, 0.40);
+      --dot-off: rgba(255, 255, 255, 0.11);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --grain-op: 0.50;
+    }
   }
+
+  :root[data-theme="dark"] {
+    --bg: #08090c;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-soft: rgba(255, 255, 255, 0.055);
+    --hover: rgba(255, 255, 255, 0.035);
+    --ink: #f2f4f7;
+    --ink-2: #8e939e;
+    --ink-3: #525660;
+    --acc: #3cc4ff;
+    --acc-soft: rgba(60, 196, 255, 0.16);
+    --acc-mid: rgba(60, 196, 255, 0.40);
+    --dot-off: rgba(255, 255, 255, 0.11);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-op: 0.50;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; padding: 8px; }
-  .panel { container-type: inline-size; position: relative; isolation: isolate; overflow: hidden; max-width: 920px; margin: 0 auto;
-           border-radius: 14px; padding: 20px 20px 16px; background: var(--bg); }
-  /* 磨砂颗粒 */
-  .panel::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--grain); mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  html, body { background: transparent; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 8px;
+  }
+
   .tn { font-variant-numeric: tabular-nums; }
-  .muted { color: var(--ink-2); font-size: 14px; }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--ink-2); font-size: 13px; }
 
-  .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .top h1 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-  .top .meta { font-size: 14px; color: var(--ink-2); }
-  .top .meta b { color: var(--ink); font-weight: 700; }
-  .top .meta .hot { color: var(--acc-ink); font-weight: 700; }
+  .sheet {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 860px;
+    margin: 0 auto;
+    border-radius: 16px;
+    padding: 22px 24px 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 180px 180px;
+    opacity: var(--grain-op);
+  }
 
-  .glass { background: var(--glass); border: 1px solid var(--glass-bd); }
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .date-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .date-big {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  .date-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .date-wd {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .date-late {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--acc);
+  }
+  .pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
 
-  /* 快捷方块 */
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-  .tile { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 8px; overflow: hidden; min-width: 0; }
-  .art { flex: none; width: 52px; height: 52px; display: grid; place-items: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
-         background: var(--acc-soft); color: var(--acc-ink); }
-  .art.late { background: var(--acc); color: var(--on-acc); }
-    .tile .x { min-width: 0; padding-right: 10px; }
-  .tile b { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile span.hot { color: var(--acc-ink); font-weight: 700; }
+  .kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: 26px;
+  }
+  .kpi {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .kpi .num {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .kpi.accent .num {
+    color: var(--acc);
+  }
+  .kpi .cap {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1.25;
+    color: var(--ink-2);
+  }
+  .kpi .cap b {
+    font-weight: 700;
+    color: var(--ink);
+  }
 
-  .lower { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 8px; margin-top: 20px; }
-  .card { border-radius: 12px; padding: 14px 16px; min-width: 0; }
-  .ch { display: flex; align-items: baseline; margin-bottom: 10px; }
-  .ch b { font-size: 16px; font-weight: 700; }
-  .ch span { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .mid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .col-left {
+    padding: 18px 22px 16px 0;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .col-right {
+    padding: 18px 0 16px 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
 
-  .heat { display: grid; grid-template-columns: auto repeat(14, minmax(0, 12px)) auto; justify-content: start; gap: 3px; align-items: center; }
-  .heat .lab { font-size: 12px; color: var(--ink-2); white-space: nowrap; padding-right: 8px; }
-  .heat .lab.main { color: var(--ink); font-weight: 700; }
-  .heat .q { aspect-ratio: 1; border-radius: 3px; background: var(--cell); }
-  .heat .q.on { background: var(--acc); }
-  .heat .q.now { outline: 1px solid var(--ink-2); outline-offset: 1px; }
-  .heat .ax { font-size: 10px; color: var(--ink-2); white-space: nowrap; height: 14px; }
-  .heat .cnt { padding-left: 10px; font-size: 12px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .heat .cnt b { color: var(--ink); font-weight: 700; }
-  .heat .cnt.done b { color: var(--acc); }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sec-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .sec-right {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .sec-right b {
+    color: var(--ink);
+    font-weight: 700;
+  }
 
-  .stack { display: grid; gap: 8px; min-width: 0; }
-  .stat .s { font-size: 13px; color: var(--ink-2); }
-  .stat .s b { color: var(--ink); font-weight: 700; }
-  .bar { display: flex; height: 5px; border-radius: 3px; overflow: hidden; background: var(--cell); margin-top: 10px; }
-  .bar i:nth-child(1) { background: var(--acc); }
-  .bar i:nth-child(2) { background: var(--acc-mid); }
-  .road { display: flex; gap: 3px; position: relative; margin-top: 10px; }
-  .seg { height: 5px; border-radius: 3px; background: var(--cell); }
-  .seg.cur { background: var(--acc-mid); }
-  .pin { position: absolute; top: -4px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: var(--acc); }
-  .foot { margin-top: 12px; font-size: 11px; color: var(--ink-2); }
+  .lessons {
+    display: flex;
+    flex-direction: column;
+  }
+  .lrow {
+    display: grid;
+    grid-template-columns: 12px 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 6px;
+    margin: 0 -6px;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: 6px;
+    transition: background 120ms ease;
+  }
+  .lrow:last-child { border-bottom: 0; }
+  .lrow:hover { background: var(--hover); }
+
+  .lbar {
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--dot-off);
+    justify-self: center;
+  }
+  .lbar.late {
+    background: var(--acc);
+  }
+  .lno {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+  .lrow.late .lno {
+    color: var(--acc);
+  }
+  .lname {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ldue {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .lrow.late .ldue {
+    color: var(--acc);
+  }
+
+  .pit-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    background: none;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--ink-2);
+    text-align: left;
+  }
+  .pit-bar:hover { color: var(--ink); }
+  .pit-bar b { color: var(--ink); font-weight: 700; }
+  .pit-bar .act {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--acc);
+  }
+  .pit-drawer {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pit-drawer.open { display: flex; }
+  .pit-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .pit-item code {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--acc);
+  }
+  .pit-item.is-new code { color: var(--ink); }
+
+  .dots-grid {
+    display: grid;
+    grid-template-columns: 72px repeat(14, minmax(0, 1fr)) 40px;
+    gap: 11px 4px;
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .dots-grid .ax {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-align: center;
+    white-space: nowrap;
+    line-height: 12px;
+  }
+  .dots-grid .ax.now {
+    color: var(--acc);
+  }
+  .dots-grid .lab {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dots-grid .lab.main {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .dots-grid .d {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    justify-self: center;
+    background: var(--dot-off);
+  }
+  .dots-grid .d.on {
+    width: 11px;
+    height: 11px;
+    background: var(--acc);
+  }
+  .dots-grid .d.now {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.2px var(--ink-3);
+  }
+  .dots-grid .d.now.on {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.2px var(--acc);
+  }
+  .dots-grid .cnt {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .dots-grid .cnt b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .dots-grid .cnt.done b {
+    color: var(--acc);
+  }
+
+  .bot {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    padding-top: 15px;
+  }
+  .bot-left {
+    padding-right: 22px;
+    border-right: 1px solid var(--line);
+    min-width: 0;
+  }
+  .bot-right {
+    padding-left: 22px;
+    min-width: 0;
+  }
+
+  .meter-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meter-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .meter-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .meter-val em {
+    font-style: normal;
+    color: var(--acc);
+  }
+  .meter-val small {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-left: 4px;
+  }
+
+  .ruler {
+    display: flex;
+    gap: 2px;
+    height: 3px;
+    background: var(--dot-off);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 9px 0 8px;
+  }
+  .ruler i { display: block; height: 100%; }
+  .ruler i.s1 { background: var(--acc); }
+  .ruler i.s2 { background: var(--acc-mid); }
+
+  .track-wrap {
+    position: relative;
+    margin: 9px 0 8px;
+  }
+  .track {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .seg {
+    height: 3px;
+    border-radius: 99px;
+    background: var(--dot-off);
+  }
+  .seg.cur {
+    background: var(--acc-mid);
+  }
+  .pin {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--acc);
+    box-shadow: 0 0 0 2.5px var(--bg);
+  }
+
+  .subline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .subline b { color: var(--ink); font-weight: 700; }
+  .subline em { font-style: normal; color: var(--acc); font-weight: 700; }
+
+  .foot {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
 
   @container (max-width: 640px) {
-    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .lower { grid-template-columns: 1fr; }
+    .sheet { padding: 18px 16px 14px; }
+    .head { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 14px; }
+    .kpi-row { width: 100%; justify-content: space-between; gap: 16px; }
+    .mid, .bot { grid-template-columns: 1fr; }
+    .col-left { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .col-right { padding: 16px 0; }
+    .bot-left { padding: 0 0 15px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .bot-right { padding: 15px 0 0; }
   }
-  @container (max-width: 400px) {
-    .panel { padding: 16px 12px 14px; }
-    .top h1 { font-size: 28px; }
-    .tile { height: 48px; gap: 8px; } .art { width: 44px; height: 48px; font-size: 12px; }
-    .tile b { font-size: 13px; }
+  @container (max-width: 420px) {
+    .date-big { font-size: 38px; }
+    .kpi .num { font-size: 30px; }
+    .dots-grid {
+      grid-template-columns: 64px repeat(14, minmax(0, 1fr)) 34px;
+      gap: 8px 2px;
+    }
+    .dots-grid .lab { font-size: 10.5px; }
+    .dots-grid .d { width: 8px; height: 8px; }
+    .dots-grid .d.on { width: 9px; height: 9px; }
+    .dots-grid .cnt { font-size: 10px; }
   }
 </style>
 </head>
 <body>
-<div class="panel" id="app"><div class="muted">读取中…</div></div>
+<div class="sheet" id="app"><div class="muted">读取中…</div></div>
 <script>
-const WD = ["日","一","二","三","四","五","六"];
+const params = new URLSearchParams(location.search);
+if (params.get("theme") === "dark" || params.get("theme") === "light") {
+  document.documentElement.setAttribute("data-theme", params.get("theme"));
+}
+
+const WD_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const WD_ZH = ["周日","周一","周二","周三","周四","周五","周六"];
 const $ = s => document.querySelector(s);
 const md = s => s.slice(5).replace("-", ".");
+const pad2 = n => String(n).padStart(2, "0");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const doneOf = (w, k) => k === "main" ? !!w.main : k === "pit" ? !!w.pit : (w[k] || 0) > 0;
 
@@ -105,58 +534,158 @@ function render(d) {
   const late = mains.filter(x => x.due < d.today).length;
   const nNew = pits.filter(x => x.new).length, nOld = pits.length - nNew;
 
-  /* 方块：每门主课一块，错题两块（背过 / 新） */
-  const tiles = mains.map(x => {
-    const l = x.due < d.today;
-    return `<div class="tile glass" title="${esc(x.name)}"><div class="art ${l ? "late" : ""}">L${esc(x.no)}</div><div class="x"><b>${esc(x.name)}</b><span class="${l ? "hot" : ""}">${l ? `顺延 · ${md(x.due)}` : "主课 · 今天"}</span></div></div>`;
-  });
-  const pitTip = list => esc(list.map(x => `#${x.no} ${x.point}`).join("\n"));
-  if (nOld) tiles.push(`<div class="tile glass" title="${pitTip(pits.filter(x => !x.new))}"><div class="art pit">${nOld}</div><div class="x"><b>错题 · 背过</b><span>到期共 ${d.due.pit_old} 条</span></div></div>`);
-  if (nNew) tiles.push(`<div class="tile glass" title="${pitTip(pits.filter(x => x.new))}"><div class="art pit">${nNew}</div><div class="x"><b>错题 · 新</b><span>待学共 ${d.due.pit_new} 条</span></div></div>`);
-  const tileHtml = tiles.join("") || '<div class="muted">今天没有到期的内容</div>';
+  const lessonRows = mains.map(x => {
+    const isLate = x.due < d.today;
+    return `
+      <div class="lrow ${isLate ? "late" : ""}" title="${esc(x.name)}">
+        <span class="lbar ${isLate ? "late" : ""}"></span>
+        <span class="lno mono tn">L${pad2(x.no)}</span>
+        <span class="lname">${esc(x.name)}</span>
+        <span class="ldue tn">${isLate ? `顺延 ${md(x.due)}` : "今天"}</span>
+      </div>`;
+  }).join("") || '<div class="muted" style="padding:10px 0">今天主课都清空了</div>';
 
-  /* 打卡：主课第一行，最近 14 天 */
-  const strands = [{ key: "main", name: "主课", unit: "天", target: 7,
-                     done: d.week.filter(w => !w.future && w.main).length }, ...d.strands];
+  const pitItems = pits.map(x => `
+    <div class="pit-item ${x.new ? "is-new" : ""}">
+      <code>#${esc(x.no)}</code>
+      <span>${esc(x.point)}</span>
+    </div>`).join("");
+
+  const mainWeekDone = (d.week || []).filter(w => !w.future && w.main).length;
+  const strands = [
+    { key: "main", name: "主课", unit: "天", target: 7, done: mainWeekDone },
+    ...(d.strands || [])
+  ];
   const days = (d.days28 || []).slice(-14);
-  const axis = days.map(w => {
+  const axis = days.map((w, idx) => {
     const dt = new Date(w.date + "T00:00:00");
-    return `<div class="ax">${dt.getDay() === 1 ? md(w.date) : ""}</div>`;
+    if (w.date === d.today) return `<div class="ax now">今</div>`;
+    if (dt.getDay() === 1 && idx <= days.length - 4) return `<div class="ax tn">${md(w.date)}</div>`;
+    return `<div class="ax"></div>`;
   }).join("");
-  const rows = strands.map(s => `<div class="lab ${s.key === "main" ? "main" : ""}">${esc(s.name)}</div>` +
-    days.map(w => `<div class="q ${w.date === d.today ? "now " : ""}${doneOf(w, s.key) ? "on" : ""}" title="${md(w.date)} ${esc(s.name)}"></div>`).join("") +
-    `<div class="cnt ${s.done >= s.target ? "done" : ""}"><b>${s.done}</b> / ${s.target} ${s.unit}</div>`).join("");
 
-  const p = d.progress, tot = (p.stable + p.practicing + p.not_started) || 1;
-  const r = d.roadmap, ci = r.current ? r.current.index : -1;
-  const segs = r.stages.map((s, j) => `<div class="seg ${ci === j ? "cur" : ""}" style="flex:${s.weeks}"></div>`).join("");
+  const dotRows = strands.map(s =>
+    `<div class="lab ${s.key === "main" ? "main" : ""}">${esc(s.name)}</div>` +
+    days.map(w => {
+      const cls = [
+        "d",
+        w.date === d.today ? "now" : "",
+        doneOf(w, s.key) ? "on" : ""
+      ].filter(Boolean).join(" ");
+      return `<div class="${cls}" title="${md(w.date)} · ${esc(s.name)}"></div>`;
+    }).join("") +
+    `<div class="cnt tn ${s.done >= s.target ? "done" : ""}"><b>${s.done}</b>/${s.target}</div>`
+  ).join("");
+
+  const p = d.progress || { stable: 0, practicing: 0, not_started: 0 };
+  const tot = (p.stable + p.practicing + p.not_started) || 1;
+  const pct = Math.round(p.stable / tot * 100);
+
+  const r = d.roadmap || { stages: [], position: 0 };
+  const ci = r.current ? r.current.index : -1;
+  const segs = (r.stages || []).map((s, j) =>
+    `<div class="seg ${ci === j ? "cur" : ""}" style="flex:${s.weeks}" title="${esc(s.name)} ${s.target}"></div>`
+  ).join("");
 
   $("#app").innerHTML = `
-  <div class="top">
-    <h1>今天</h1>
-    <div class="meta tn">${md(d.today)} 周${WD[t.getDay()]} • <b>${mains.length}</b> 门主课 • <b>${pits.length}</b> 条错题${late ? ` • <span class="hot">${late} 门顺延</span>` : ""}</div>
-  </div>
-  <div class="tiles">${tileHtml}</div>
+    <header class="head">
+      <div class="date-block">
+        <div class="date-big tn">${md(d.today)}</div>
+        <div class="date-meta">
+          <span class="date-wd">${WD_EN[t.getDay()]} · ${WD_ZH[t.getDay()]}</span>
+          ${late ? `<span class="date-late tn"><i class="pulse"></i>${late} 门顺延待清</span>` : `<span class="date-wd">ON TRACK</span>`}
+        </div>
+      </div>
 
-  <div class="lower">
-    <div class="card glass">
-      <div class="ch"><b>打卡</b><span>本周</span></div>
-      <div class="heat"><div></div>${axis}<div></div>${rows}</div>
-    </div>
-    <div class="stack">
-      <div class="card glass stat">
-        <div class="ch"><b>语法点</b><span class="tn">${p.stable} / ${tot}</span></div>
-        <div class="s tn"><b>${p.stable}</b> 稳住 • ${p.practicing} 在练 • ${p.not_started} 没开始</div>
-        <div class="bar"><i style="width:${p.stable / tot * 100}%"></i><i style="width:${p.practicing / tot * 100}%"></i></div>
+      <div class="kpi-row tn">
+        <div class="kpi accent">
+          <span class="num">${pad2(mains.length)}</span>
+          <span class="cap"><b>今日主课</b><span>${late ? `${late} 顺延` : "按序"}</span></span>
+        </div>
+        <div class="kpi">
+          <span class="num">${pad2(pits.length)}</span>
+          <span class="cap"><b>今日错题</b><span>${nOld} 背过 · ${nNew} 新</span></span>
+        </div>
       </div>
-      <div class="card glass stat">
-        <div class="ch"><b>雅思 ${r.current ? r.current.target : ""}</b><span class="tn">${r.current ? `第 ${r.current.week}/${r.current.weeks} 周` : ""}</span></div>
-        <div class="s tn">${r.current ? r.current.name : "不在计划区间内"}${r.next ? ` • ${md(r.next.date)} ${esc(r.next.label)}还有 <b>${r.next.in_days}</b> 天` : ""}</div>
-        <div class="road">${segs}<div class="pin" style="left:${r.position * 100}%"></div></div>
+    </header>
+
+    <main class="mid">
+      <section class="col-left">
+        <div>
+          <div class="sec-head">
+            <span class="sec-tag">TODAY · 主课</span>
+            <span class="sec-right tn">到期错题 <b>${d.due?.pit_old ?? 0}</b> · 待学 <b>${d.due?.pit_new ?? 0}</b></span>
+          </div>
+          <div class="lessons">${lessonRows}</div>
+        </div>
+        ${pits.length ? `
+          <div>
+            <button class="pit-bar" type="button" id="pitBtn" aria-expanded="false">
+              <span>今日错题明细 · <b>${nOld}</b> 背过 / <b>${nNew}</b> 新题</span>
+              <span class="act" id="pitArrow">展开 ▾</span>
+            </button>
+            <div class="pit-drawer" id="pitDrawer">${pitItems}</div>
+          </div>
+        ` : ""}
+      </section>
+
+      <section class="col-right">
+        <div class="sec-head">
+          <span class="sec-tag">RHYTHM · 近 14 天</span>
+          <span class="sec-right tn">本周主课 <b>${mainWeekDone}</b> / 7</span>
+        </div>
+        <div class="dots-grid">
+          <div></div>${axis}<div></div>
+          ${dotRows}
+        </div>
+      </section>
+    </main>
+
+    <section class="bot">
+      <div class="bot-left">
+        <div class="meter-head">
+          <span class="meter-title">语法点掌握</span>
+          <span class="meter-val tn"><em>${p.stable}</em> / ${tot}<small>${pct}%</small></span>
+        </div>
+        <div class="ruler">
+          <i class="s1" style="width:${p.stable / tot * 100}%"></i>
+          <i class="s2" style="width:${p.practicing / tot * 100}%"></i>
+        </div>
+        <div class="subline tn">
+          <span><b>${p.stable}</b> 稳住 · <b>${p.practicing}</b> 在练 · ${p.not_started} 待学</span>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="foot tn">更新于 ${esc(d.updated)}</div>`;
+
+      <div class="bot-right">
+        <div class="meter-head">
+          <span class="meter-title">雅思 ${r.current ? `${Number(r.current.target).toFixed(1)} · ${esc(r.current.name)}` : "路线"}</span>
+          <span class="meter-val tn">${r.current ? `W${pad2(r.current.week)}<small>/ ${r.current.weeks}</small>` : ""}</span>
+        </div>
+        <div class="track-wrap">
+          <div class="track">${segs}</div>
+          <div class="pin" style="left:${Math.max(2, Math.min(98, (r.position || 0) * 100))}%"></div>
+        </div>
+        <div class="subline tn">
+          <span>${r.next ? `${md(r.next.date)} ${esc(r.next.label)}` : "阶段进行中"}</span>
+          ${r.next ? `<span>还剩 <em>${r.next.in_days} 天</em></span>` : ""}
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot tn">
+      <span>ENGLISH</span>
+      <span>UPDATED ${esc(d.updated)}</span>
+    </footer>
+  `;
+
+  const btn = $("#pitBtn"), drawer = $("#pitDrawer"), arrow = $("#pitArrow");
+  if (btn && drawer) {
+    btn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      arrow.textContent = open ? "收起 ▴" : "展开 ▾";
+    });
+  }
 }
 
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(render).catch(() => {
