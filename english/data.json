@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09 00:00",
- "today": "2026-12-09",
+ "updated": "2026-12-10 00:00",
+ "today": "2026-12-10",
  "due": {
-  "main": 6,
-  "pit_old": 46,
-  "pit_new": 81
+  "main": 10,
+  "pit_old": 50,
+  "pit_new": 83
  },
  "progress": {
   "stable": 46,
@@ -47,6 +47,30 @@
    "name": "动词用法入门：及物/不及物与 to do/doing",
    "status": "Mastered",
    "due": "2026-12-09"
+  },
+  {
+   "no": 3,
+   "name": "比较级",
+   "status": "Mastered",
+   "due": "2026-12-10"
+  },
+  {
+   "no": 8,
+   "name": "连词全集",
+   "status": "Mastered",
+   "due": "2026-12-10"
+  },
+  {
+   "no": 15,
+   "name": "感官与使役动词",
+   "status": "Mastered",
+   "due": "2026-12-10"
+  },
+  {
+   "no": 16,
+   "name": "现在时态族",
+   "status": "Mastered",
+   "due": "2026-12-10"
   }
  ],
  "today_list": [
@@ -121,7 +145,12 @@
   },
   {
    "date": "2026-12-10",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-11",
@@ -167,15 +196,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-12",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-13",
    "pit": false,
@@ -418,6 +438,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-10",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -454,9 +483,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 37
+   "in_days": 36
   },
-  "position": 0.0449,
+  "position": 0.0478,
   "checkpoints": [
    {
     "date": "2026-12-06",
