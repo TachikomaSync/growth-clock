@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-10 00:00",
+ "updated": "2026-12-10 00:56",
  "today": "2026-12-10",
  "due": {
   "main": 10,
-  "pit_old": 50,
-  "pit_new": 83
+  "pit_old": 45,
+  "pit_new": 80
  },
  "progress": {
-  "stable": 46,
+  "stable": 49,
   "practicing": 32,
-  "not_started": 85
+  "not_started": 82
  },
  "main_list": [
   {
@@ -75,43 +75,43 @@
  ],
  "today_list": [
   {
-   "no": "15",
-   "point": "球类不加 the；乐器加 the 更标准（美式口语 play piano 也常见，不判错）",
+   "no": "159",
+   "point": "There be 存在与 have 拥有",
    "new": false
   },
   {
-   "no": "123",
-   "point": "Who 作主语：去掉 did 后动词要补过去式",
+   "no": "160",
+   "point": "省略 to 替代",
    "new": false
   },
   {
-   "no": "138",
-   "point": "by hand 固定搭配，不加 my",
+   "no": "162",
+   "point": "完全倒装",
    "new": false
   },
   {
-   "no": "46",
-   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
+   "no": "165",
+   "point": "such…that…｜such 修饰名词短语",
    "new": false
   },
   {
-   "no": "132",
-   "point": "译完对照中文：状语不丢，中文词译成英文",
+   "no": "124",
+   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
    "new": false
   },
   {
-   "no": "36",
-   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "no": "85",
+   "point": "强调句改写：夹心成分必须能从原句拆出来，并保留介词与时态",
    "new": true
   },
   {
-   "no": "88",
-   "point": "状态从过去持续到现在：since + 现在完成时（has been open since…）",
+   "no": "96",
+   "point": "直接引语→间接引语要一次改 4 件：语序＋时态后推＋人称＋指示词",
    "new": true
   },
   {
-   "no": "79",
-   "point": "情态后面接什么：过去分词前填 have，形容词前填 be",
+   "no": "101",
+   "point": "太…以致不能 = too + 形容词 + to do；so 必须配 that 从句",
    "new": true
   }
  ],
@@ -145,7 +145,7 @@
   },
   {
    "date": "2026-12-10",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
@@ -171,7 +171,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 2
+   "done": 3
   },
   {
    "key": "input",
@@ -441,7 +441,7 @@
   },
   {
    "date": "2026-12-10",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
