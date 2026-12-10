@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-10 00:56",
+ "updated": "2026-12-10 12:20",
  "today": "2026-12-10",
  "due": {
   "main": 10,
-  "pit_old": 45,
-  "pit_new": 80
+  "pit_old": 40,
+  "pit_new": 78
  },
  "progress": {
-  "stable": 49,
-  "practicing": 32,
-  "not_started": 82
+  "stable": 52,
+  "practicing": 31,
+  "not_started": 80
  },
  "main_list": [
   {
@@ -75,34 +75,29 @@
  ],
  "today_list": [
   {
-   "no": "159",
-   "point": "There be 存在与 have 拥有",
+   "no": "92",
+   "point": "hope/afraid 的否定回答用 not，不说 don't hope so",
    "new": false
   },
   {
-   "no": "160",
-   "point": "省略 to 替代",
+   "no": "11",
+   "point": "to 后面永远是动词原形（不受主语影响）",
    "new": false
   },
   {
-   "no": "162",
-   "point": "完全倒装",
+   "no": "118",
+   "point": "逗号粘连：两个完整句不能只用逗号连（however / therefore 前用分号或句号）",
    "new": false
   },
   {
-   "no": "165",
-   "point": "such…that…｜such 修饰名词短语",
+   "no": "21",
+   "point": "won't = will not 的不规则缩写（古英语 woll + not → won't）",
    "new": false
   },
   {
-   "no": "124",
-   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
+   "no": "23",
+   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
    "new": false
-  },
-  {
-   "no": "85",
-   "point": "强调句改写：夹心成分必须能从原句拆出来，并保留介词与时态",
-   "new": true
   },
   {
    "no": "96",
@@ -110,8 +105,13 @@
    "new": true
   },
   {
-   "no": "101",
-   "point": "太…以致不能 = too + 形容词 + to do；so 必须配 that 从句",
+   "no": "66",
+   "point": "leave 是不规则动词：leave / left / left（不是 leaved）",
+   "new": true
+  },
+  {
+   "no": "70",
+   "point": "比较级不能叠加；\"比其他所有 X 都更…\" = than any other + 单数",
    "new": true
   }
  ],
