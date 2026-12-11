@@ -1,29 +1,17 @@
 {
- "updated": "2026-12-11 00:00",
+ "updated": "2026-12-11 17:39",
  "today": "2026-12-11",
  "due": {
-  "main": 10,
-  "pit_old": 49,
-  "pit_new": 80
+  "main": 8,
+  "pit_old": 48,
+  "pit_new": 79
  },
  "progress": {
-  "stable": 52,
-  "practicing": 31,
-  "not_started": 80
+  "stable": 51,
+  "practicing": 33,
+  "not_started": 79
  },
  "main_list": [
-  {
-   "no": 5,
-   "name": "特殊疑问句",
-   "status": "studying",
-   "due": "2026-12-07"
-  },
-  {
-   "no": 7,
-   "name": "间接疑问句",
-   "status": "studying",
-   "due": "2026-12-07"
-  },
   {
    "no": 6,
    "name": "There be 与 When/How 进阶",
@@ -95,14 +83,9 @@
    "new": false
   },
   {
-   "no": "23",
-   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
+   "no": "1",
+   "point": "-ing vs -ed 形容词：-ing 形容事物，-ed 形容人",
    "new": false
-  },
-  {
-   "no": "96",
-   "point": "直接引语→间接引语要一次改 4 件：语序＋时态后推＋人称＋指示词",
-   "new": true
   },
   {
    "no": "66",
@@ -112,6 +95,11 @@
   {
    "no": "70",
    "point": "比较级不能叠加；\"比其他所有 X 都更…\" = than any other + 单数",
+   "new": true
+  },
+  {
+   "no": "95",
+   "point": "a / an 看后一个词的发音：u 发 /j/ 用 a，哑 h 用 an",
    "new": true
   }
  ],
@@ -154,8 +142,8 @@
   },
   {
    "date": "2026-12-11",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -176,7 +164,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 3
+   "done": 4
   },
   {
    "key": "input",
@@ -446,8 +434,8 @@
   },
   {
    "date": "2026-12-11",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
