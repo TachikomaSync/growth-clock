@@ -1,29 +1,17 @@
 {
- "updated": "2026-12-11 17:39",
+ "updated": "2026-12-11 17:54",
  "today": "2026-12-11",
  "due": {
-  "main": 8,
-  "pit_old": 48,
+  "main": 6,
+  "pit_old": 47,
   "pit_new": 79
  },
  "progress": {
-  "stable": 51,
-  "practicing": 33,
+  "stable": 50,
+  "practicing": 34,
   "not_started": 79
  },
  "main_list": [
-  {
-   "no": 6,
-   "name": "There be 与 When/How 进阶",
-   "status": "studying",
-   "due": "2026-12-08"
-  },
-  {
-   "no": 26,
-   "name": "复杂句式工具箱",
-   "status": "studying",
-   "due": "2026-12-08"
-  },
   {
    "no": 9,
    "name": "介词与动词搭配",
@@ -63,11 +51,6 @@
  ],
  "today_list": [
   {
-   "no": "92",
-   "point": "hope/afraid 的否定回答用 not，不说 don't hope so",
-   "new": false
-  },
-  {
    "no": "11",
    "point": "to 后面永远是动词原形（不受主语影响）",
    "new": false
@@ -85,6 +68,11 @@
   {
    "no": "1",
    "point": "-ing vs -ed 形容词：-ing 形容事物，-ed 形容人",
+   "new": false
+  },
+  {
+   "no": "120",
+   "point": "whether：不确定的事用 whether（不用 that）；作主语、whether or not、whether to do、介词后只能用 whether（不用 if）",
    "new": false
   },
   {
