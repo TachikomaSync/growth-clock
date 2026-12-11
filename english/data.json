@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11 18:15",
- "today": "2026-12-11",
+ "updated": "2026-12-12 00:00",
+ "today": "2026-12-12",
  "due": {
   "main": 6,
-  "pit_old": 42,
+  "pit_old": 48,
   "pit_new": 76
  },
  "progress": {
@@ -139,7 +139,12 @@
   },
   {
    "date": "2026-12-12",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-13",
@@ -177,15 +182,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-14",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-15",
    "pit": false,
@@ -428,6 +424,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-12",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -464,9 +469,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 35
+   "in_days": 34
   },
-  "position": 0.0506,
+  "position": 0.0534,
   "checkpoints": [
    {
     "date": "2026-12-06",
