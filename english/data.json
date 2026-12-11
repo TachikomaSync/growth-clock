@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11 17:54",
+ "updated": "2026-12-11 18:15",
  "today": "2026-12-11",
  "due": {
   "main": 6,
-  "pit_old": 47,
-  "pit_new": 79
+  "pit_old": 42,
+  "pit_new": 76
  },
  "progress": {
-  "stable": 50,
-  "practicing": 34,
-  "not_started": 79
+  "stable": 52,
+  "practicing": 35,
+  "not_started": 76
  },
  "main_list": [
   {
@@ -51,43 +51,43 @@
  ],
  "today_list": [
   {
-   "no": "11",
-   "point": "to 后面永远是动词原形（不受主语影响）",
+   "no": "7",
+   "point": "频率副词位置：Be 后实前，助动词后",
    "new": false
   },
   {
-   "no": "118",
-   "point": "逗号粘连：两个完整句不能只用逗号连（however / therefore 前用分号或句号）",
+   "no": "62",
+   "point": "had 做实义动词（拥有/吃/度过）→ 疑问句借 Did",
    "new": false
   },
   {
-   "no": "21",
-   "point": "won't = will not 的不规则缩写（古英语 woll + not → won't）",
+   "no": "67",
+   "point": "light 是不规则动词：light / lit / lit；cigarette 拼 cig + ar + ette",
    "new": false
   },
   {
-   "no": "1",
-   "point": "-ing vs -ed 形容词：-ing 形容事物，-ed 形容人",
+   "no": "13.1",
+   "point": "noon/night/midnight 前不加冠词",
    "new": false
   },
   {
-   "no": "120",
-   "point": "whether：不确定的事用 whether（不用 that）；作主语、whether or not、whether to do、介词后只能用 whether（不用 if）",
+   "no": "108",
+   "point": "过去的义务｜当时必须做：had to + 动词原形",
    "new": false
   },
   {
-   "no": "66",
-   "point": "leave 是不规则动词：leave / left / left（不是 leaved）",
+   "no": "103",
+   "point": "spend + 时间 + doing（不能用 spend + 时间 + to + 地点）",
    "new": true
   },
   {
-   "no": "70",
-   "point": "比较级不能叠加；\"比其他所有 X 都更…\" = than any other + 单数",
+   "no": "105",
+   "point": "because + 完整句子；because of + 名词短语",
    "new": true
   },
   {
-   "no": "95",
-   "point": "a / an 看后一个词的发音：u 发 /j/ 用 a，哑 h 用 an",
+   "no": "113",
+   "point": "bad 的比较级是不规则 worse（没有 badder）",
    "new": true
   }
  ],
