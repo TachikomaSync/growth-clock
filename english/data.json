@@ -1,23 +1,17 @@
 {
- "updated": "2026-12-12 00:00",
+ "updated": "2026-12-12 13:09",
  "today": "2026-12-12",
  "due": {
-  "main": 6,
-  "pit_old": 48,
+  "main": 5,
+  "pit_old": 46,
   "pit_new": 76
  },
  "progress": {
-  "stable": 52,
+  "stable": 54,
   "practicing": 35,
-  "not_started": 76
+  "not_started": 77
  },
  "main_list": [
-  {
-   "no": 9,
-   "name": "介词与动词搭配",
-   "status": "studying",
-   "due": "2026-12-09"
-  },
   {
    "no": 12,
    "name": "动词用法入门：及物/不及物与 to do/doing",
@@ -139,8 +133,8 @@
   },
   {
    "date": "2026-12-12",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -157,7 +151,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 4
+   "done": 5
   },
   {
    "key": "input",
@@ -427,8 +421,8 @@
   },
   {
    "date": "2026-12-12",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
