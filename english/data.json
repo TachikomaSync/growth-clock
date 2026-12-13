@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-13 00:00",
+ "updated": "2026-12-13 20:04",
  "today": "2026-12-13",
  "due": {
-  "main": 5,
-  "pit_old": 51,
-  "pit_new": 76
+  "main": 4,
+  "pit_old": 48,
+  "pit_new": 73
  },
  "progress": {
-  "stable": 54,
-  "practicing": 35,
+  "stable": 58,
+  "practicing": 34,
   "not_started": 77
  },
  "main_list": [
@@ -17,12 +17,6 @@
    "name": "动词用法入门：及物/不及物与 to do/doing",
    "status": "Mastered",
    "due": "2026-12-09"
-  },
-  {
-   "no": 3,
-   "name": "比较级",
-   "status": "Mastered",
-   "due": "2026-12-10"
   },
   {
    "no": 8,
@@ -70,18 +64,18 @@
    "new": false
   },
   {
-   "no": "103",
-   "point": "spend + 时间 + doing（不能用 spend + 时间 + to + 地点）",
+   "no": "10",
+   "point": "need + 人 + to do（不能直接加动词原形）",
    "new": true
   },
   {
-   "no": "105",
-   "point": "because + 完整句子；because of + 名词短语",
+   "no": "91",
+   "point": "a/an + 单数名词；复数名词不能跟 a/an",
    "new": true
   },
   {
-   "no": "113",
-   "point": "bad 的比较级是不规则 worse（没有 badder）",
+   "no": "104",
+   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
    "new": true
   }
  ],
@@ -142,8 +136,8 @@
   },
   {
    "date": "2026-12-13",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -156,7 +150,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 5
+   "done": 6
   },
   {
    "key": "input",
@@ -426,8 +420,8 @@
   },
   {
    "date": "2026-12-13",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
