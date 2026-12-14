@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-13 20:04",
- "today": "2026-12-13",
+ "updated": "2026-12-15 00:00",
+ "today": "2026-12-15",
  "due": {
-  "main": 4,
-  "pit_old": 48,
-  "pit_new": 73
+  "main": 5,
+  "pit_old": 56,
+  "pit_new": 74
  },
  "progress": {
-  "stable": 58,
-  "practicing": 34,
+  "stable": 59,
+  "practicing": 33,
   "not_started": 77
  },
  "main_list": [
@@ -35,6 +35,12 @@
    "name": "现在时态族",
    "status": "Mastered",
    "due": "2026-12-10"
+  },
+  {
+   "no": 19,
+   "name": "情态动词与虚拟语气",
+   "status": "Mastered",
+   "due": "2026-12-14"
   }
  ],
  "today_list": [
@@ -81,25 +87,16 @@
  ],
  "week": [
   {
-   "date": "2026-12-07",
+   "date": "2026-12-14",
    "pit": true,
-   "main": true,
+   "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
    "speak": false
   },
   {
-   "date": "2026-12-08",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-09",
+   "date": "2026-12-15",
    "pit": false,
    "main": false,
    "input": 0,
@@ -108,40 +105,24 @@
    "speak": false
   },
   {
-   "date": "2026-12-10",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-16",
+   "future": true
   },
   {
-   "date": "2026-12-11",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-17",
+   "future": true
   },
   {
-   "date": "2026-12-12",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-18",
+   "future": true
   },
   {
-   "date": "2026-12-13",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
+   "date": "2026-12-19",
+   "future": true
+  },
+  {
+   "date": "2026-12-20",
+   "future": true
   }
  ],
  "strands": [
@@ -150,7 +131,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 6
+   "done": 1
   },
   {
    "key": "input",
@@ -175,24 +156,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-16",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-11-17",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-18",
    "pit": true,
@@ -426,6 +389,24 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-14",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-15",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -456,15 +437,15 @@
    "index": 0,
    "name": "打底",
    "target": 6.0,
-   "week": 3,
+   "week": 4,
    "weeks": 16
   },
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 33
+   "in_days": 31
   },
-  "position": 0.0562,
+  "position": 0.0618,
   "checkpoints": [
    {
     "date": "2026-12-06",
