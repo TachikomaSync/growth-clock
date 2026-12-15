@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15 20:23",
+ "updated": "2026-12-15 20:52",
  "today": "2026-12-15",
  "due": {
-  "main": 3,
-  "pit_old": 50,
-  "pit_new": 70
+  "main": 2,
+  "pit_old": 47,
+  "pit_new": 66
  },
  "progress": {
-  "stable": 64,
-  "practicing": 32,
-  "not_started": 75
+  "stable": 70,
+  "practicing": 30,
+  "not_started": 72
  },
  "main_list": [
   {
@@ -19,12 +19,6 @@
    "due": "2026-12-09"
   },
   {
-   "no": 16,
-   "name": "现在时态族",
-   "status": "Mastered",
-   "due": "2026-12-10"
-  },
-  {
    "no": 19,
    "name": "情态动词与虚拟语气",
    "status": "Mastered",
@@ -32,11 +26,6 @@
   }
  ],
  "today_list": [
-  {
-   "no": "44",
-   "point": "状态动词（know/love/see/belong/have/be）不能用进行时（含完成进行）",
-   "new": false
-  },
   {
    "no": "56",
    "point": "固定搭配 take a shower / a bath / have a look，a 不能省",
@@ -48,13 +37,18 @@
    "new": false
   },
   {
-   "no": "28",
-   "point": "三单 -s 只在一般现在时：he / she / it + 实义动词加 -s；过去式全人称同形",
+   "no": "34",
+   "point": "重读结尾是「一个元音字母 + 一个辅音字母」→ 双写再加 -ing/-ed",
    "new": false
   },
   {
-   "no": "34",
-   "point": "重读结尾是「一个元音字母 + 一个辅音字母」→ 双写再加 -ing/-ed",
+   "no": "38",
+   "point": "单数主语配 is，复数配 are（疑问句也要看主语单复数）",
+   "new": false
+  },
+  {
+   "no": "69",
+   "point": "half 后接完整时间单位：half an hour（不能 a half / half hour）",
    "new": false
   },
   {
@@ -63,13 +57,13 @@
    "new": true
   },
   {
-   "no": "104",
-   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
+   "no": "116",
+   "point": "数字与单位之间要空格，正式写作优先英文数词",
    "new": true
   },
   {
-   "no": "116",
-   "point": "数字与单位之间要空格，正式写作优先英文数词",
+   "no": "39",
+   "point": "at home / at school / at work 的 at 不能省",
    "new": true
   }
  ],
@@ -86,7 +80,7 @@
   {
    "date": "2026-12-15",
    "pit": true,
-   "main": false,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -390,7 +384,7 @@
   {
    "date": "2026-12-15",
    "pit": true,
-   "main": false,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
