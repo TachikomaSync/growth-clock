@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15 18:19",
+ "updated": "2026-12-15 20:23",
  "today": "2026-12-15",
  "due": {
-  "main": 5,
-  "pit_old": 49,
-  "pit_new": 73
+  "main": 3,
+  "pit_old": 50,
+  "pit_new": 70
  },
  "progress": {
-  "stable": 62,
-  "practicing": 31,
-  "not_started": 76
+  "stable": 64,
+  "practicing": 32,
+  "not_started": 75
  },
  "main_list": [
   {
@@ -17,18 +17,6 @@
    "name": "动词用法入门：及物/不及物与 to do/doing",
    "status": "Mastered",
    "due": "2026-12-09"
-  },
-  {
-   "no": 8,
-   "name": "连词全集",
-   "status": "Mastered",
-   "due": "2026-12-10"
-  },
-  {
-   "no": 15,
-   "name": "感官与使役动词",
-   "status": "Mastered",
-   "due": "2026-12-10"
   },
   {
    "no": 16,
@@ -70,18 +58,18 @@
    "new": false
   },
   {
-   "no": "52",
-   "point": "get / have + 人 + to do / do（人做事）；get / have + 物 + 过去分词（物被做）",
-   "new": true
-  },
-  {
-   "no": "64",
-   "point": "感官 / 使役动词的宾补用原形：make sb. do、saw him leave（时态由前面的动词承担）",
-   "new": true
-  },
-  {
    "no": "91",
    "point": "a/an + 单数名词；复数名词不能跟 a/an",
+   "new": true
+  },
+  {
+   "no": "104",
+   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
+   "new": true
+  },
+  {
+   "no": "116",
+   "point": "数字与单位之间要空格，正式写作优先英文数词",
    "new": true
   }
  ],
