@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15 00:00",
+ "updated": "2026-12-15 18:19",
  "today": "2026-12-15",
  "due": {
   "main": 5,
-  "pit_old": 56,
-  "pit_new": 74
+  "pit_old": 49,
+  "pit_new": 73
  },
  "progress": {
-  "stable": 59,
-  "practicing": 33,
-  "not_started": 77
+  "stable": 62,
+  "practicing": 31,
+  "not_started": 76
  },
  "main_list": [
   {
@@ -45,43 +45,43 @@
  ],
  "today_list": [
   {
-   "no": "7",
-   "point": "频率副词位置：Be 后实前，助动词后",
+   "no": "44",
+   "point": "状态动词（know/love/see/belong/have/be）不能用进行时（含完成进行）",
    "new": false
   },
   {
-   "no": "62",
-   "point": "had 做实义动词（拥有/吃/度过）→ 疑问句借 Did",
+   "no": "56",
+   "point": "固定搭配 take a shower / a bath / have a look，a 不能省",
    "new": false
   },
   {
-   "no": "67",
-   "point": "light 是不规则动词：light / lit / lit；cigarette 拼 cig + ar + ette",
+   "no": "61",
+   "point": "否定疑问句（Can't/Don't/Isn't 开头）= \"难道…吗？\"反问/惊讶",
    "new": false
   },
   {
-   "no": "13.1",
-   "point": "noon/night/midnight 前不加冠词",
+   "no": "28",
+   "point": "三单 -s 只在一般现在时：he / she / it + 实义动词加 -s；过去式全人称同形",
    "new": false
   },
   {
-   "no": "108",
-   "point": "过去的义务｜当时必须做：had to + 动词原形",
+   "no": "34",
+   "point": "重读结尾是「一个元音字母 + 一个辅音字母」→ 双写再加 -ing/-ed",
    "new": false
   },
   {
-   "no": "10",
-   "point": "need + 人 + to do（不能直接加动词原形）",
+   "no": "52",
+   "point": "get / have + 人 + to do / do（人做事）；get / have + 物 + 过去分词（物被做）",
+   "new": true
+  },
+  {
+   "no": "64",
+   "point": "感官 / 使役动词的宾补用原形：make sb. do、saw him leave（时态由前面的动词承担）",
    "new": true
   },
   {
    "no": "91",
    "point": "a/an + 单数名词；复数名词不能跟 a/an",
-   "new": true
-  },
-  {
-   "no": "104",
-   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
    "new": true
   }
  ],
@@ -97,7 +97,7 @@
   },
   {
    "date": "2026-12-15",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
@@ -131,7 +131,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 1
+   "done": 2
   },
   {
    "key": "input",
@@ -401,7 +401,7 @@
   },
   {
    "date": "2026-12-15",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
