@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 20:52",
+ "updated": "2026-12-15 21:41",
  "today": "2026-12-15",
  "due": {
   "main": 2,
@@ -9,7 +9,7 @@
  "progress": {
   "stable": 70,
   "practicing": 30,
-  "not_started": 72
+  "not_started": 73
  },
  "main_list": [
   {
