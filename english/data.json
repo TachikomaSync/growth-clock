@@ -1,24 +1,17 @@
 {
- "updated": "2026-12-16 16:54",
+ "updated": "2026-12-16 17:38",
  "today": "2026-12-16",
  "due": {
-  "main": 1,
-  "pit_old": 50,
+  "main": 0,
+  "pit_old": 48,
   "pit_new": 66
  },
  "progress": {
-  "stable": 75,
-  "practicing": 28,
-  "not_started": 70
+  "stable": 76,
+  "practicing": 27,
+  "not_started": 72
  },
- "main_list": [
-  {
-   "no": 12,
-   "name": "动词用法入门：及物/不及物与 to do/doing",
-   "status": "Mastered",
-   "due": "2026-12-09"
-  }
- ],
+ "main_list": [],
  "today_list": [
   {
    "no": "78",
