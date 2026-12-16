@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-16 16:12",
+ "updated": "2026-12-16 16:54",
  "today": "2026-12-16",
  "due": {
   "main": 1,
-  "pit_old": 55,
-  "pit_new": 69
+  "pit_old": 50,
+  "pit_new": 66
  },
  "progress": {
-  "stable": 70,
-  "practicing": 30,
-  "not_started": 73
+  "stable": 75,
+  "practicing": 28,
+  "not_started": 70
  },
  "main_list": [
   {
@@ -21,43 +21,43 @@
  ],
  "today_list": [
   {
-   "no": "56",
-   "point": "固定搭配 take a shower / a bath / have a look，a 不能省",
+   "no": "78",
+   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
    "new": false
   },
   {
-   "no": "61",
-   "point": "否定疑问句（Can't/Don't/Isn't 开头）= \"难道…吗？\"反问/惊讶",
+   "no": "93",
+   "point": "publish 是发布，punish 是惩罚",
    "new": false
   },
   {
-   "no": "34",
-   "point": "重读结尾是「一个元音字母 + 一个辅音字母」→ 双写再加 -ing/-ed",
+   "no": "112",
+   "point": "选 have done 还是 had done 看叙事锚点；had been 必须有另一个过去事件作参照",
    "new": false
   },
   {
-   "no": "38",
-   "point": "单数主语配 is，复数配 are（疑问句也要看主语单复数）",
+   "no": "127",
+   "point": "现在还在继续的状态用现在时",
    "new": false
   },
   {
-   "no": "69",
-   "point": "half 后接完整时间单位：half an hour（不能 a half / half hour）",
+   "no": "13.3",
+   "point": "节日具体日期用 on，只说月份用 in",
    "new": false
   },
   {
-   "no": "91",
-   "point": "a/an + 单数名词；复数名词不能跟 a/an",
+   "no": "75",
+   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
    "new": true
   },
   {
-   "no": "116",
-   "point": "数字与单位之间要空格，正式写作优先英文数词",
+   "no": "94",
+   "point": "保持类系动词 remain / keep / appear + 形容词（appear = 显得）",
    "new": true
   },
   {
-   "no": "39",
-   "point": "at home / at school / at work 的 at 不能省",
+   "no": "98",
+   "point": "疑问句只能借一个助动词；spend 时间是主动，不用 be spent",
    "new": true
   }
  ],
