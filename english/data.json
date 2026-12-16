@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16 00:00",
+ "updated": "2026-12-16 16:12",
  "today": "2026-12-16",
  "due": {
-  "main": 2,
-  "pit_old": 56,
+  "main": 1,
+  "pit_old": 55,
   "pit_new": 69
  },
  "progress": {
@@ -17,12 +17,6 @@
    "name": "动词用法入门：及物/不及物与 to do/doing",
    "status": "Mastered",
    "due": "2026-12-09"
-  },
-  {
-   "no": 19,
-   "name": "情态动词与虚拟语气",
-   "status": "Mastered",
-   "due": "2026-12-14"
   }
  ],
  "today_list": [
@@ -88,8 +82,8 @@
   },
   {
    "date": "2026-12-16",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -118,7 +112,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 2
+   "done": 3
   },
   {
    "key": "input",
@@ -388,8 +382,8 @@
   },
   {
    "date": "2026-12-16",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
