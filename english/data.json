@@ -1,56 +1,56 @@
 {
- "updated": "2026-12-17 15:42",
+ "updated": "2026-12-17 16:07",
  "today": "2026-12-17",
  "due": {
   "main": 0,
-  "pit_old": 50,
-  "pit_new": 64
+  "pit_old": 44,
+  "pit_new": 61
  },
  "progress": {
-  "stable": 77,
+  "stable": 80,
   "practicing": 28,
-  "not_started": 73
+  "not_started": 71
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "78",
-   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
+   "no": "168",
+   "point": "形容词当谓语漏 be｜中文「怕／饿／开心」能直接当谓语，英文要补 be",
    "new": false
   },
   {
-   "no": "93",
-   "point": "publish 是发布，punish 是惩罚",
+   "no": "178",
+   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
    "new": false
   },
   {
-   "no": "112",
-   "point": "选 have done 还是 had done 看叙事锚点；had been 必须有另一个过去事件作参照",
+   "no": "12",
+   "point": "for vs of：人品质用 of（能改\"人 + be + 形容词\"），事情性质用 for",
    "new": false
   },
   {
-   "no": "127",
-   "point": "现在还在继续的状态用现在时",
+   "no": "22",
+   "point": "stay/live 等动词 + 地点要加介词；定语从句用\"放回去\"法判断 which/where",
    "new": false
   },
   {
-   "no": "147",
-   "point": "draw 是不规则动词：draw / drew / drawn（没有 drewn、drawed）",
+   "no": "55",
+   "point": "定语从句\"放回去\"法：直接当宾语 → which/that；要加介词 → where/when/why",
    "new": false
   },
   {
-   "no": "75",
-   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
+   "no": "99",
+   "point": "方向副词 home / here / there / abroad / upstairs 前不加 to",
    "new": true
   },
   {
-   "no": "94",
-   "point": "保持类系动词 remain / keep / appear + 形容词（appear = 显得）",
+   "no": "100",
+   "point": "born 永远配 be：be born（出生是被生下来，不能单独当谓语）",
    "new": true
   },
   {
-   "no": "98",
-   "point": "疑问句只能借一个助动词；spend 时间是主动，不用 be spent",
+   "no": "205",
+   "point": "whose = 他的/她的/它的：从句里出现「X 的」直接换 whose，后面不再写 her/his",
    "new": true
   }
  ],
