@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17 00:00",
+ "updated": "2026-12-17 15:42",
  "today": "2026-12-17",
  "due": {
   "main": 0,
-  "pit_old": 52,
-  "pit_new": 66
+  "pit_old": 50,
+  "pit_new": 64
  },
  "progress": {
-  "stable": 76,
-  "practicing": 27,
-  "not_started": 72
+  "stable": 77,
+  "practicing": 28,
+  "not_started": 73
  },
  "main_list": [],
  "today_list": [
@@ -34,8 +34,8 @@
    "new": false
   },
   {
-   "no": "13.3",
-   "point": "节日具体日期用 on，只说月份用 in",
+   "no": "147",
+   "point": "draw 是不规则动词：draw / drew / drawn（没有 drewn、drawed）",
    "new": false
   },
   {
@@ -84,8 +84,8 @@
   },
   {
    "date": "2026-12-17",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -110,7 +110,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 3
+   "done": 4
   },
   {
    "key": "input",
@@ -380,8 +380,8 @@
   },
   {
    "date": "2026-12-17",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
