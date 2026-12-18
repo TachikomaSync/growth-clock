@@ -1,17 +1,24 @@
 {
- "updated": "2026-12-18 00:00",
- "today": "2026-12-18",
+ "updated": "2026-12-19 00:00",
+ "today": "2026-12-19",
  "due": {
-  "main": 0,
-  "pit_old": 62,
-  "pit_new": 65
+  "main": 1,
+  "pit_old": 66,
+  "pit_new": 67
  },
  "progress": {
   "stable": 80,
   "practicing": 28,
   "not_started": 71
  },
- "main_list": [],
+ "main_list": [
+  {
+   "no": 21,
+   "name": "形式主语与名词性从句",
+   "status": "Mastered",
+   "due": "2026-12-19"
+  }
+ ],
  "today_list": [
   {
    "no": "168",
@@ -102,7 +109,12 @@
   },
   {
    "date": "2026-12-19",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-20",
@@ -140,15 +152,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-21",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-22",
    "pit": false,
@@ -391,6 +394,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-19",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -427,9 +439,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 28
+   "in_days": 27
   },
-  "position": 0.0702,
+  "position": 0.073,
   "checkpoints": [
    {
     "date": "2026-12-06",
