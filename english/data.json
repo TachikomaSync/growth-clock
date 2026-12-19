@@ -1,56 +1,56 @@
 {
- "updated": "2026-12-19 20:55",
+ "updated": "2026-12-19 21:41",
  "today": "2026-12-19",
  "due": {
   "main": 0,
-  "pit_old": 65,
-  "pit_new": 67
+  "pit_old": 60,
+  "pit_new": 64
  },
  "progress": {
-  "stable": 80,
-  "practicing": 28,
-  "not_started": 71
+  "stable": 82,
+  "practicing": 29,
+  "not_started": 68
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "168",
-   "point": "形容词当谓语漏 be｜中文「怕／饿／开心」能直接当谓语，英文要补 be",
+   "no": "90",
+   "point": "过去锚点之前持续多久 → had been doing",
    "new": false
   },
   {
-   "no": "178",
-   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
+   "no": "170",
+   "point": "从句分类｜表语从句属于名词性从句",
    "new": false
   },
   {
-   "no": "22",
-   "point": "stay/live 等动词 + 地点要加介词；定语从句用\"放回去\"法判断 which/where",
+   "no": "171",
+   "point": "关系代词省略｜限定性定语从句中宾语与主语",
    "new": false
   },
   {
-   "no": "55",
-   "point": "定语从句\"放回去\"法：直接当宾语 → which/that；要加介词 → where/when/why",
+   "no": "172",
+   "point": "名词性从句｜what 的宾语角色与整个从句的角色",
    "new": false
   },
   {
-   "no": "13.2",
-   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
+   "no": "18",
+   "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
    "new": false
   },
   {
-   "no": "99",
-   "point": "方向副词 home / here / there / abroad / upstairs 前不加 to",
+   "no": "25",
+   "point": "与现在事实相反：if 从句用过去时（be 用 were），主句用 would + 原形",
    "new": true
   },
   {
-   "no": "100",
-   "point": "born 永远配 be：be born（出生是被生下来，不能单独当谓语）",
+   "no": "37",
+   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
    "new": true
   },
   {
-   "no": "205",
-   "point": "whose = 他的/她的/它的：从句里出现「X 的」直接换 whose，后面不再写 her/his",
+   "no": "40",
+   "point": "及物动词必须带宾语（buy/like/make 等不能裸奔）",
    "new": true
   }
  ],
