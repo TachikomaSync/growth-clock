@@ -1,0 +1,70 @@
+{
+  "name": "Maimai Emby",
+  "description": "麦麦专属 Emby 图标库（GitHub Pages 永久直链）",
+  "icons": [
+    {
+      "name": "予初 Pro",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/yuchu-pro.png"
+    },
+    {
+      "name": "予初 基础（字体）",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/yuchu-classic.png"
+    },
+    {
+      "name": "海豚 Emby",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/dolphin.png"
+    },
+    {
+      "name": "FilmToday",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/filmtoday.png"
+    },
+    {
+      "name": "随时跑路（字体）",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/kingemby-font.png"
+    },
+    {
+      "name": "予初 Emby（官方）",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/yuchu-official.jpg"
+    },
+    {
+      "name": "随时跑路（官方）",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/kingemby-official.jpg"
+    },
+    {
+      "name": "emos",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/emos.png"
+    },
+    {
+      "name": "SNTP Lite",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/sntp.png"
+    },
+    {
+      "name": "这只猫",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/zhezhimao.png"
+    },
+    {
+      "name": "宸澄",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/chencheng.png"
+    },
+    {
+      "name": "非越媒体库",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/feiyue.jpg"
+    },
+    {
+      "name": "BBemby",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/bbemby.png"
+    },
+    {
+      "name": "随影",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/suiyin.png"
+    },
+    {
+      "name": "宸羽影视",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/chenyu.png"
+    },
+    {
+      "name": "Freshippo",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/freshippo.png"
+    }
+  ]
+}
