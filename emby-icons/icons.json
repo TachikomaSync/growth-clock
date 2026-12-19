@@ -3,6 +3,10 @@
   "description": "麦麦专属 Emby 图标库（GitHub Pages 永久直链）",
   "icons": [
     {
+      "name": "予初 Pro（沙丘）",
+      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/yuchu-pro-dune.png"
+    },
+    {
       "name": "予初 Pro",
       "url": "https://tachikomasync.github.io/growth-clock/emby-icons/yuchu-pro.png"
     },
