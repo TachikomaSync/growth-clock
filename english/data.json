@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19 00:00",
+ "updated": "2026-12-19 20:28",
  "today": "2026-12-19",
  "due": {
-  "main": 1,
-  "pit_old": 66,
+  "main": 0,
+  "pit_old": 65,
   "pit_new": 67
  },
  "progress": {
@@ -11,14 +11,7 @@
   "practicing": 28,
   "not_started": 71
  },
- "main_list": [
-  {
-   "no": 21,
-   "name": "形式主语与名词性从句",
-   "status": "Mastered",
-   "due": "2026-12-19"
-  }
- ],
+ "main_list": [],
  "today_list": [
   {
    "no": "168",
@@ -31,11 +24,6 @@
    "new": false
   },
   {
-   "no": "12",
-   "point": "for vs of：人品质用 of（能改\"人 + be + 形容词\"），事情性质用 for",
-   "new": false
-  },
-  {
    "no": "22",
    "point": "stay/live 等动词 + 地点要加介词；定语从句用\"放回去\"法判断 which/where",
    "new": false
@@ -43,6 +31,11 @@
   {
    "no": "55",
    "point": "定语从句\"放回去\"法：直接当宾语 → which/that；要加介词 → where/when/why",
+   "new": false
+  },
+  {
+   "no": "13.2",
+   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
    "new": false
   },
   {
@@ -109,8 +102,8 @@
   },
   {
    "date": "2026-12-19",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -127,7 +120,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 4
+   "done": 5
   },
   {
    "key": "input",
@@ -397,8 +390,8 @@
   },
   {
    "date": "2026-12-19",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
