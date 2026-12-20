@@ -1,28 +1,18 @@
 {
- "updated": "2026-12-20 00:00",
- "today": "2026-12-20",
+ "updated": "2026-12-21 00:00",
+ "today": "2026-12-21",
  "due": {
   "main": 0,
-  "pit_old": 67,
+  "pit_old": 68,
   "pit_new": 68
  },
  "progress": {
-  "stable": 82,
-  "practicing": 29,
+  "stable": 81,
+  "practicing": 30,
   "not_started": 68
  },
  "main_list": [],
  "today_list": [
-  {
-   "no": "90",
-   "point": "过去锚点之前持续多久 → had been doing",
-   "new": false
-  },
-  {
-   "no": "170",
-   "point": "从句分类｜表语从句属于名词性从句",
-   "new": false
-  },
   {
    "no": "171",
    "point": "关系代词省略｜限定性定语从句中宾语与主语",
@@ -36,6 +26,16 @@
   {
    "no": "18",
    "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
+   "new": false
+  },
+  {
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "new": false
+  },
+  {
+   "no": "53",
+   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
    "new": false
   },
   {
@@ -56,67 +56,37 @@
  ],
  "week": [
   {
-   "date": "2026-12-14",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-15",
-   "pit": true,
-   "main": true,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-16",
-   "pit": true,
-   "main": true,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-17",
-   "pit": true,
-   "main": true,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-18",
-   "pit": false,
-   "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-19",
-   "pit": true,
-   "main": true,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "pit": false,
    "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-22",
+   "future": true
+  },
+  {
+   "date": "2026-12-23",
+   "future": true
+  },
+  {
+   "date": "2026-12-24",
+   "future": true
+  },
+  {
+   "date": "2026-12-25",
+   "future": true
+  },
+  {
+   "date": "2026-12-26",
+   "future": true
+  },
+  {
+   "date": "2026-12-27",
+   "future": true
   }
  ],
  "strands": [
@@ -125,14 +95,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 5
+   "done": 0
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 5
+   "done": 0
   },
   {
    "key": "write",
@@ -150,15 +120,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-23",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-24",
    "pit": false,
@@ -395,6 +356,15 @@
   },
   {
    "date": "2026-12-20",
+   "pit": true,
+   "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-21",
    "pit": false,
    "main": false,
    "input": 0,
@@ -431,15 +401,15 @@
    "index": 0,
    "name": "打底",
    "target": 6.0,
-   "week": 4,
+   "week": 5,
    "weeks": 16
   },
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 26
+   "in_days": 25
   },
-  "position": 0.0758,
+  "position": 0.0787,
   "checkpoints": [
    {
     "date": "2026-12-06",
