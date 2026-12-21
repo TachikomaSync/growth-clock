@@ -1,65 +1,65 @@
 {
- "updated": "2026-12-21 00:00",
+ "updated": "2026-12-21 23:39",
  "today": "2026-12-21",
  "due": {
   "main": 0,
-  "pit_old": 68,
-  "pit_new": 68
+  "pit_old": 63,
+  "pit_new": 65
  },
  "progress": {
-  "stable": 81,
-  "practicing": 30,
-  "not_started": 68
+  "stable": 82,
+  "practicing": 32,
+  "not_started": 67
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "171",
-   "point": "关系代词省略｜限定性定语从句中宾语与主语",
+   "no": "132",
+   "point": "译完对照中文：状语不丢，中文词译成英文",
    "new": false
   },
   {
-   "no": "172",
-   "point": "名词性从句｜what 的宾语角色与整个从句的角色",
+   "no": "165",
+   "point": "such…that…｜such 修饰名词短语",
    "new": false
   },
   {
-   "no": "18",
-   "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
+   "no": "124",
+   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
    "new": false
   },
   {
-   "no": "36",
-   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "no": "85",
+   "point": "强调句改写：夹心成分必须能从原句拆出来，并保留介词与时态",
    "new": false
   },
   {
-   "no": "53",
-   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
+   "no": "160",
+   "point": "省略 to 替代",
    "new": false
   },
   {
-   "no": "25",
-   "point": "与现在事实相反：if 从句用过去时（be 用 were），主句用 would + 原形",
+   "no": "41",
+   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
    "new": true
   },
   {
-   "no": "37",
-   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
+   "no": "45",
+   "point": "been to = 经历（去过）；gone to = 去向（人不在）",
    "new": true
   },
   {
-   "no": "40",
-   "point": "及物动词必须带宾语（buy/like/make 等不能裸奔）",
+   "no": "47",
+   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
    "new": true
   }
  ],
  "week": [
   {
    "date": "2026-12-21",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
@@ -95,14 +95,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 0
+   "done": 1
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 0
+   "done": 1
   },
   {
    "key": "write",
@@ -365,9 +365,9 @@
   },
   {
    "date": "2026-12-21",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
