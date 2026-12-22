@@ -1,56 +1,56 @@
 {
- "updated": "2026-12-22 00:00",
+ "updated": "2026-12-22 20:28",
  "today": "2026-12-22",
  "due": {
   "main": 0,
-  "pit_old": 70,
-  "pit_new": 65
+  "pit_old": 65,
+  "pit_new": 62
  },
  "progress": {
-  "stable": 82,
-  "practicing": 32,
-  "not_started": 67
+  "stable": 84,
+  "practicing": 33,
+  "not_started": 64
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "132",
-   "point": "译完对照中文：状语不丢，中文词译成英文",
+   "no": "163",
+   "point": "How long 与 How often 维度",
    "new": false
   },
   {
-   "no": "165",
-   "point": "such…that…｜such 修饰名词短语",
+   "no": "197",
+   "point": "digital painting｜板绘",
    "new": false
   },
   {
-   "no": "124",
-   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
+   "no": "14",
+   "point": "明确过去时间（yesterday / last / ago / in 1925）→ 动词用一般过去时",
    "new": false
   },
   {
-   "no": "85",
-   "point": "强调句改写：夹心成分必须能从原句拆出来，并保留介词与时态",
+   "no": "52",
+   "point": "get / have + 人 + to do / do（人做事）；get / have + 物 + 过去分词（物被做）",
    "new": false
   },
   {
-   "no": "160",
-   "point": "省略 to 替代",
+   "no": "64",
+   "point": "感官 / 使役动词的宾补用原形：make sb. do、saw him leave（时态由前面的动词承担）",
    "new": false
   },
   {
-   "no": "41",
-   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
+   "no": "49",
+   "point": "with + 名词 + done = 被动；doing = 主动",
    "new": true
   },
   {
-   "no": "45",
-   "point": "been to = 经历（去过）；gone to = 去向（人不在）",
+   "no": "50",
+   "point": "deserve 是及物实义动词（否定 don't deserve）；worth 是形容词，配 be",
    "new": true
   },
   {
-   "no": "47",
-   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "no": "54",
+   "point": "grow（生长/种）≠ grew up（长大）；过去事件用过去式",
    "new": true
   }
  ],
@@ -66,9 +66,9 @@
   },
   {
    "date": "2026-12-22",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
@@ -100,14 +100,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 1
+   "done": 2
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 1
+   "done": 2
   },
   {
    "key": "write",
@@ -370,9 +370,9 @@
   },
   {
    "date": "2026-12-22",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
