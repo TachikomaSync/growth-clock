@@ -1,56 +1,56 @@
 {
- "updated": "2026-12-23 00:00",
+ "updated": "2026-12-23 00:43",
  "today": "2026-12-23",
  "due": {
   "main": 0,
-  "pit_old": 74,
+  "pit_old": 66,
   "pit_new": 62
  },
  "progress": {
-  "stable": 84,
-  "practicing": 33,
+  "stable": 87,
+  "practicing": 30,
   "not_started": 64
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "36",
-   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "no": "165",
+   "point": "such…that…｜such 修饰名词短语",
    "new": false
   },
   {
-   "no": "37",
-   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
+   "no": "13.2",
+   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
    "new": false
   },
   {
-   "no": "41",
-   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
+   "no": "170",
+   "point": "从句分类｜表语从句属于名词性从句",
    "new": false
   },
   {
-   "no": "47",
-   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "no": "18",
+   "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
    "new": false
   },
   {
-   "no": "124",
-   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
+   "no": "53",
+   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
    "new": false
   },
   {
-   "no": "163",
-   "point": "How long 与 How often 维度",
+   "no": "52",
+   "point": "get / have + 人 + to do / do（人做事）；get / have + 物 + 过去分词（物被做）",
    "new": false
   },
   {
-   "no": "197",
-   "point": "digital painting｜板绘",
+   "no": "64",
+   "point": "感官 / 使役动词的宾补用原形：make sb. do、saw him leave（时态由前面的动词承担）",
    "new": false
   },
   {
-   "no": "14",
-   "point": "明确过去时间（yesterday / last / ago / in 1925）→ 动词用一般过去时",
+   "no": "101",
+   "point": "太…以致不能 = too + 形容词 + to do；so 必须配 that 从句",
    "new": false
   }
  ],
@@ -75,7 +75,7 @@
   },
   {
    "date": "2026-12-23",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
@@ -105,7 +105,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 2
+   "done": 3
   },
   {
    "key": "input",
@@ -375,7 +375,7 @@
   },
   {
    "date": "2026-12-23",
-   "pit": false,
+   "pit": true,
    "main": false,
    "input": 0,
    "write": 0,
