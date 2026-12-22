@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 20:28",
+ "updated": "2026-12-22 21:26",
  "today": "2026-12-22",
  "due": {
   "main": 0,
@@ -14,6 +14,31 @@
  "main_list": [],
  "today_list": [
   {
+   "no": "178",
+   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
+   "new": false
+  },
+  {
+   "no": "205",
+   "point": "whose = 他的/她的/它的：从句里出现「X 的」直接换 whose，后面不再写 her/his",
+   "new": false
+  },
+  {
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "new": false
+  },
+  {
+   "no": "37",
+   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
+   "new": false
+  },
+  {
+   "no": "13.2",
+   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
+   "new": false
+  },
+  {
    "no": "163",
    "point": "How long 与 How often 维度",
    "new": false
@@ -27,31 +52,6 @@
    "no": "14",
    "point": "明确过去时间（yesterday / last / ago / in 1925）→ 动词用一般过去时",
    "new": false
-  },
-  {
-   "no": "52",
-   "point": "get / have + 人 + to do / do（人做事）；get / have + 物 + 过去分词（物被做）",
-   "new": false
-  },
-  {
-   "no": "64",
-   "point": "感官 / 使役动词的宾补用原形：make sb. do、saw him leave（时态由前面的动词承担）",
-   "new": false
-  },
-  {
-   "no": "49",
-   "point": "with + 名词 + done = 被动；doing = 主动",
-   "new": true
-  },
-  {
-   "no": "50",
-   "point": "deserve 是及物实义动词（否定 don't deserve）；worth 是形容词，配 be",
-   "new": true
-  },
-  {
-   "no": "54",
-   "point": "grow（生长/种）≠ grew up（长大）；过去事件用过去式",
-   "new": true
   }
  ],
  "week": [
