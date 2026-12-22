@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22 21:26",
- "today": "2026-12-22",
+ "updated": "2026-12-23 00:00",
+ "today": "2026-12-23",
  "due": {
   "main": 0,
-  "pit_old": 65,
+  "pit_old": 74,
   "pit_new": 62
  },
  "progress": {
@@ -13,16 +13,6 @@
  },
  "main_list": [],
  "today_list": [
-  {
-   "no": "178",
-   "point": "混合虚拟｜过去条件 had done，当前结果 would do",
-   "new": false
-  },
-  {
-   "no": "205",
-   "point": "whose = 他的/她的/它的：从句里出现「X 的」直接换 whose，后面不再写 her/his",
-   "new": false
-  },
   {
    "no": "36",
    "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
@@ -34,8 +24,18 @@
    "new": false
   },
   {
-   "no": "13.2",
-   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
+   "no": "41",
+   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
+   "new": false
+  },
+  {
+   "no": "47",
+   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "new": false
+  },
+  {
+   "no": "124",
+   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
    "new": false
   },
   {
@@ -75,7 +75,12 @@
   },
   {
    "date": "2026-12-23",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-24",
@@ -125,15 +130,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-25",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-26",
    "pit": false,
@@ -376,6 +372,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-23",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -412,9 +417,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 24
+   "in_days": 23
   },
-  "position": 0.0815,
+  "position": 0.0843,
   "checkpoints": [
    {
     "date": "2026-12-06",
