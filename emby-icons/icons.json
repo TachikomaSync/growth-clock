@@ -3,18 +3,6 @@
   "description": "麦麦专属 Emby 图标库（GitHub Pages 永久直链）",
   "icons": [
     {
-      "name": "DUNE（纯黑）",
-      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/dune-black.png"
-    },
-    {
-      "name": "DUNE（沙丘）",
-      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/dune-sand.png"
-    },
-    {
-      "name": "DUNE（冷灰）",
-      "url": "https://tachikomasync.github.io/growth-clock/emby-icons/dune-slate.png"
-    },
-    {
       "name": "予初 Pro（初号机）",
       "url": "https://tachikomasync.github.io/growth-clock/emby-icons/eva-yuchu-pro.png"
     },
