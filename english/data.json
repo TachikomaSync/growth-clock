@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23 00:44",
- "today": "2026-12-23",
+ "updated": "2026-12-24 00:00",
+ "today": "2026-12-24",
  "due": {
   "main": 0,
-  "pit_old": 66,
-  "pit_new": 62
+  "pit_old": 74,
+  "pit_new": 64
  },
  "progress": {
   "stable": 88,
@@ -19,23 +19,23 @@
    "new": false
   },
   {
-   "no": "13.2",
-   "point": "morning/afternoon/evening 有具体描述或日期 → 用 on（不用 in）",
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "new": false
+  },
+  {
+   "no": "37",
+   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
+   "new": false
+  },
+  {
+   "no": "47",
+   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
    "new": false
   },
   {
    "no": "170",
    "point": "从句分类｜表语从句属于名词性从句",
-   "new": false
-  },
-  {
-   "no": "18",
-   "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
-   "new": false
-  },
-  {
-   "no": "53",
-   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
    "new": false
   },
   {
@@ -77,14 +77,19 @@
    "date": "2026-12-23",
    "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
   },
   {
    "date": "2026-12-24",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-25",
@@ -112,7 +117,7 @@
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 2
+   "done": 3
   },
   {
    "key": "write",
@@ -130,15 +135,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-26",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-27",
    "pit": false,
@@ -377,6 +373,15 @@
    "date": "2026-12-23",
    "pit": true,
    "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-24",
+   "pit": false,
+   "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -417,9 +422,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 23
+   "in_days": 22
   },
-  "position": 0.0843,
+  "position": 0.0871,
   "checkpoints": [
    {
     "date": "2026-12-06",
