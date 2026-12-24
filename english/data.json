@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24 19:36",
- "today": "2026-12-24",
+ "updated": "2026-12-25 00:00",
+ "today": "2026-12-25",
  "due": {
-  "main": 0,
-  "pit_old": 66,
+  "main": 1,
+  "pit_old": 73,
   "pit_new": 64
  },
  "progress": {
@@ -11,8 +11,25 @@
   "practicing": 25,
   "not_started": 65
  },
- "main_list": [],
+ "main_list": [
+  {
+   "no": 25,
+   "name": "非谓语动词全攻略",
+   "status": "Mastered",
+   "due": "2026-12-25"
+  }
+ ],
  "today_list": [
+  {
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "new": false
+  },
+  {
+   "no": "47",
+   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "new": false
+  },
   {
    "no": "18",
    "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
@@ -24,18 +41,8 @@
    "new": false
   },
   {
-   "no": "99",
-   "point": "方向副词 home / here / there / abroad / upstairs 前不加 to",
-   "new": false
-  },
-  {
-   "no": "100",
-   "point": "born 永远配 be：be born（出生是被生下来，不能单独当谓语）",
-   "new": false
-  },
-  {
-   "no": "25",
-   "point": "与现在事实相反：if 从句用过去时（be 用 were），主句用 would + 原形",
+   "no": "124",
+   "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
    "new": false
   },
   {
@@ -93,7 +100,12 @@
   },
   {
    "date": "2026-12-25",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-26",
@@ -135,15 +147,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-27",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-28",
    "pit": true,
@@ -386,6 +389,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-25",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -422,9 +434,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 22
+   "in_days": 21
   },
-  "position": 0.0871,
+  "position": 0.0899,
   "checkpoints": [
    {
     "date": "2026-12-06",
