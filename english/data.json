@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25 11:00",
- "today": "2026-12-25",
+ "updated": "2026-12-26 00:00",
+ "today": "2026-12-26",
  "due": {
   "main": 0,
-  "pit_old": 70,
+  "pit_old": 76,
   "pit_new": 64
  },
  "progress": {
@@ -24,18 +24,18 @@
    "new": false
   },
   {
-   "no": "18",
-   "point": "时刻表（火车/飞机/电影）常用一般现在时表将来（will 也对，只是不像念时刻表）",
-   "new": false
-  },
-  {
-   "no": "53",
-   "point": "be + 过去分词（不是过去式）：saw ≠ seen；被动的 be 不能省",
+   "no": "75",
+   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
    "new": false
   },
   {
    "no": "124",
    "point": "So far + there have been + 名词组（been 后直接接名词，不接动词）",
+   "new": false
+  },
+  {
+   "no": "37",
+   "point": "\"穿…的人\"用 in + 颜色/衣物（不用 who wears 长从句）",
    "new": false
   },
   {
@@ -95,14 +95,19 @@
    "date": "2026-12-25",
    "pit": true,
    "main": true,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
   },
   {
    "date": "2026-12-26",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-27",
@@ -122,7 +127,7 @@
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 4
+   "done": 5
   },
   {
    "key": "write",
@@ -140,15 +145,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-28",
-   "pit": true,
-   "main": true,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-29",
    "pit": false,
@@ -387,6 +383,15 @@
    "date": "2026-12-25",
    "pit": true,
    "main": true,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-26",
+   "pit": false,
+   "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -427,9 +432,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 21
+   "in_days": 20
   },
-  "position": 0.0899,
+  "position": 0.0927,
   "checkpoints": [
    {
     "date": "2026-12-06",
