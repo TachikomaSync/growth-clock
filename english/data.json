@@ -1,24 +1,17 @@
 {
- "updated": "2026-12-25 00:00",
+ "updated": "2026-12-25 10:51",
  "today": "2026-12-25",
  "due": {
-  "main": 1,
-  "pit_old": 73,
+  "main": 0,
+  "pit_old": 70,
   "pit_new": 64
  },
  "progress": {
-  "stable": 92,
-  "practicing": 25,
+  "stable": 90,
+  "practicing": 27,
   "not_started": 65
  },
- "main_list": [
-  {
-   "no": 25,
-   "name": "非谓语动词全攻略",
-   "status": "Mastered",
-   "due": "2026-12-25"
-  }
- ],
+ "main_list": [],
  "today_list": [
   {
    "no": "36",
@@ -51,13 +44,13 @@
    "new": false
   },
   {
-   "no": "48",
-   "point": "分词的主语必须等于主句主语，否则是悬垂分词，要改写",
+   "no": "66",
+   "point": "leave 是不规则动词：leave / left / left（不是 leaved）",
    "new": false
   },
   {
-   "no": "66",
-   "point": "leave 是不规则动词：leave / left / left（不是 leaved）",
+   "no": "96",
+   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
    "new": false
   }
  ],
@@ -100,8 +93,8 @@
   },
   {
    "date": "2026-12-25",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -122,7 +115,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 4
+   "done": 5
   },
   {
    "key": "input",
@@ -392,8 +385,8 @@
   },
   {
    "date": "2026-12-25",
-   "pit": false,
-   "main": false,
+   "pit": true,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
