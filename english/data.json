@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27 12:02",
- "today": "2026-12-27",
+ "updated": "2026-12-28 00:00",
+ "today": "2026-12-28",
  "due": {
   "main": 0,
-  "pit_old": 66,
-  "pit_new": 64
+  "pit_old": 74,
+  "pit_new": 66
  },
  "progress": {
   "stable": 93,
@@ -14,13 +14,28 @@
  "main_list": [],
  "today_list": [
   {
-   "no": "41",
-   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
+   "no": "23",
+   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
    "new": false
   },
   {
-   "no": "170",
-   "point": "从句分类｜表语从句属于名词性从句",
+   "no": "96",
+   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
+   "new": false
+  },
+  {
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "new": false
+  },
+  {
+   "no": "47",
+   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "new": false
+  },
+  {
+   "no": "75",
+   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
    "new": false
   },
   {
@@ -37,86 +52,41 @@
    "no": "16",
    "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
    "new": false
-  },
-  {
-   "no": "46",
-   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
-   "new": false
-  },
-  {
-   "no": "51",
-   "point": "被动语态下感官/使役动词必须把 to 还回来",
-   "new": false
-  },
-  {
-   "no": "83",
-   "point": "借 do / does / did 后动词回原形（含 don't / doesn't、Only 倒装、do 强调）",
-   "new": false
   }
  ],
  "week": [
   {
-   "date": "2026-12-21",
-   "pit": true,
+   "date": "2026-12-28",
+   "pit": false,
    "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-22",
-   "pit": true,
-   "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-23",
-   "pit": true,
-   "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-24",
-   "pit": true,
-   "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-25",
-   "pit": true,
-   "main": true,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-26",
-   "pit": true,
-   "main": false,
-   "input": 1,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
-  {
-   "date": "2026-12-27",
-   "pit": true,
-   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-29",
+   "future": true
+  },
+  {
+   "date": "2026-12-30",
+   "future": true
+  },
+  {
+   "date": "2026-12-31",
+   "future": true
+  },
+  {
+   "date": "2027-01-01",
+   "future": true
+  },
+  {
+   "date": "2027-01-02",
+   "future": true
+  },
+  {
+   "date": "2027-01-03",
+   "future": true
   }
  ],
  "strands": [
@@ -125,14 +95,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 7
+   "done": 0
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 6
+   "done": 0
   },
   {
    "key": "write",
@@ -150,15 +120,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-30",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-01",
    "pit": false,
@@ -397,6 +358,15 @@
    "date": "2026-12-27",
    "pit": true,
    "main": true,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-28",
+   "pit": false,
+   "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -431,15 +401,15 @@
    "index": 0,
    "name": "打底",
    "target": 6.0,
-   "week": 5,
+   "week": 6,
    "weeks": 16
   },
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 19
+   "in_days": 18
   },
-  "position": 0.0955,
+  "position": 0.0983,
   "checkpoints": [
    {
     "date": "2026-12-06",
