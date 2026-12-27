@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 11:38",
+ "updated": "2026-12-27 12:02",
  "today": "2026-12-27",
  "due": {
   "main": 0,
@@ -112,7 +112,7 @@
   {
    "date": "2026-12-27",
    "pit": true,
-   "main": false,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -396,7 +396,7 @@
   {
    "date": "2026-12-27",
    "pit": true,
-   "main": false,
+   "main": true,
    "input": 0,
    "write": 0,
    "fluency": 0,
