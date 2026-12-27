@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-26 16:51",
- "today": "2026-12-26",
+ "updated": "2026-12-27 11:20",
+ "today": "2026-12-27",
  "due": {
   "main": 0,
-  "pit_old": 68,
+  "pit_old": 74,
   "pit_new": 64
  },
  "progress": {
   "stable": 93,
-  "practicing": 24,
-  "not_started": 67
+  "practicing": 25,
+  "not_started": 66
  },
  "main_list": [],
  "today_list": [
+  {
+   "no": "23",
+   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
+   "new": false
+  },
+  {
+   "no": "96",
+   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
+   "new": false
+  },
   {
    "no": "165",
    "point": "such…that…｜such 修饰名词短语",
    "new": false
   },
   {
-   "no": "25",
-   "point": "与现在事实相反：if 从句用过去时（be 用 were），主句用 would + 原形",
-   "new": false
-  },
-  {
-   "no": "40",
-   "point": "及物动词必须带宾语（buy/like/make 等不能裸奔）",
+   "no": "48",
+   "point": "分词的主语必须等于主句主语，否则是悬垂分词，要改写",
    "new": false
   },
   {
    "no": "45",
    "point": "been to = 经历（去过）；gone to = 去向（人不在）",
-   "new": false
-  },
-  {
-   "no": "41",
-   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
    "new": false
   },
   {
@@ -111,7 +111,12 @@
   },
   {
    "date": "2026-12-27",
-   "future": true
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "strands": [
@@ -120,7 +125,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 6
+   "done": 7
   },
   {
    "key": "input",
@@ -145,15 +150,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-11-29",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-11-30",
    "pit": true,
@@ -396,6 +392,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-27",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -432,9 +437,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 20
+   "in_days": 19
   },
-  "position": 0.0927,
+  "position": 0.0955,
   "checkpoints": [
    {
     "date": "2026-12-06",
