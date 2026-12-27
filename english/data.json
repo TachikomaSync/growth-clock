@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-27 11:20",
+ "updated": "2026-12-27 11:38",
  "today": "2026-12-27",
  "due": {
   "main": 0,
-  "pit_old": 74,
+  "pit_old": 66,
   "pit_new": 64
  },
  "progress": {
@@ -14,43 +14,43 @@
  "main_list": [],
  "today_list": [
   {
-   "no": "23",
-   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
+   "no": "41",
+   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
    "new": false
   },
   {
-   "no": "96",
-   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
+   "no": "170",
+   "point": "从句分类｜表语从句属于名词性从句",
    "new": false
   },
   {
-   "no": "165",
-   "point": "such…that…｜such 修饰名词短语",
+   "no": "198",
+   "point": "practice｜练技能（不用 train）",
    "new": false
   },
   {
-   "no": "48",
-   "point": "分词的主语必须等于主句主语，否则是悬垂分词，要改写",
+   "no": "13.1",
+   "point": "noon/night/midnight 前不加冠词",
    "new": false
   },
   {
-   "no": "45",
-   "point": "been to = 经历（去过）；gone to = 去向（人不在）",
+   "no": "16",
+   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
    "new": false
   },
   {
-   "no": "138",
-   "point": "by hand 固定搭配，不加 my",
+   "no": "46",
+   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
    "new": false
   },
   {
-   "no": "179",
-   "point": "teach 搭配｜teach somebody something / teach something to somebody",
+   "no": "51",
+   "point": "被动语态下感官/使役动词必须把 to 还回来",
    "new": false
   },
   {
-   "no": "180",
-   "point": "否定祈使拼写｜don’t 不能写成 don",
+   "no": "83",
+   "point": "借 do / does / did 后动词回原形（含 don't / doesn't、Only 倒装、do 强调）",
    "new": false
   }
  ],
