@@ -1,65 +1,65 @@
 {
- "updated": "2026-12-28 00:00",
+ "updated": "2026-12-28 22:31",
  "today": "2026-12-28",
  "due": {
   "main": 0,
-  "pit_old": 74,
+  "pit_old": 66,
   "pit_new": 66
  },
  "progress": {
-  "stable": 93,
-  "practicing": 25,
+  "stable": 92,
+  "practicing": 26,
   "not_started": 66
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "23",
-   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
+   "no": "41",
+   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
    "new": false
   },
   {
-   "no": "96",
-   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
+   "no": "170",
+   "point": "从句分类｜表语从句属于名词性从句",
    "new": false
   },
   {
-   "no": "36",
-   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "no": "6",
+   "point": "hope/want/decide/plan 接 to do；enjoy/finish/avoid/keep 接 doing",
    "new": false
   },
   {
-   "no": "47",
-   "point": "分词作状语的否定 = not + doing/done（不能用 doesn't/didn't）",
+   "no": "46",
+   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
    "new": false
   },
   {
-   "no": "75",
-   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
+   "no": "51",
+   "point": "被动语态下感官/使役动词必须把 to 还回来",
    "new": false
   },
   {
-   "no": "198",
-   "point": "practice｜练技能（不用 train）",
+   "no": "83",
+   "point": "借 do / does / did 后动词回原形（含 don't / doesn't、Only 倒装、do 强调）",
    "new": false
   },
   {
-   "no": "13.1",
-   "point": "noon/night/midnight 前不加冠词",
+   "no": "95",
+   "point": "a / an 看后一个词的发音：u 发 /j/ 用 a，哑 h 用 an",
    "new": false
   },
   {
-   "no": "16",
-   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
+   "no": "105",
+   "point": "because + 完整句子；because of + 名词短语",
    "new": false
   }
  ],
  "week": [
   {
    "date": "2026-12-28",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
@@ -95,14 +95,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 0
+   "done": 1
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 0
+   "done": 1
   },
   {
    "key": "write",
@@ -365,9 +365,9 @@
   },
   {
    "date": "2026-12-28",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
