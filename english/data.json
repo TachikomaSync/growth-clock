@@ -1,33 +1,18 @@
 {
- "updated": "2026-12-29 10:42",
+ "updated": "2026-12-29 11:01",
  "today": "2026-12-29",
  "due": {
   "main": 0,
-  "pit_old": 67,
+  "pit_old": 64,
   "pit_new": 66
  },
  "progress": {
-  "stable": 96,
-  "practicing": 22,
+  "stable": 97,
+  "practicing": 21,
   "not_started": 66
  },
  "main_list": [],
  "today_list": [
-  {
-   "no": "96",
-   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
-   "new": false
-  },
-  {
-   "no": "60",
-   "point": "yet/already/ever/never/just／「还没…」 → 完成时信号词，用 have/has + 过去分词",
-   "new": false
-  },
-  {
-   "no": "165",
-   "point": "such…that…｜such 修饰名词短语",
-   "new": false
-  },
   {
    "no": "170",
    "point": "从句分类｜表语从句属于名词性从句",
@@ -51,6 +36,21 @@
   {
    "no": "113",
    "point": "bad 的比较级是不规则 worse（没有 badder）",
+   "new": false
+  },
+  {
+   "no": "79",
+   "point": "情态后面接什么：过去分词前填 have，形容词前填 be",
+   "new": false
+  },
+  {
+   "no": "108",
+   "point": "过去的义务｜当时必须做：had to + 动词原形",
+   "new": false
+  },
+  {
+   "no": "116",
+   "point": "数字与单位之间要空格，正式写作优先英文数词",
    "new": false
   }
  ],
