@@ -1,21 +1,31 @@
 {
- "updated": "2026-12-28 22:31",
- "today": "2026-12-28",
+ "updated": "2026-12-29 10:42",
+ "today": "2026-12-29",
  "due": {
   "main": 0,
-  "pit_old": 66,
+  "pit_old": 67,
   "pit_new": 66
  },
  "progress": {
-  "stable": 92,
-  "practicing": 26,
+  "stable": 96,
+  "practicing": 22,
   "not_started": 66
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "41",
-   "point": "remember/forget/stop + doing = 已发生；+ to do = 未发生",
+   "no": "96",
+   "point": "间接引语｜先看谁在说，再看转述时指的是哪一天",
+   "new": false
+  },
+  {
+   "no": "60",
+   "point": "yet/already/ever/never/just／「还没…」 → 完成时信号词，用 have/has + 过去分词",
+   "new": false
+  },
+  {
+   "no": "165",
+   "point": "such…that…｜such 修饰名词短语",
    "new": false
   },
   {
@@ -29,21 +39,6 @@
    "new": false
   },
   {
-   "no": "46",
-   "point": "talk 不及物，必须加 about；discuss 及物，后面不加 about",
-   "new": false
-  },
-  {
-   "no": "51",
-   "point": "被动语态下感官/使役动词必须把 to 还回来",
-   "new": false
-  },
-  {
-   "no": "83",
-   "point": "借 do / does / did 后动词回原形（含 don't / doesn't、Only 倒装、do 强调）",
-   "new": false
-  },
-  {
    "no": "95",
    "point": "a / an 看后一个词的发音：u 发 /j/ 用 a，哑 h 用 an",
    "new": false
@@ -51,6 +46,11 @@
   {
    "no": "105",
    "point": "because + 完整句子；because of + 名词短语",
+   "new": false
+  },
+  {
+   "no": "113",
+   "point": "bad 的比较级是不规则 worse（没有 badder）",
    "new": false
   }
  ],
@@ -66,7 +66,12 @@
   },
   {
    "date": "2026-12-29",
-   "future": true
+   "pit": true,
+   "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-30",
@@ -95,14 +100,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 1
+   "done": 2
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 1
+   "done": 2
   },
   {
    "key": "write",
@@ -120,15 +125,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-12-01",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-02",
    "pit": false,
@@ -371,6 +367,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-29",
+   "pit": true,
+   "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -407,9 +412,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 18
+   "in_days": 17
   },
-  "position": 0.0983,
+  "position": 0.1011,
   "checkpoints": [
    {
     "date": "2026-12-06",
