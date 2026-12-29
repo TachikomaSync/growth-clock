@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29 11:01",
- "today": "2026-12-29",
+ "updated": "2026-12-30 00:00",
+ "today": "2026-12-30",
  "due": {
   "main": 0,
-  "pit_old": 64,
+  "pit_old": 70,
   "pit_new": 66
  },
  "progress": {
@@ -14,13 +14,13 @@
  "main_list": [],
  "today_list": [
   {
-   "no": "170",
-   "point": "从句分类｜表语从句属于名词性从句",
+   "no": "6",
+   "point": "hope/want/decide/plan 接 to do；enjoy/finish/avoid/keep 接 doing",
    "new": false
   },
   {
-   "no": "6",
-   "point": "hope/want/decide/plan 接 to do；enjoy/finish/avoid/keep 接 doing",
+   "no": "111",
+   "point": "Do/Does 提问，简短回答也用 do/does（不是 have）",
    "new": false
   },
   {
@@ -75,7 +75,12 @@
   },
   {
    "date": "2026-12-30",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2026-12-31",
@@ -125,15 +130,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-12-02",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-03",
    "pit": false,
@@ -376,6 +372,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2026-12-30",
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -412,9 +417,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 17
+   "in_days": 16
   },
-  "position": 0.1011,
+  "position": 0.1039,
   "checkpoints": [
    {
     "date": "2026-12-06",
