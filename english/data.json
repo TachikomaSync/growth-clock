@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-30 00:00",
- "today": "2026-12-30",
+ "updated": "2026-12-31 00:00",
+ "today": "2026-12-31",
  "due": {
   "main": 0,
-  "pit_old": 70,
+  "pit_old": 71,
   "pit_new": 66
  },
  "progress": {
@@ -14,43 +14,43 @@
  "main_list": [],
  "today_list": [
   {
-   "no": "6",
-   "point": "hope/want/decide/plan 接 to do；enjoy/finish/avoid/keep 接 doing",
+   "no": "16",
+   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
    "new": false
   },
   {
-   "no": "111",
-   "point": "Do/Does 提问，简短回答也用 do/does（不是 have）",
+   "no": "23",
+   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
    "new": false
   },
   {
-   "no": "95",
-   "point": "a / an 看后一个词的发音：u 发 /j/ 用 a，哑 h 用 an",
+   "no": "4",
+   "point": "How long 问时长，How far 问距离；How far 要写完整句：How far is A from B?",
    "new": false
   },
   {
-   "no": "105",
-   "point": "because + 完整句子；because of + 名词短语",
+   "no": "5",
+   "point": "time 不可数用 how much；times（次数）可数用 how many",
    "new": false
   },
   {
-   "no": "113",
-   "point": "bad 的比较级是不规则 worse（没有 badder）",
+   "no": "10",
+   "point": "need + 人 + to do（不能直接加动词原形）",
    "new": false
   },
   {
-   "no": "79",
-   "point": "情态后面接什么：过去分词前填 have，形容词前填 be",
+   "no": "13.3",
+   "point": "节日具体日期用 on，只说月份用 in",
    "new": false
   },
   {
-   "no": "108",
-   "point": "过去的义务｜当时必须做：had to + 动词原形",
+   "no": "20",
+   "point": "by + 时间点（截止）/ by the time + 从句（等到）/ this time + 时间点（这个时刻）",
    "new": false
   },
   {
-   "no": "116",
-   "point": "数字与单位之间要空格，正式写作优先英文数词",
+   "no": "42",
+   "point": "完成时强调结果；完成进行时强调过程（痕迹还在）",
    "new": false
   }
  ],
@@ -75,16 +75,21 @@
   },
   {
    "date": "2026-12-30",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
   },
   {
    "date": "2026-12-31",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2027-01-01",
@@ -105,14 +110,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 2
+   "done": 3
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 2
+   "done": 3
   },
   {
    "key": "write",
@@ -130,15 +135,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-12-03",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-04",
    "pit": false,
@@ -375,6 +371,15 @@
   },
   {
    "date": "2026-12-30",
+   "pit": true,
+   "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2026-12-31",
    "pit": false,
    "main": false,
    "input": 0,
@@ -417,9 +422,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 16
+   "in_days": 15
   },
-  "position": 0.1039,
+  "position": 0.1067,
   "checkpoints": [
    {
     "date": "2026-12-06",
