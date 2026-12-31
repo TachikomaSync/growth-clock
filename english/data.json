@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31 00:00",
- "today": "2026-12-31",
+ "updated": "2027-01-01 00:00",
+ "today": "2027-01-01",
  "due": {
   "main": 0,
-  "pit_old": 71,
+  "pit_old": 77,
   "pit_new": 66
  },
  "progress": {
@@ -86,14 +86,19 @@
    "date": "2026-12-31",
    "pit": false,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
   },
   {
    "date": "2027-01-01",
-   "future": true
+   "pit": false,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2027-01-02",
@@ -117,7 +122,7 @@
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 3
+   "done": 4
   },
   {
    "key": "write",
@@ -135,15 +140,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-12-04",
-   "pit": false,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-05",
    "pit": true,
@@ -382,6 +378,15 @@
    "date": "2026-12-31",
    "pit": false,
    "main": false,
+   "input": 1,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
+  },
+  {
+   "date": "2027-01-01",
+   "pit": false,
+   "main": false,
    "input": 0,
    "write": 0,
    "fluency": 0,
@@ -422,9 +427,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 15
+   "in_days": 14
   },
-  "position": 0.1067,
+  "position": 0.1096,
   "checkpoints": [
    {
     "date": "2026-12-06",
