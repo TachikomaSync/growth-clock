@@ -1,56 +1,56 @@
 {
- "updated": "2027-01-01 00:00",
+ "updated": "2027-01-01 15:22",
  "today": "2027-01-01",
  "due": {
   "main": 0,
-  "pit_old": 77,
+  "pit_old": 69,
   "pit_new": 66
  },
  "progress": {
-  "stable": 97,
+  "stable": 96,
   "practicing": 21,
   "not_started": 66
  },
  "main_list": [],
  "today_list": [
   {
-   "no": "16",
-   "point": "改写题聚焦核心关系，不重复原句已暗含的信息",
+   "no": "36",
+   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
    "new": false
   },
   {
-   "no": "23",
-   "point": "名词性从句、间接疑问句用陈述语序：嵌入后 be 回到主语后面",
+   "no": "75",
+   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
    "new": false
   },
   {
-   "no": "4",
-   "point": "How long 问时长，How far 问距离；How far 要写完整句：How far is A from B?",
+   "no": "73",
+   "point": "by Friday（截止到）/ on Friday（就在那天）/ until Friday（持续到）；until 后直接跟时间点",
    "new": false
   },
   {
-   "no": "5",
-   "point": "time 不可数用 how much；times（次数）可数用 how many",
+   "no": "78",
+   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
    "new": false
   },
   {
-   "no": "10",
-   "point": "need + 人 + to do（不能直接加动词原形）",
+   "no": "103",
+   "point": "spend + 时间 + doing（不能用 spend + 时间 + to + 地点）",
    "new": false
   },
   {
-   "no": "13.3",
-   "point": "节日具体日期用 on，只说月份用 in",
+   "no": "104",
+   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
    "new": false
   },
   {
-   "no": "20",
-   "point": "by + 时间点（截止）/ by the time + 从句（等到）/ this time + 时间点（这个时刻）",
+   "no": "106",
+   "point": "across = 从表面横过；through = 从内部穿过",
    "new": false
   },
   {
-   "no": "42",
-   "point": "完成时强调结果；完成进行时强调过程（痕迹还在）",
+   "no": "118",
+   "point": "逗号粘连：两个完整句不能只用逗号连（however / therefore 前用分号或句号）",
    "new": false
   }
  ],
@@ -93,9 +93,9 @@
   },
   {
    "date": "2027-01-01",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
@@ -115,14 +115,14 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 3
+   "done": 4
   },
   {
    "key": "input",
    "name": "意义输入",
    "unit": "天",
    "target": 5,
-   "done": 4
+   "done": 5
   },
   {
    "key": "write",
@@ -385,9 +385,9 @@
   },
   {
    "date": "2027-01-01",
-   "pit": false,
+   "pit": true,
    "main": false,
-   "input": 0,
+   "input": 1,
    "write": 0,
    "fluency": 0,
    "speak": false
