@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01 15:22",
- "today": "2027-01-01",
+ "updated": "2027-01-02 11:38",
+ "today": "2027-01-02",
  "due": {
   "main": 0,
-  "pit_old": 69,
+  "pit_old": 63,
   "pit_new": 66
  },
  "progress": {
@@ -14,43 +14,43 @@
  "main_list": [],
  "today_list": [
   {
-   "no": "36",
-   "point": "泛指\"每个周末/周日\"用复数（weekends/Sundays）",
+   "no": "111",
+   "point": "Do/Does 提问，简短回答也用 do/does（不是 have）",
    "new": false
   },
   {
-   "no": "75",
-   "point": "分词作定语用过去分词（不是过去式，不能加助动词）",
+   "no": "116",
+   "point": "数字与单位之间要空格，正式写作优先英文数词",
    "new": false
   },
   {
-   "no": "73",
-   "point": "by Friday（截止到）/ on Friday（就在那天）/ until Friday（持续到）；until 后直接跟时间点",
+   "no": "135",
+   "point": "“每次、平时”是习惯，用现在时",
    "new": false
   },
   {
-   "no": "78",
-   "point": "fall 是不规则动词：fall / fell / fallen（不是 falled）",
+   "no": "142",
+   "point": "月份英文：January–December 首字母大写；去年四月 = last April / in April last year",
    "new": false
   },
   {
-   "no": "103",
-   "point": "spend + 时间 + doing（不能用 spend + 时间 + to + 地点）",
+   "no": "176",
+   "point": "词形用词｜mixing 表活动与 a mix 表成品",
    "new": false
   },
   {
-   "no": "104",
-   "point": "完成时 have / has / had + 过去分词（不是原形，也不是过去式）",
+   "no": "21",
+   "point": "won't = will not 的不规则缩写（古英语 woll + not → won't）",
    "new": false
   },
   {
-   "no": "106",
-   "point": "across = 从表面横过；through = 从内部穿过",
+   "no": "39",
+   "point": "at home / at school / at work 的 at 不能省",
    "new": false
   },
   {
-   "no": "118",
-   "point": "逗号粘连：两个完整句不能只用逗号连（however / therefore 前用分号或句号）",
+   "no": "70",
+   "point": "比较级不能叠加；\"比其他所有 X 都更…\" = than any other + 单数",
    "new": false
   }
  ],
@@ -102,7 +102,12 @@
   },
   {
    "date": "2027-01-02",
-   "future": true
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   },
   {
    "date": "2027-01-03",
@@ -115,7 +120,7 @@
    "name": "错题背诵",
    "unit": "天",
    "target": 7,
-   "done": 4
+   "done": 5
   },
   {
    "key": "input",
@@ -140,15 +145,6 @@
   }
  ],
  "days28": [
-  {
-   "date": "2026-12-05",
-   "pit": true,
-   "main": false,
-   "input": 0,
-   "write": 0,
-   "fluency": 0,
-   "speak": false
-  },
   {
    "date": "2026-12-06",
    "pit": true,
@@ -391,6 +387,15 @@
    "write": 0,
    "fluency": 0,
    "speak": false
+  },
+  {
+   "date": "2027-01-02",
+   "pit": true,
+   "main": false,
+   "input": 0,
+   "write": 0,
+   "fluency": 0,
+   "speak": false
   }
  ],
  "roadmap": {
@@ -427,9 +432,9 @@
   "next": {
    "date": "2027-01-15",
    "label": "检查点",
-   "in_days": 14
+   "in_days": 13
   },
-  "position": 0.1096,
+  "position": 0.1124,
   "checkpoints": [
    {
     "date": "2026-12-06",
